@@ -788,6 +788,23 @@
     - "pub"
     - "packages"
 
+- term: "Extension method"
+  short_description: |-
+    A way to add functionality to an existing type, such as a type
+    from a library you can't modify, without changing the type itself.
+  long_description: |-
+    An **extension method** is declared with an `extension`
+    declaration on a target type, and can then be called as if it
+    were a member of that type.
+    Extensions can add methods, getters, setters, and operators,
+    but not instance fields.
+  related_links:
+    - text: "Extension methods"
+      link: "/language/extension-methods"
+      type: "doc"
+  labels:
+    - "language"
+
 - term: "Extension type"
   short_description: |-
     A compile-time wrapper that provides a zero-cost abstraction
@@ -1660,6 +1677,23 @@
   alternate:
     - "part"
 
+- term: "Pattern matching"
+  short_description: |-
+    A feature that tests whether a value has a particular shape,
+    and can destructure the value to extract its parts.
+  long_description: |-
+    **Pattern matching** applies patterns in switch expressions and
+    statements, if-case statements, and variable declarations.
+    A pattern can match, validate, and destructure values, which
+    makes working with structured data both concise and safe,
+    especially together with sealed classes and records.
+  related_links:
+    - text: "Patterns"
+      link: "/language/patterns"
+      type: "doc"
+  labels:
+    - "language"
+
 - term: "Potentially constant"
   short_description: |-
     An expression that can be evaluated at compile time
@@ -1943,6 +1977,23 @@
     - "tools"
     - "understanding diagnostics"
 
+- term: "Record"
+  short_description: |-
+    An anonymous, immutable, aggregate type that lets you bundle
+    multiple values together in a single object.
+  long_description: |-
+    A **record** groups a fixed set of positional and/or named fields
+    into one value, without declaring a class.
+    Records are commonly used to return multiple values from a
+    function and can be destructured with pattern matching.
+  related_links:
+    - text: "Records"
+      link: "/language/records"
+      type: "doc"
+  labels:
+    - "language"
+    - "type system"
+
 - term: "Refactor"
   short_description: |-
     A code edit targeted at modifications that are either non-local or that
@@ -2070,6 +2121,25 @@
     - "language"
   alternate:
     - "Lexical scope"
+
+- term: "Sealed class"
+  short_description: |-
+    A class declared with the `sealed` modifier, whose subtypes
+    must all be declared in the same library.
+  long_description: |-
+    A **sealed class** cannot be instantiated directly, and all of
+    its subtypes are known at compile time because they must live
+    in the same library.
+    This lets the compiler check switches over the type for
+    exhaustiveness, so adding a new subtype flags every switch
+    that needs updating.
+  related_links:
+    - text: "Class modifiers"
+      link: "/language/class-modifiers"
+      type: "doc"
+  labels:
+    - "language"
+    - "type system"
 
 - term: "Sound"
   short_description: |-
