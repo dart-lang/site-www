@@ -803,6 +803,9 @@
     - text: "Extension methods"
       link: "/language/extension-methods"
       type: "doc"
+    - text: "Extension type"
+      link: "#extension-type"
+      type: "term"
   labels:
     - "language"
 
@@ -1692,6 +1695,12 @@
     - text: "Patterns"
       link: "/language/patterns"
       type: "doc"
+    - text: "Sealed class"
+      link: "#sealed-class"
+      type: "term"
+    - text: "Record"
+      link: "#record"
+      type: "term"
   labels:
     - "language"
 
@@ -1991,6 +2000,9 @@
     - text: "Records"
       link: "/language/records"
       type: "doc"
+    - text: "Pattern matching"
+      link: "#pattern-matching"
+      type: "term"
   labels:
     - "language"
     - "type system"
@@ -2138,6 +2150,9 @@
     - text: "Class modifiers"
       link: "/language/class-modifiers"
       type: "doc"
+    - text: "Pattern matching"
+      link: "#pattern-matching"
+      type: "term"
   labels:
     - "language"
     - "type system"
