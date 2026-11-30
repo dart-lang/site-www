@@ -826,6 +826,41 @@
   alternate:
     - "Procedure"
 
+- term: "Future"
+  short_description: |-
+    An object that represents a value or error that will be available later.
+    A Future is the result of an asynchronous computation:
+    instead of blocking until the work is done,
+    the function returns a Future immediately,
+    and the Future completes with the result when the work finishes.
+  long_description: |-
+    A `Future<T>` represents a computation that hasn't completed yet
+    and will eventually produce a value of type `T` or an error.
+
+    Async functions (declared with `async`) always return a Future,
+    even if they don't explicitly return one.
+    You consume a Future either by awaiting it inside another async function,
+    or by registering callbacks with `then()` and `catchError()`.
+
+    A Future can be in one of two states: *uncompleted*,
+    or *completed* — either with a value or with an error.
+    Errors that aren't handled are reported as uncaught asynchronous errors.
+  related_links:
+    - text: "Asynchronous programming overview"
+      link: "/language/async"
+      type: "doc"
+    - text: "Future class reference"
+      link: "https://api.dart.dev/dart-async/Future-class.html"
+      type: "api"
+    - text: "Asynchronous"
+      link: "#asynchronous"
+      type: "term"
+  labels:
+    - "async"
+    - "futures"
+  alternate:
+    - "Futures"
+
 - term: "Getter"
   short_description: |-
     A special method that provides read access to an object's properties.
@@ -1175,6 +1210,48 @@
     - "event-loop"
   alternate:
     - "Microtasks"
+
+- term: "Mixin"
+  short_description: |-
+    A way to define a set of members that can be reused
+    in multiple class hierarchies, without inheritance.
+    A mixin is declared with the `mixin` keyword
+    and applied to a class with the `with` clause.
+  long_description: |-
+    Mixins let you share behavior between classes
+    that don't share a superclass.
+
+    ```dart
+    mixin Musical {
+      bool canPlayPiano = false;
+
+      void entertainMe() {
+        if (canPlayPiano) {
+          print('Playing piano');
+        }
+      }
+    }
+
+    class Musician with Musical {}
+    ```
+
+    A mixin can't be instantiated on its own.
+    To restrict a mixin to certain classes,
+    declare it with `on` followed by the types it can be applied to.
+    Applying a mixin to a class creates
+    a [mixin application](#mixin-application).
+  related_links:
+    - text: "Mixins in Dart"
+      link: "/language/mixins"
+      type: "doc"
+    - text: "Mixin application"
+      link: "#mixin-application"
+      type: "term"
+  labels:
+    - "language"
+    - "object-oriented"
+  alternate:
+    - "Mixins"
 
 - term: "Mixin application"
   short_description: |-
@@ -2129,6 +2206,41 @@
     - "Soundness"
     - "Sound type system"
     - "Type safety"
+
+- term: "Stream"
+  short_description: |-
+    A sequence of asynchronous events.
+    Where a Future provides a single value that arrives later,
+    a Stream can deliver many values (or errors) over time,
+    and you listen to it to receive them.
+  long_description: |-
+    A `Stream<T>` is a source of events of type `T` that arrive over time,
+    such as data read from a file, user input,
+    or messages from a web socket.
+
+    You receive a stream's events by listening to it with `listen()`,
+    or by consuming it with `await for` inside an async function.
+    Listening returns a `StreamSubscription`,
+    which you can pause, resume, or cancel.
+
+    A stream emits data events and error events.
+    When the stream is closed, it emits a final done event
+    and delivers no more events.
+  related_links:
+    - text: "Asynchronous programming overview"
+      link: "/language/async"
+      type: "doc"
+    - text: "Stream class reference"
+      link: "https://api.dart.dev/dart-async/Stream-class.html"
+      type: "api"
+    - text: "Future"
+      link: "#future"
+      type: "term"
+  labels:
+    - "async"
+    - "event-loop"
+  alternate:
+    - "Streams"
 
 - term: "Subclass"
   short_description: |-
