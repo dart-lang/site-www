@@ -793,9 +793,10 @@
     A way to add functionality to an existing type, such as a type
     from a library you can't modify, without changing the type itself.
   long_description: |-
-    An **extension method** is declared with an `extension`
+    An **extension member** is declared as an instance member of an `extension`
     declaration on a target type, and can then be called as if it
-    were a member of that type.
+    were a member of that type, except that there is no late binding: The actual
+    implementation which is called is chosen at compile time.
     Extensions can add methods, getters, setters, and operators,
     but not instance fields.
   related_links:
@@ -2124,14 +2125,14 @@
 
 - term: "Sealed class"
   short_description: |-
-    A class declared with the `sealed` modifier, whose subtypes
+    A class declared with the `sealed` modifier, whose immediate subtypes
     must all be declared in the same library.
   long_description: |-
     A **sealed class** cannot be instantiated directly, and all of
-    its subtypes are known at compile time because they must live
+    its immediate subtypes are known at compile time because they must live
     in the same library.
     This lets the compiler check switches over the type for
-    exhaustiveness, so adding a new subtype flags every switch
+    exhaustiveness, so adding a new immediate subtype flags every switch
     that needs updating.
   related_links:
     - text: "Class modifiers"
