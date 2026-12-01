@@ -1123,6 +1123,16 @@
     - "compilation"
     - "devtools"
 
+- term: "Metadata"
+  short_description: |-
+    Extra information attached to a declaration through an annotation.
+  long_description: |-
+    Metadata (often called annotations) provides additional information
+    about a declaration, such as a class, a method, or a variable, without
+    changing how the code behaves at runtime. An annotation starts with `@`,
+    followed by a reference to a constant variable or a call to a constant
+    constructor, as in `@deprecated` or `@override`. Tools, and code using
+    reflection, can read a declaration's metadata.
 - term: "Microtask"
   short_description: |-
     A short piece of work that runs before the event loop handles
@@ -1370,6 +1380,15 @@
     - "language"
     - "encapsulation"
 
+- term: "Literal"
+  short_description: |-
+    A notation in source code that directly denotes a fixed value.
+  long_description: |-
+    A literal is a notation in source code that directly represents a fixed
+    value, rather than computing one. Examples include number literals like
+    `42` and `3.14`, string literals like `'hello'`, the boolean literals
+    `true` and `false`, the `null` literal, and collection literals like
+    `[1, 2, 3]` and `{'a': 1}`.
 - term: "Lockfile"
   short_description: |-
     A file named pubspec.lock that specifies the versions of each dependency.
@@ -1487,6 +1506,16 @@
     - "Obvious expression type"
     - "Clear type"
 
+- term: "Operator"
+  short_description: |-
+    A token that denotes an operation, such as `+`, `==`, or `[]`.
+  long_description: |-
+    An operator is a special token (sometimes a pair of tokens) that applies
+    an operation to one or more operands and produces a result. Most
+    operators are syntactic sugar for instance methods, so a class can
+    override many of them, such as `+` or `==`, to define how its instances
+    behave with those operators. A few operators, such as `&&`, `||`, and
+    the assignment operators, can't be overridden.
 - term: "Override inference"
   short_description: |-
     How missing types in a method declaration are inferred.
@@ -2300,6 +2329,16 @@
   alternate:
     - "Super-initializer parameter"
 
+- term: "Symbol"
+  short_description: |-
+    An immutable representation of an identifier, used by reflection.
+  long_description: |-
+    A symbol represents an operator or an identifier declared in a Dart
+    program, written as `#` followed by the name, as in `#print`. Symbols
+    are used by the reflection (mirrors) API to refer to declarations by
+    name. Because a symbol literal is resolved at compile time, it keeps
+    referring to the same declaration even when a minifier renames
+    identifiers in the compiled output.
 - term: "Transitive dependency"
   short_description: |-
     A dependency that a package indirectly uses because
