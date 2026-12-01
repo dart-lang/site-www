@@ -233,7 +233,7 @@ In return, you have the fewest restrictions as the class maintainer.
 You can add new methods, turn constructors into factory constructors, etc.
 without worrying about breaking any downstream users.
 
-<a id="the-sealed-modifer" aria-hidden="true"></a>
+<FragmentTarget id="the-sealed-modifer" />
 
 ## The `sealed` modifier
 

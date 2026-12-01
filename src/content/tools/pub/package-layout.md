@@ -147,7 +147,7 @@ This is the perfect place to introduce people to your code.
 For guidance on how to write a great README, see
 [Writing package pages](/tools/pub/writing-package-pages).
 
-<a id="changelogmd" aria-hidden="true"></a>
+<FragmentTarget id="changelogmd" />
 
 ## CHANGELOG.md {:#changelog}
 

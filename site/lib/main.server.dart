@@ -9,6 +9,7 @@ import 'package:jaspr_content/jaspr_content.dart' hide BlogLayout;
 import 'package:jaspr_content/theme.dart';
 import 'package:path/path.dart' as path;
 import 'package:site_shared/components/common/card.dart';
+import 'package:site_shared/components/common/fragment_target.dart';
 import 'package:site_shared/components/common/tabs.dart';
 import 'package:site_shared/components/common/youtube_embed.dart';
 import 'package:site_shared/components/tutorial/quiz.dart';
@@ -91,6 +92,7 @@ void main() {
       const Stepper(),
       const YoutubeEmbed(),
       const FileTree(),
+      const FragmentTargetMarkdownComponent(),
       const Quiz(),
       const SummaryCard(),
       const TutorialOutline(showUnitTitle: false),

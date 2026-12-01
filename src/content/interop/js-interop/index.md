@@ -54,8 +54,8 @@ keep these interoperability and performance practices in mind:
 [Get started with JavaScript interop]: /interop/js-interop/start
 [How to mock JavaScript interop objects]: /interop/js-interop/mock
 
-<a id="next-generation-js-interop" aria-hidden="true"></a>
-<a id="deprecated-features" aria-hidden="true"></a>
+<FragmentTarget id="next-generation-js-interop" />
+<FragmentTarget id="deprecated-features" />
 
 ## Additional resources {: #additional-resources }
 

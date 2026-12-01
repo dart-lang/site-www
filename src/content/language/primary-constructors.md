@@ -96,7 +96,7 @@ For code examples and migration guidance, see
 [Parameter modifier restrictions](#parameter-modifier-restrictions).
 :::
 
-<a id="primary-initializer-scope" aria-hidden="true"></a>
+<FragmentTarget id="primary-initializer-scope" />
 
 ## Primary constructor scopes
 

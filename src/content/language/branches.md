@@ -78,7 +78,8 @@ Case clauses in if statements require
 a [language version][] of at least 3.0.
 :::
 
-<a id="switch"></a>
+<FragmentTarget id="switch" />
+
 ## Switch statements
 
 A `switch` statement evaluates a value expression against a series of cases.
@@ -113,7 +114,7 @@ switch (command) {
 }
 ```
 
-<a id="switch-share"></a>
+<FragmentTarget id="switch-share" />
 
 Empty cases fall through to the next case, allowing cases to share a body. 
 For an empty case that does not fall through,
@@ -257,7 +258,8 @@ Exhaustiveness checking would inform you of the missing subtype.
 This allows you to use Dart in a somewhat 
 [functional algebraic datatype style](https://en.wikipedia.org/wiki/Algebraic_data_type). 
 
-<a id="when"></a>
+<FragmentTarget id="when" />
+
 ## Guard clause
 
 To set an optional guard clause after a `case` clause, use the keyword `when`.

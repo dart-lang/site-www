@@ -105,7 +105,8 @@ extension SmartIterable<T> on Iterable<T> {
 
 [extensions]: /language/extension-methods
 
-<a id="do-name-libraries-and-source-files-using-lowercase_with_underscores"></a>
+<FragmentTarget id="do-name-libraries-and-source-files-using-lowercase_with_underscores" />
+
 ### DO name packages, directories, and source files using `lowercase_with_underscores` {:#do-name-packages-and-file-system-entities-using-lowercase-with-underscores}
 
 {% render 'linter-rule-mention.md', rules:'file_names, package_names' %}
@@ -282,7 +283,7 @@ var tvSet = Television();
 var mrRogers = 'hello, neighbor';
 ```
 
-<a id="prefer-using-_-__-etc-for-unused-callback-parameters" aria-hidden="true"></a>
+<FragmentTarget id="prefer-using-_-__-etc-for-unused-callback-parameters" />
 
 ### PREFER using wildcards for unused callback parameters
 
@@ -499,7 +500,8 @@ formatting the code by hand and trying to make it more readable. Think of
 `dart format` as a partnership where you work together, sometimes iteratively, 
 to produce beautiful code.
 
-<a id="avoid-lines-longer-than-80-characters"></a>
+<FragmentTarget id="avoid-lines-longer-than-80-characters" />
+
 ### PREFER lines 80 characters or fewer
 
 {% render 'linter-rule-mention.md', rules:'lines_longer_than_80_chars' %}
@@ -529,7 +531,8 @@ shorter ones can alter the program.
 
 [configure]: /tools/dart-format#page-width
 
-<a id="do-use-curly-braces-for-all-flow-control-structures"></a>
+<FragmentTarget id="do-use-curly-braces-for-all-flow-control-structures" />
+
 ### DO use curly braces for all flow control statements
 
 {% render 'linter-rule-mention.md', rules:'curly_braces_in_flow_control_structures' %}

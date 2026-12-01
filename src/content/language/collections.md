@@ -37,7 +37,8 @@ objects to this list, the analyzer or runtime raises an error. For more
 information, read about [type inference][].
 :::
 
-<a id="trailing-comma"></a>
+<FragmentTarget id="trailing-comma" />
+
 You can add a comma after the last item in a Dart collection literal.
 This _trailing comma_ doesn't affect the collection,
 but it can help prevent copy-paste errors.
@@ -301,9 +302,9 @@ and control flow elements.
 To learn more about collection elements, see the following
 sections.
 
-<a id="control-flow-operators" aria-hidden="true"></a>
-<a id="spread-operators" aria-hidden="true"></a>
-<a id="collection-operators" aria-hidden="true"></a>
+<FragmentTarget id="control-flow-operators" />
+<FragmentTarget id="spread-operators" />
+<FragmentTarget id="collection-operators" />
 
 ### Expression elements {: #expression-element }
 

@@ -154,7 +154,7 @@ print(i[!!!].isEven);
 ```
 
 
-<a id="redundant-check" aria-hidden="true"></a>
+<FragmentTarget id="redundant-check" />
 
 :::note
 You can work around all of these non-promotion examples by adding

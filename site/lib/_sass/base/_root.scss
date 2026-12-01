@@ -3,6 +3,12 @@
 $base_primary_color: #1967d2;
 
 // Root variables shared by both light and dark mode.
+:root {
+  // Site layout sizes.
+  --site-header-height: 3.25rem;
+  --site-subheader-height: 2.5rem;
+}
+
 body {
   // Site typography.
   --site-ui-fontFamily: 'Google Sans Flex', 'Roboto', ui-sans, sans-serif;
@@ -13,10 +19,6 @@ body {
   --site-fontWeight-normal: 400;
   --site-fontWeight-bold: 600;
   --site-fontWeight-bolder: 700;
-
-  // Site layout sizes.
-  --site-header-height: 3.25rem;
-  --site-subheader-height: 2.5rem;
 
   // Site visual hierarchy levels.
   --site-z-base: 1;
