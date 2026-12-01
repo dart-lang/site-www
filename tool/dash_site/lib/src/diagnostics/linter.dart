@@ -74,11 +74,16 @@ final Future<List<Map<String, Object?>>> _lintDocs = () async {
     }
 
     rule['sets'] = {
-      if (coreRules.contains(ruleName) || coreRules.contains(rawName))
-        ...['core', 'recommended', 'flutter'],
+      if (coreRules.contains(ruleName) || coreRules.contains(rawName)) ...[
+        'core',
+        'recommended',
+        'flutter',
+      ],
       if (recommendedRules.contains(ruleName) ||
-          recommendedRules.contains(rawName))
-        ...['recommended', 'flutter'],
+          recommendedRules.contains(rawName)) ...[
+        'recommended',
+        'flutter',
+      ],
       if (flutterRules.contains(ruleName) || flutterRules.contains(rawName))
         'flutter',
     }.toList(growable: false);

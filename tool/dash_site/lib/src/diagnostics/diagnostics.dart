@@ -167,9 +167,7 @@ class DiagnosticInformation {
     return buffer.toString();
   }
 
-  static final RegExp _quotedCodePattern = RegExp(
-    r"(?<!\w)'([^'\n]+)'(?!\w)",
-  );
+  static final RegExp _quotedCodePattern = RegExp(r"(?<!\w)'([^'\n]+)'(?!\w)");
 
   /// Return a version of the [text] in which characters that have special
   /// meaning in markdown have been escaped.
