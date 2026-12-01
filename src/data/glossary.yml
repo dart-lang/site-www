@@ -17,6 +17,15 @@
     - "compilation"
     - "deployment"
       
+- term: "Argument"
+  short_description: |-
+    A value passed to a function or method when it's called.
+  long_description: |-
+    An argument is a value supplied for a parameter when a function,
+    method, or constructor is invoked. In the call `add(2, 3)`, the values
+    `2` and `3` are arguments. Arguments are sometimes called actual
+    parameters, in contrast to the formal parameters declared by the
+    function.
 - term: "Application package"
   short_description: |-
     A Dart package that contains a runnable application.
@@ -788,6 +797,16 @@
     - "pub"
     - "packages"
 
+- term: "Expression"
+  short_description: |-
+    A piece of code that evaluates to a value.
+  long_description: |-
+    An expression is a fragment of code that can be evaluated to produce a
+    value, such as `x + 1`, a function call, or a conditional expression
+    like `flag ? 'yes' : 'no'`. Expressions can appear wherever a value is
+    expected, including inside other expressions. Unlike a statement, an
+    expression doesn't perform an action on its own; it's evaluated for its
+    value.
 - term: "Extension type"
   short_description: |-
     A compile-time wrapper that provides a zero-cost abstraction
@@ -1559,6 +1578,15 @@
     - "type inference"
     - "understanding diagnostics"
 
+- term: "Parameter"
+  short_description: |-
+    A variable declared by a function to receive an argument value.
+  long_description: |-
+    A parameter is a variable named in the declaration of a function,
+    method, or constructor, which receives the value of the corresponding
+    argument when the function is called. Dart parameters can be required
+    or optional, positional or named. In the declaration
+    `void greet(String name)`, `name` is a parameter.
 - term: "Package"
   short_description: |-
     A directory with a collection of Dart libraries, resources,
@@ -2130,6 +2158,15 @@
     - "Sound type system"
     - "Type safety"
 
+- term: "Statement"
+  short_description: |-
+    A piece of code that performs an action but doesn't produce a value.
+  long_description: |-
+    A statement is a fragment of code that carries out an action, such as
+    declaring a variable, assigning a value, or controlling the flow of
+    execution with `if`, `for`, or `return`. Unlike an expression, a
+    statement isn't evaluated for a value and can't appear where a value is
+    expected. Most statements end with a semicolon.
 - term: "Subclass"
   short_description: |-
     A class that inherits the implementation of another class.
