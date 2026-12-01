@@ -48,7 +48,6 @@ consult the [Dart API reference.][Dart API]
 
 [dart:js_interop](/interop/js-interop)
 : APIs for interop with the web platform.
-  Along with `package:web`, `dart:js_interop` replaces `dart:html`.
 
 
 As mentioned, these pages are just an overview;
@@ -107,25 +106,60 @@ The following table lists the Dart core libraries that work on the
 
 ## Web platform libraries
 
-The following table lists the Dart core libraries that work on the
-[Dart web platform](/overview#web-platform) (code compiled to JavaScript).
-The latest, recommended tools are **bolded**, and legacy tools are *italicized*
-(visit [Javascript interoperability][] for more information).
+Use these libraries and packages to access browser APIs and
+interact with JavaScript on the [Dart web platform][].
+To learn more about these libraries, check out [JavaScript interoperability][].
 
-| Library                                       | Notes                         |
-|-----------------------------------------------|-------------------------------|
-| [**`package:web`**][pkg-web] <br>Lightweight browser API bindings built around JS interop | Replaces all `dart:*` web libraries. Read the [migration guide][html-web]. |
-| [**`dart:js_interop`**][js-interop] <br>Interop with JavaScript and browser APIs. | Replaces `package:js`. |
-| [**`dart:js_interop_unsafe`**][js-interop-unsafe] <br>Utility methods to manipulate JavaScript objects dynamically. | Replaces `dart:js_util`. |
-| [*`dart:html`*][dart-html] *(legacy)* <br>HTML elements and other resources for web-based applications. | Use `package:web` instead. |
-| [*`dart:indexed_db`*][dart-indexed_db] *(legacy)* <br>Client-side key-value store with support for indexes.  | Use `package:web` instead. |
-| [*`dart:js`*][dart-js], [*`dart:js_util`*][dart-js_util], [*`package:js`*][package-js] *(legacy)* <br>Low-level primitives and higher-level annotations for JS interop. | Use `dart:js_interop` or `dart:js_interop_unsafe` instead. |
-| [*`dart:svg`*][dart-svg] *(legacy)* <br>Scalable Vector Graphics.  | Use `package:web` instead. |
-| [*`dart:web_audio`*][dart-web_audio] *(legacy)* <br>High-fidelity audio programming in the browser. | Use `package:web` instead. |
-| [*`dart:web_gl`*][dart-web_gl] *(legacy)* <br>3D programming in the browser. | Use `package:web` instead. |
+[`package:web`][pkg-web]
+: Access browser APIs, including the DOM.
+
+[`dart:js_interop`][js-interop]
+: Declare bindings to JavaScript APIs and
+  convert values between Dart and JavaScript.
+
+[`dart:js_interop_unsafe`][js-interop-unsafe]
+: Access JavaScript properties and call methods by name at runtime.
+
+[Dart web platform]: /overview#web-platform
+[JavaScript interoperability]: /interop/js-interop
+[pkg-web]: {{site.pub-pkg}}/web
+[js-interop]: {{site.dart-api}}/dart-js_interop/dart-js_interop-library.html
+[js-interop-unsafe]: {{site.dart-api}}/dart-js_interop_unsafe/dart-js_interop_unsafe-library.html
+
+### Legacy web libraries
+
+If your code uses `dart:html` or ones of the following legacy web libraries,
+follow [Migrate to `package:web`][migrate-to-web].
+
+| Legacy library | Replacement |
+|----------------|-------------|
+| [`dart:html`][dart-html] <br>HTML elements and other resources for web-based applications. | `package:web` |
+| [`dart:indexed_db`][dart-indexed_db] <br>Client-side key-value store with support for indexes. | `package:web` |
+| [`dart:js`][dart-js], [`dart:js_util`][dart-js_util], [`package:js`][package-js] <br>Low-level primitives and higher-level annotations for JS interop. | `dart:js_interop` or `dart:js_interop_unsafe` |
+| [`dart:svg`][dart-svg] <br>Scalable Vector Graphics. | `package:web` |
+| [`dart:web_audio`][dart-web_audio] <br>High-fidelity audio programming in the browser. | `package:web` |
+| [`dart:web_gl`][dart-web_gl] <br>3D programming in the browser. <br/>| `package:web` |
 
 {:.table .table-striped}
 
+:::warning
+These legacy web libraries are deprecated and no longer actively maintained.
+A future Dart release will remove them and
+code that uses them will no longer compile.
+
+To prepare for their removal,
+[migrate to `package:web` and `dart:js_interop`][migrate-to-web].
+:::
+
+[migrate-to-web]: /interop/js-interop/package-web
+[dart-html]: {{site.dart-api}}/dart-html/dart-html-library.html
+[dart-indexed_db]: {{site.dart-api}}/dart-indexed_db/dart-indexed_db-library.html
+[dart-js]: {{site.dart-api}}/dart-js/dart-js-library.html
+[package-js]: {{site.pub-pkg}}/js
+[dart-js_util]: {{site.dart-api}}/dart-js_util/dart-js_util-library.html
+[dart-svg]: {{site.dart-api}}/dart-svg/dart-svg-library.html
+[dart-web_audio]: {{site.dart-api}}/dart-web_audio/dart-web_audio-library.html
+[dart-web_gl]: {{site.dart-api}}/dart-web_gl/dart-web_gl-library.html
 
 <!---
 Multi-platform libraries
@@ -153,24 +187,7 @@ Native platform libraries
 [dart-mirrors]: {{site.dart-api}}/dart-mirrors/dart-mirrors-library.html
 
 <!---
-Web platform libraries
--->
-[pkg-web]: {{site.pub-pkg}}/web
-[js-interop]: {{site.dart-api}}/dart-js_interop/dart-js_interop-library.html
-[js-interop-unsafe]: {{site.dart-api}}/dart-js_interop_unsafe/dart-js_interop_unsafe-library.html
-[dart-html]: {{site.dart-api}}/dart-html/dart-html-library.html
-[dart-indexed_db]: {{site.dart-api}}/dart-indexed_db/dart-indexed_db-library.html
-[dart-js]: {{site.dart-api}}/dart-js/dart-js-library.html
-[package-js]: {{site.pub-pkg}}/js
-[dart-js_util]: {{site.dart-api}}/dart-js_util/dart-js_util-library.html
-[dart-svg]: {{site.dart-api}}/dart-svg/dart-svg-library.html
-[dart-web_audio]: {{site.dart-api}}/dart-web_audio/dart-web_audio-library.html
-[dart-web_gl]: {{site.dart-api}}/dart-web_gl/dart-web_gl-library.html
-
-<!---
 Misc
 -->
 [development JavaScript compiler]: /tools/webdev#serve
 [jit]: /overview#native-platform
-[JavaScript interoperability]: /interop/js-interop
-[html-web]: /interop/js-interop/package-web
