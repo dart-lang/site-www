@@ -205,6 +205,16 @@
     - "Function callback"
     - "Callback function"
 
+- term: "Cast"
+  short_description: |-
+    An operation that treats an expression as having a specified type.
+  long_description: |-
+    A cast uses the `as` operator to treat an expression as having a type
+    other than its static type, usually a subtype. For example, `x as String`
+    treats `x` as a `String`. If the value's runtime type doesn't match, the
+    cast throws an exception. Some collection classes also provide `cast()`
+    methods that return a view of the collection with a different element
+    type.
 - term: "Closurization"
   short_description: |-
     The process of turning a method or function into a closure.
@@ -826,6 +836,16 @@
   alternate:
     - "Procedure"
 
+- term: "Generic"
+  short_description: |-
+    A type or function that works over a range of types through type parameters.
+  long_description: |-
+    A generic class, method, or function declares one or more type
+    parameters, which are filled in with concrete types at each use. For
+    example, `List<E>` is generic: `E` stands for the element type, so a
+    `List<String>` only accepts strings. Generics keep code type-safe and
+    avoid duplication, because one implementation works for many types
+    without giving up static type checking.
 - term: "Getter"
   short_description: |-
     A special method that provides read access to an object's properties.
@@ -1222,6 +1242,15 @@
   alternate:
     - "with mixin"
 
+- term: "Mixin class"
+  short_description: |-
+    A class that can also be used as a mixin with the `with` keyword.
+  long_description: |-
+    A mixin class is a class declared with the `mixin class` modifier. It can
+    be used both as an ordinary class, which other classes can extend, and
+    as a mixin, whose members other classes can reuse through the `with`
+    keyword. A mixin class can't declare constructors other than an optional
+    unnamed factory constructor, and it can't extend anything except `Object`.
 - term: "Null safety"
   short_description: |-
     A feature of Dart's type system where variables can't
@@ -2479,6 +2508,15 @@
     - "typedef"
     - "alias"
 
+- term: "Type test"
+  short_description: |-
+    A check, using `is` or `is!`, of whether a value has a given type.
+  long_description: |-
+    A type test uses the `is` operator to check whether an object's runtime
+    type is a subtype of a given type, or `is!` to check that it isn't. When
+    a type test on a local variable succeeds, the variable is promoted to
+    the tested type in the code that follows, so its members can be used
+    without a cast.
 - term: "Uninitialized"
   short_description: |-
     A variable that has been declared but has not yet been assigned a value.
