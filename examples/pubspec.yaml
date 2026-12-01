@@ -16,7 +16,6 @@ workspace:
   - extension_methods
   - fetch_data
   - futures
-  - html
   - iterables
   - language
   - misc
