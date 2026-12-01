@@ -33,7 +33,7 @@ dependencies:
     git:
       url: https://github.com/flutter/website
       path: packages/site_shared
-      ref: f8b8694b2b1aff308f1385c47aaa9c82a5d75047
+      ref: c8d5e8e5f61ae727679f620c6a5f40c844d59369
   universal_web: ^1.1.1+2
   # Used to build the Atom feed for the blog.
   xml: ^7.1.0
@@ -44,7 +44,7 @@ dev_dependencies:
     git:
       url: https://github.com/flutter/website
       path: packages/analysis_defaults
-      ref: f8b8694b2b1aff308f1385c47aaa9c82a5d75047
+      ref: c8d5e8e5f61ae727679f620c6a5f40c844d59369
   build_runner: ^2.16.2
   build_web_compilers: ^4.8.12
   jaspr_builder: ^0.24.0-beta.2

@@ -13,7 +13,7 @@ dependencies:
     git:
       url: https://github.com/flutter/website
       path: packages/excerpter
-      ref: f8b8694b2b1aff308f1385c47aaa9c82a5d75047
+      ref: c8d5e8e5f61ae727679f620c6a5f40c844d59369
   fbh_front_matter: ^0.0.1
   html_unescape: ^2.0.0
   http: ^1.6.0
@@ -31,5 +31,5 @@ dev_dependencies:
     git:
       url: https://github.com/flutter/website
       path: packages/analysis_defaults
-      ref: f8b8694b2b1aff308f1385c47aaa9c82a5d75047
+      ref: c8d5e8e5f61ae727679f620c6a5f40c844d59369
   test: ^1.33.0
