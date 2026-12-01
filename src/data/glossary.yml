@@ -788,6 +788,26 @@
     - "pub"
     - "packages"
 
+- term: "Doc comment"
+  short_description: |-
+    A documentation comment, written with `///`, that dart doc turns into API docs.
+  long_description: |-
+    A doc comment is a comment that documents a library, class, member, or
+    other declaration. Doc comments start with `///` (or use a `/** ... */`
+    block) and are written in Markdown. The dart doc tool processes them
+    into generated API documentation. Inside a doc comment, square brackets
+    such as `[String]` create links to the documentation for the named
+    identifier.
+- term: "Export"
+  short_description: |-
+    A directive that re-exports another library's API from this library.
+  long_description: |-
+    An export directive (`export '...';`) makes the API of another library
+    part of this library's own API, so code that imports this library can
+    also use the exported names. Exports let a library present a single,
+    curated API surface built from several internal libraries. Like imports,
+    exports support `show` and `hide` combinators to select which names are
+    re-exported.
 - term: "Extension type"
   short_description: |-
     A compile-time wrapper that provides a zero-cost abstraction
@@ -1370,6 +1390,16 @@
     - "language"
     - "encapsulation"
 
+- term: "Import"
+  short_description: |-
+    A directive that makes another library's API available in this library.
+  long_description: |-
+    An import directive (`import '...';`) gives a library access to the
+    top-level names of another library. An import can bind the library to a
+    prefix with `as`, restrict the visible names with `show` and `hide`
+    combinators, or load the library lazily with `deferred as`. Dart code
+    commonly imports `dart:` core libraries, packages, and other files in
+    the same package.
 - term: "Lockfile"
   short_description: |-
     A file named pubspec.lock that specifies the versions of each dependency.
@@ -2130,6 +2160,16 @@
     - "Sound type system"
     - "Type safety"
 
+- term: "Soundness"
+  short_description: |-
+    The guarantee that a value's runtime type always matches its static type.
+  long_description: |-
+    Soundness is the property that Dart's type system, together with runtime
+    checks, guarantees that an expression evaluated to a value of its static
+    type: if the static type of an expression is `String`, its value really
+    is a string when the program runs. Because Dart is sound, the compiler
+    can optimize based on types, and features such as type promotion are
+    reliable. Sound null safety extends this guarantee to non-nullable types.
 - term: "Subclass"
   short_description: |-
     A class that inherits the implementation of another class.
