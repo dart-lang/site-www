@@ -229,7 +229,7 @@ class RadioButtonWidget extends Widget {
 Only add doc comments when providing context, caveats, or usage details
 not immediately obvious from the surrounding context.
 
-<a id="prefer-starting-function-or-method-comments-with-third-person-verbs" aria-hidden="true"></a>
+<FragmentTarget id="prefer-starting-function-or-method-comments-with-third-person-verbs" />
 
 ### PREFER starting comments of a function or method with third-person verbs if its main purpose is a side effect
 

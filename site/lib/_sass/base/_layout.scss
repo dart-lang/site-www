@@ -1,3 +1,19 @@
+:root {
+  // Keep fragment targets below the sticky header and table of contents.
+  scroll-padding-top: calc(
+    var(--site-header-height) + var(--site-subheader-height) + 1.25rem
+  );
+
+  // The top TOC is hidden on wide screens.
+  @media (min-width: 1200px) {
+    --site-subheader-height: 0rem;
+  }
+
+  &:has(> body[data-toc="false"], > body.no-toc) {
+    --site-subheader-height: 0rem;
+  }
+}
+
 #page-content {
   display: flex;
   min-width: 0;
@@ -54,25 +70,10 @@
   justify-content: space-between;
 }
 
-body {
-  // If configured to, hide the sidenav in the wide layout
-  // unless specifically opened.
-  &.sidenav-hidden:not(.open_menu) {
-    #sidenav {
-      display: none;
-    }
-  }
-
-  // The top TOC is not shown on narrow screens.
-  @media (min-width: 1200px) {
-    --site-subheader-height: 0rem;
-  }
-
-  // If the TOC is disabled, reduce the subheader height to
-  // ensure offset calculations are still correct.
-  &[data-toc="false"], &.no-toc {
-    --site-subheader-height: 0rem;
-  }
+// If configured to, hide the sidenav in the wide layout
+// unless specifically opened.
+body.sidenav-hidden:not(.open_menu) #sidenav {
+  display: none;
 }
 
 .container {

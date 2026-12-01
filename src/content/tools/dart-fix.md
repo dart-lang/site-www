@@ -93,7 +93,8 @@ Package maintainers can use this option to verify their data-driven fixes.
 To learn how to configure and run these tests,
 see [Test your fixes][].
 
-<a id="customization"></a>
+<FragmentTarget id="customization" />
+
 ## Customize analysis-driven fixes {:#customize}
 
 The `dart fix` command only applies fixes
@@ -176,7 +177,8 @@ the Dart analyzer scans the project for issues that `dart fix` can repair.
 If it finds issues for repair,
 the editor can display prompts and offer quick fixes (code actions).
 
-<a id="vs-code-support"></a>
+<FragmentTarget id="vs-code-support" />
+
 ### VS Code
 
 In VS Code,

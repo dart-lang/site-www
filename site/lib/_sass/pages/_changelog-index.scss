@@ -582,7 +582,6 @@ body.dark-mode {
       margin-bottom: 0;
       font-size: 1.5rem;
       color: var(--site-base-fgColor);
-      scroll-margin-top: calc(var(--site-header-height) + 1.5rem);
     }
 
     .version-items {
@@ -596,7 +595,6 @@ body.dark-mode {
     padding: 0; // Reset default card padding if any, we'll use inner elements
     display: flex;
     flex-direction: column;
-    scroll-margin-top: calc(var(--site-header-height) + 1.5rem);
 
     &.highlighted-card {
       border-color: var(--site-primary-color);

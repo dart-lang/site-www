@@ -418,7 +418,8 @@ Keep these namespacing rules in mind:
 
 [`@JS()`]: {{site.dart-api}}/dart-js_interop/JS-class.html
 
-<a id="exporting-dart-functions-and-objects-to-js" aria-hidden="true"></a>
+<FragmentTarget id="exporting-dart-functions-and-objects-to-js" />
+
 ## Export Dart functions and objects to JS {:#export}
 
 The preceding sections show how to call JS members from Dart.

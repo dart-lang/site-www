@@ -258,7 +258,7 @@ Instead, the typical workflow is:
 4. Change your pubspec to point to the now hosted version of its dependent.
 5. Publish your main package too, if you want.
 
-<a id="sdk" aria-hidden="true"></a>
+<FragmentTarget id="sdk" />
 
 ### SDK packages
 
@@ -282,7 +282,7 @@ If it's `flutter`, the dependency is satisfiable as long as:
 
 If it's an unknown identifier, the dependency is always considered unsatisfied.
 
-<a id="source-descriptors" aria-hidden="true"></a>
+<FragmentTarget id="source-descriptors" />
 
 ## Package descriptors
 
