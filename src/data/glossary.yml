@@ -829,20 +829,20 @@
 - term: "Future"
   short_description: |-
     An object that represents a value or error that will be available later.
-    A Future is the result of an asynchronous computation:
+    A future is the result of an asynchronous computation:
     instead of blocking until the work is done,
-    the function returns a Future immediately,
-    and the Future completes with the result when the work finishes.
+    the function returns a future immediately,
+    and the future completes with the result when the work finishes.
   long_description: |-
     A `Future<T>` represents a computation that hasn't completed yet
     and will eventually produce a value of type `T` or an error.
 
-    Async functions (declared with `async`) always return a Future,
+    Async functions (declared with `async`) always return a `Future`,
     even if they don't explicitly return one.
-    You consume a Future either by awaiting it inside another async function,
+    You consume a future either by awaiting it inside another async function,
     or by registering callbacks with `then()` and `catchError()`.
 
-    A Future can be in one of two states: *uncompleted*,
+    A future can be in one of two states: *uncompleted*,
     or *completed* — either with a value or with an error.
     Errors that aren't handled are reported as uncaught asynchronous errors.
   related_links:
@@ -2210,8 +2210,8 @@
 - term: "Stream"
   short_description: |-
     A sequence of asynchronous events.
-    Where a Future provides a single value that arrives later,
-    a Stream can deliver many values (or errors) over time,
+    Where a future provides a single value that arrives later,
+    a stream can deliver many values (or errors) over time,
     and you listen to it to receive them.
   long_description: |-
     A `Stream<T>` is a source of events of type `T` that arrive over time,
