@@ -788,6 +788,27 @@
     - "pub"
     - "packages"
 
+- term: "Enum"
+  short_description: |-
+    A type whose values are a fixed list of named constants.
+  long_description: |-
+    An enum (short for enumerated type) declares a type whose values are a
+    fixed, enumerated list of named constants, such as the four directions
+    or the states of a connection. Each value is an instance of the enum
+    class, has an `index` based on its position in the declaration, and can
+    be used anywhere the enum type is expected, including in exhaustive
+    `switch` expressions and statements.
+- term: "Enhanced enum"
+  short_description: |-
+    An enum that declares fields, methods, and const constructors, like a class.
+  long_description: |-
+    An enhanced enum is an enum that, like a class, can declare fields,
+    methods, and const constructors. Each enum value passes arguments to the
+    constructor and can carry its own data and behavior, which removes the
+    need for parallel maps or helper functions that switch over the values.
+    Enhanced enums can't declare getters, setters, or instance fields named
+    `values`, and the last declaration in the enum body must be the
+    semicolon separating the values from the members.
 - term: "Extension type"
   short_description: |-
     A compile-time wrapper that provides a zero-cost abstraction
@@ -809,6 +830,16 @@
     - "extension-type"
     - "zero-cost wrapper"
 
+- term: "Factory constructor"
+  short_description: |-
+    A constructor that doesn't always create a new instance of its class.
+  long_description: |-
+    A factory constructor, declared with the `factory` keyword, can return
+    an object that isn't a new instance of its class: for example, an object
+    from a cache, an instance of a subtype, or an object created by
+    delegating to a generative constructor of another class. Because a
+    factory constructor doesn't necessarily create a new instance, it has no
+    initializer list and can't access `this`.
 - term: "Function"
   short_description: |-
     An umbrella term to refer to top-level functions, local functions,
@@ -2300,6 +2331,16 @@
   alternate:
     - "Super-initializer parameter"
 
+- term: "Switch expression"
+  short_description: |-
+    An expression that produces a value by matching against patterns.
+  long_description: |-
+    A switch expression evaluates an expression, matches the result against
+    the pattern of each of its cases, and produces the value of the first
+    matching case's body expression. Unlike a switch statement, a switch
+    expression can appear anywhere an expression is expected, and it must be
+    exhaustive: every possible value of the matched type must be covered by
+    a case, possibly through a wildcard pattern.
 - term: "Transitive dependency"
   short_description: |-
     A dependency that a package indirectly uses because
