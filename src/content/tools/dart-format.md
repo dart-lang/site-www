@@ -159,11 +159,11 @@ The `trailing_commas` option requires at least 3.8.
 
 #### Disable formatting
 
-Use `// dart format off` to disable formatting and
-`// dart format on` to re-enable it.
-The comments must match exactly,
+To disable formatting for a region of code,
+add `// dart format off` before the region and
+`// dart format on` after it to re-enable formatting.
+The marker comments must match exactly,
 and regions can't overlap or nest.
-These comments require a [language version][] of at least 3.7.
 
 <?code-excerpt "misc/lib/tools/dart_format.dart (disable-formatting)"?>
 ```dart
@@ -180,8 +180,10 @@ void main() {
 }
 ```
 
-Check out the [formatter configuration guide][]
-for more details.
+:::version-note
+The formatter respects `// dart format off` and `// dart format on` comments
+only in files with a [language version][] of at least 3.7.
+:::
 
 ## Learn more
 
@@ -201,5 +203,3 @@ Check out the [formatter FAQ][] for more context behind formatting decisions.
 [`analysis_options.yaml`]: /tools/analysis
 [language version]: /language/versioning
 [formatter FAQ]: {{site.repo.dart.org}}/dart_style/wiki/FAQ
-[formatter configuration guide]:
-  {{site.repo.dart.org}}/dart_style/wiki/Configuration#disabling-formatting
