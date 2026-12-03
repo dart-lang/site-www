@@ -6,6 +6,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 import 'package:site_shared/components/common/button.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../../models/blog.dart';
 import '../../pages/atom_feed.dart';
@@ -34,7 +35,7 @@ class PostInfo extends StatelessComponent {
       ]),
       div(classes: 'post-info-actions', [
         const Button(
-          icon: 'rss_feed',
+          icon: MaterialSymbols.rss_feed,
           href: blogAtomFeedPath,
           title: blogAtomSubscribeTitle,
           attributes: {'type': blogAtomMimeType},
