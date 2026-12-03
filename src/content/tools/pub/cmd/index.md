@@ -108,7 +108,7 @@ globally available so you can run scripts from that package's `bin` directory.
 
 Instead, use [`dart install`][] to install command-line tools globally
 as standalone native executables,
-or [`dart run`][remote-run] (`dart run <package>@`) to run
+or [`dart run <package>@`][remote-run] to run
 remote package executables without installing them.
 
 ### Deploying packages and apps
@@ -131,7 +131,7 @@ For any package that defines command-line tools under the `bin/` directory,
 add an [`executables`][] section to the `pubspec.yaml` file.
 When you list a script under `executables`,
 users can install it globally using [`dart install`][]
-or run it directly using [`dart run`][remote-run].
+or run it directly using [`dart run <package>@`][remote-run].
 For details, refer to [Packaging and distributing Dart CLI tools][].
 
 

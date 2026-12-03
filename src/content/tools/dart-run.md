@@ -62,10 +62,13 @@ while `:<EXECUTABLE>` and `<DESCRIPTOR>` are optional:
   (for example, a Git repository, local path, or custom package server).
   Quote YAML descriptors so your shell passes them as a single argument.
 
+For example, the following commands run a version-constrained package
+with arguments, a non-default executable, and a Git package:
+
 ```console
 $ dart run dhttpd@^4.0.0 --path doc/api
 $ dart run coverage:test_with_coverage@
-$ dart run 'pubviz@{git: https://github.com/kevmoo/pubviz.git}'
+$ dart run "pubviz@{git: https://github.com/kevmoo/pubviz.git}"
 ```
 
 :::note

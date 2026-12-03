@@ -241,8 +241,9 @@ top of the package.
 If you create any command-line tools intended for public consumption,
 place them in the `bin` directory, which is public,
 and list them in the [`executables` section][] of the `pubspec.yaml` file.
-Users can then install a tool globally using [`dart install`][],
-or run it directly without installing it using [`dart run`][remote-run].
+Users can then install a tool globally using [`dart install`][]
+or run it directly without installing it using
+[`dart run <package>@`][remote-run].
 For details, refer to [Packaging and distributing Dart CLI tools][].
 
 It's helpful if you include an example of how to use your library.
