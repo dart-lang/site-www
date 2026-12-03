@@ -95,6 +95,9 @@ final class PrepareCrossRepoDepsCommand extends Command<int> {
     } on HttpException catch (e) {
       stderr.writeln('Error: ${e.message}');
       return 1;
+    } on IOException catch (e) {
+      stderr.writeln('Error: Network or I/O failure: $e');
+      return 1;
     } on http.ClientException catch (e) {
       stderr.writeln('Error: GitHub request failed: ${e.message}');
       return 1;

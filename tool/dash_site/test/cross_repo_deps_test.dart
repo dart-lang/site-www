@@ -53,12 +53,12 @@ dev_dependencies:
       expect(refs[1].prNumber, 99);
     });
 
-    test('handles CRLF line endings', () {
+    test('handles CRLF line endings and trailing slash in URL', () {
       const content =
           'dependencies:\r\n'
           '  site_shared:\r\n'
           '    git:\r\n'
-          '      url: https://github.com/flutter/website\r\n'
+          '      url: https://github.com/flutter/website/\r\n'
           '      path: packages/site_shared\r\n'
           '      ref: abc123 # flutter/website#42\r\n';
 

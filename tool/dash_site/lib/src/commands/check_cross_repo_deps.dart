@@ -130,6 +130,8 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
       return _failWithError(e.message, summary);
     } on HttpException catch (e) {
       return _failWithError(e.message, summary);
+    } on IOException catch (e) {
+      return _failWithError('Network or I/O error: $e', summary);
     } on http.ClientException catch (e) {
       return _failWithError('GitHub request failed: ${e.message}', summary);
     } on TimeoutException {
@@ -238,6 +240,10 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
   void _appendSummary(String content) {
     final summaryPath = Platform.environment['GITHUB_STEP_SUMMARY'];
     if (summaryPath == null || summaryPath.isEmpty) return;
-    File(summaryPath).writeAsStringSync(content, mode: FileMode.append);
+    try {
+      File(summaryPath).writeAsStringSync(content, mode: FileMode.append);
+    } on IOException catch (e) {
+      stderr.writeln('Warning: Failed to write to GITHUB_STEP_SUMMARY: $e');
+    }
   }
 }

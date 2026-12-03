@@ -18,7 +18,7 @@ const List<String> crossRepoPubspecPaths = [
 const Duration _httpTimeout = Duration(seconds: 30);
 
 final RegExp _flutterWebsiteUrlPattern = RegExp(
-  r'^https://github\.com/flutter/website(?:\.git)?$',
+  r'^https://github\.com/flutter/website(?:\.git|/)?$',
 );
 final RegExp _prTagPattern = RegExp(r'#\s*flutter/website#(\d+)');
 final RegExp _refPrefixPattern = RegExp(r'^(\s*ref:\s*)');
