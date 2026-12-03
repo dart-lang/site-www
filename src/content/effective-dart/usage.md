@@ -240,7 +240,8 @@ void error([String? message = null]) {
 }
 ```
 
-<a id="prefer-using--to-convert-null-to-a-boolean-value"></a>
+<FragmentTarget id="prefer-using--to-convert-null-to-a-boolean-value" />
+
 ### DON'T use `true` or `false` in equality operations
 
 Using the equality operator to evaluate a *non-nullable* boolean expression 

@@ -874,8 +874,8 @@ Before Dart 2.0, types weren't fully sound, and
 Dart relied heavily on runtime type checking.
 Dart 1.x code had to be migrated to Dart 2.
 
-<a id="language-version-numbers" aria-hidden="true"></a>
-<a id="per-library-language-version-selection" aria-hidden="true"></a>
+<FragmentTarget id="language-version-numbers" />
+<FragmentTarget id="per-library-language-version-selection" />
 
 ## Language versioning
 

@@ -157,6 +157,34 @@ a [language version][] of at least 3.7.
 The `trailing_commas` option requires at least 3.8.
 :::
 
+#### Disable formatting
+
+To disable formatting for a region of code,
+add `// dart format off` before the region and
+`// dart format on` after it to re-enable formatting.
+The marker comments must match exactly,
+and regions can't overlap or nest.
+
+<?code-excerpt "misc/lib/tools/dart_format.dart (disable-formatting)"?>
+```dart
+void main() {
+  // dart format off
+  const matrix = [
+    [ 1,  0,  0],
+    [ 0, -1,  0],
+    [-3,  4, 12],
+  ];
+  // dart format on
+
+  print(matrix);
+}
+```
+
+:::version-note
+The formatter respects `// dart format off` and `// dart format on` comments
+only in files with a [language version][] of at least 3.7.
+:::
+
 ## Learn more
 
 To learn about additional command-line options,

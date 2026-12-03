@@ -27,10 +27,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - sdk: 3.14.0-315.3.beta
-            experimental: false
-          - sdk: stable
+          - sdk: beta
             experimental: true
+          - sdk: 3.14.2
+            experimental: false
     continue-on-error: ${{ matrix.experimental }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -42,10 +42,9 @@ jobs:
       - name: Fetch Dart packages
         run: dart pub get
         continue-on-error: ${{ matrix.experimental }}
-# Temporarily disabled due to formatting differences between branches:
-#      - name: Check Dart code formatting
-#        run: dart run dash_site format-dart --check
-#        continue-on-error: ${{ matrix.experimental }}
+      - name: Check Dart code formatting
+        run: dart run dash_site format-dart --check
+        continue-on-error: ${{ matrix.experimental }}
       - name: Analyze Dart code
         run: dart run dash_site analyze-dart
         continue-on-error: ${{ matrix.experimental }}
@@ -65,7 +64,7 @@ jobs:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
       - name: Check Markdown for any known issues
@@ -82,7 +81,7 @@ jobs:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
       - name: Check if excerpts are up to date
@@ -97,7 +96,7 @@ jobs:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
       - name: Check if text can be replaced with site variables
@@ -112,7 +111,7 @@ jobs:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
       - name: Validate the firebase.json file

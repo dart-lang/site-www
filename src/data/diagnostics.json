@@ -818,7 +818,7 @@
   },
   {
     "id": "avoid_futureor_void",
-    "description": "_Don't use the type 'FutureOr<void>'._",
+    "description": "_Don't use the type `'FutureOr<void>'`._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when the type `FutureOr<void>`\nis used as the type of a result (to be precise: it is used in a\nposition that isn't contravariant). The type `FutureOr<void>` is\nproblematic because it may appear to encode that a result is either a\n`Future<void>`, or the result should be discarded (when it is\n`void`).  However, there is no safe way to detect whether we have one\nor the other case because an expression of type `void` can evaluate\nto any object whatsoever, including a future of any type.\n\nIt is also conceptually unsound to have a type whose meaning is\nsomething like \"ignore this object; also, take a look because it\nmight be a future\".\n\nAn exception is made for contravariant occurrences of the type\n`FutureOr<void>` (e.g., for the type of a formal parameter), and no\nwarning is emitted for these occurrences. The reason for this\nexception is that the type does not describe a result, it describes a\nconstraint on a value provided by others. Similarly, an exception is\nmade for type alias declarations, because they may well be used in a\ncontravariant position (e.g., as the type of a formal\nparameter). Hence, in type alias declarations, only the type\nparameter bounds are checked.\n\n## Example\n\n```dart\nimport 'dart:async';\n\n[!FutureOr<void>!] m() => null;\n```\n\n## Common fixes\n\nA replacement for the type `FutureOr<void>` which is often useful is\n`Future<void>?`. This type encodes that a result is either a\n`Future<void>` or it is null, and there is no ambiguity at run time\nsince no object can have both types.\n\nIt may not always be possible to use the type `Future<void>?` as a\nreplacement for the type `FutureOr<void>`, because the latter is a\nsupertype of all types, and the former is not. In this case it may be a\nuseful remedy to replace `FutureOr<void>` by the type `void`.\n",
     "hasDocumentation": true,
     "fromLint": true,
@@ -850,7 +850,7 @@
   {
     "id": "avoid_multiple_declarations_per_line",
     "description": "_Multiple variables declared on a single line._",
-    "documentation": "## Description\n\nThe analyzer produces this diagnostic when multiple variables are \ndeclared on a single line. Declaring variables on separate lines\nimproves code readability and makes debugging easier. \n\n## Example\n\nThe following code produces this diagnostic because multiple variables\nare declared on the same line:\n\n```dart\nString? foo, [!bar!], baz;\n```\n\n## Common fixes\n\nSplit the variable declarations into individual lines:\n\n```dart\nString? foo;\nString? bar;\nString? baz;\n```\n",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when multiple variables are\ndeclared on a single line. Declaring variables on separate lines\nimproves code readability and makes debugging easier.\n\n## Example\n\nThe following code produces this diagnostic because multiple variables\nare declared on the same line:\n\n```dart\nString? foo, [!bar!], baz;\n```\n\n## Common fixes\n\nSplit the variable declarations into individual lines:\n\n```dart\nString? foo;\nString? bar;\nString? baz;\n```\n",
     "hasDocumentation": true,
     "fromLint": true,
     "previousNames": []
@@ -1220,7 +1220,8 @@
   {
     "id": "cast_nullable_to_non_nullable",
     "description": "_Don't cast a nullable value to a non-nullable type._",
-    "hasDocumentation": false,
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when\nan expression whose static type is nullable\nis cast to a non-nullable type.\nCasts of expressions whose static type is `dynamic` aren't reported.\n\nA cast like this throws an exception at run time when the value is `null`,\nso it hides a null check that is easy to overlook.\n\n## Examples\n\nThe following code produces this diagnostic because\nthe parameter `o` has the nullable type `Object?`,\nbut is cast to the non-nullable type `String`:\n\n```dart\nString f(Object? o) => [!o as String!];\n```\n\nThe following code produces this diagnostic because\nthe parameter `s` has the nullable type `String?`,\nbut is cast to the non-nullable type `String`:\n\n```dart\nString f(String? s) => [!s as String!];\n```\n\n## Common fixes\n\nIf the value is never expected to be `null`,\nand the cast also changes the type,\nthen use the not-null assertion operator (`!`) before the cast\nto make the null check explicit:\n\n```dart\nString f(Object? o) => o! as String;\n```\n\nIf the value is never expected to be `null`,\nand the type being cast to is the\nnon-nullable version of the expression's static type,\nthen replace the cast with the not-null assertion operator (`!`):\n\n```dart\nString f(String? s) => s!;\n```\n\nIf the value can be `null`, then cast to a nullable type instead:\n\n```dart\nString? f(Object? o) => o as String?;\n```\n",
+    "hasDocumentation": true,
     "fromLint": true,
     "previousNames": []
   },
@@ -1255,7 +1256,7 @@
   },
   {
     "id": "class_instantiation_access_to_member",
-    "description": "_The class '{0}' doesn't have a constructor named '{1}'._\n\n_The instance member '{0}' can't be accessed on a class instantiation._\n\n_The static member '{0}' can't be accessed on a class instantiation._",
+    "description": "_The class '{0}' doesn't have a constructor named '{1}'._\n\n_The instance member '{0}' can't be accessed on a class instantiation._\n\n_The static member '{0}' can't be accessed on a class instantiation._\n\n_The type alias '{0}' doesn't have a constructor named '{1}'._",
     "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
@@ -3767,7 +3768,7 @@
   },
   {
     "id": "illegal_async_generator_return_type",
-    "description": "_Functions marked 'async*' must have a return type that is a supertype of 'Stream<T>' for some type 'T'._",
+    "description": "_Functions marked `'async*'` must have a return type that is a supertype of `'Stream<T>'` for some type `'T'`._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when the body of a function has the\n`async*` modifier even though the return type of the function isn't either\n`Stream` or a supertype of `Stream`.\n\n## Example\n\nThe following code produces this diagnostic because the body of the\nfunction `f` has the 'async*' modifier even though the return type `int`\nisn't a supertype of `Stream`:\n\n```dart\n[!int!] f() async* {}\n```\n\n## Common fixes\n\nIf the function should be asynchronous, then change the return type to be\neither `Stream` or a supertype of `Stream`:\n\n```dart\nStream<int> f() async* {}\n```\n\nIf the function should be synchronous, then remove the `async*` modifier:\n\n```dart\nint f() => 0;\n```\n",
     "hasDocumentation": true,
     "fromLint": false,
@@ -3834,7 +3835,7 @@
   },
   {
     "id": "illegal_sync_generator_return_type",
-    "description": "_Functions marked 'sync*' must have a return type that is a supertype of 'Iterable<T>' for some type 'T'._",
+    "description": "_Functions marked `'sync*'` must have a return type that is a supertype of `'Iterable<T>'` for some type `'T'`._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when the body of a function has the\n`sync*` modifier even though the return type of the function isn't either\n`Iterable` or a supertype of `Iterable`.\n\n## Example\n\nThe following code produces this diagnostic because the body of the\nfunction `f` has the 'sync*' modifier even though the return type `int`\nisn't a supertype of `Iterable`:\n\n```dart\n[!int!] f() sync* {}\n```\n\n## Common fixes\n\nIf the function should return an iterable, then change the return type to\nbe either `Iterable` or a supertype of `Iterable`:\n\n```dart\nIterable<int> f() sync* {}\n```\n\nIf the function should return a single value, then remove the `sync*`\nmodifier:\n\n```dart\nint f() => 0;\n```\n",
     "hasDocumentation": true,
     "fromLint": false,
@@ -5296,7 +5297,7 @@
   },
   {
     "id": "main_first_positional_parameter_type",
-    "description": "_The type of the first positional parameter of the 'main' function must be a supertype of 'List<String>'._",
+    "description": "_The type of the first positional parameter of the `'main'` function must be a supertype of `'List<String>'`._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when the first positional parameter\nof a function named `main` isn't a supertype of `List<String>`.\n\n## Example\n\nThe following code produces this diagnostic because `List<int>` isn't a\nsupertype of `List<String>`:\n\n```dart\nvoid main([!List<int>!] args) {}\n```\n\n## Common fixes\n\nIf the function is an entry point, then change the type of the first\npositional parameter to be a supertype of `List<String>`:\n\n```dart\nvoid main(List<String> args) {}\n```\n\nIf the function isn't an entry point, then change the name of the function:\n\n```dart\nvoid f(List<int> args) {}\n```\n",
     "hasDocumentation": true,
     "fromLint": false,
@@ -5745,7 +5746,7 @@
   },
   {
     "id": "missing_typedef_parameters",
-    "description": "_Typedefs must have an explicit list of parameters._",
+    "description": "_Typedefs must specify the type that they alias._",
     "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
@@ -6224,7 +6225,7 @@
   },
   {
     "id": "new_with_undefined_constructor",
-    "description": "_The class '{0}' doesn't have a constructor named '{1}'._",
+    "description": "_The class '{0}' doesn't have a constructor named '{1}'._\n\n_The type alias '{0}' doesn't have a constructor named '{1}'._",
     "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
@@ -6873,8 +6874,9 @@
   },
   {
     "id": "null_closures",
-    "description": "_Closure can't be 'null' because it might be invoked._",
-    "hasDocumentation": false,
+    "description": "_Don't pass 'null' as an argument where a closure is expected._",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when the literal `null`\nis passed as the argument for a parameter that expects a closure,\nin an invocation of certain functions, constructors, and methods\nin the `dart:async`, `dart:collection`, and `dart:core` libraries.\nExamples include the `orElse` parameter of `Iterable.firstWhere` and\nthe `cleanUp` parameter of `Future.wait`.\n\nWhen the parameter is nullable, its default value is typically `null`,\nso passing `null` explicitly has the same effect as omitting the argument.\n\n## Example\n\nThe following code produces this diagnostic because\n`null` is passed as the argument for the `orElse` parameter:\n\n```dart\nint f(List<int> list) {\n  return list.firstWhere((e) => e.isEven, [!orElse: null!]);\n}\n```\n\n## Common fixes\n\nIf you want the default behavior, then remove the argument.\nFor `Iterable.firstWhere`, the default is to\nthrow a `StateError` when no element matches:\n\n```dart\nint f(List<int> list) {\n  return list.firstWhere((e) => e.isEven);\n}\n```\n\nIf you need a fallback value, then pass a closure that returns it:\n\n```dart\nint f(List<int> list) {\n  return list.firstWhere((e) => e.isEven, orElse: () => 0);\n}\n```\n",
+    "hasDocumentation": true,
     "fromLint": true,
     "previousNames": []
   },
@@ -6930,6 +6932,20 @@
     "description": "_Using a colon as the separator before a default value is no longer supported._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a colon (`:`) is used as the\nseparator before the default value of an optional named parameter.\nWhile this syntax used to be allowed, it was removed in favor of\nusing an equal sign (`=`).\n\n## Example\n\nThe following code produces this diagnostic because a colon is being used\nbefore the default value of the optional parameter `i`:\n\n```dart\nvoid f({int i[!:!] 0}) {}\n```\n\n## Common fixes\n\nReplace the colon with an equal sign:\n\n```dart\nvoid f({int i = 0}) {}\n```\n",
     "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
+    "id": "old_function_typed_parameter",
+    "description": "_The old syntax for function-typed parameters is no longer supported._",
+    "hasDocumentation": false,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
+    "id": "old_function_typedef",
+    "description": "_The old syntax for function typedefs is no longer supported._",
+    "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
   },
@@ -7064,8 +7080,15 @@
     "previousNames": []
   },
   {
+    "id": "part_in_different_package",
+    "description": "_The included file must be in the same package as the file that includes it._",
+    "hasDocumentation": false,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
     "id": "part_of_different_library",
-    "description": "_Expected this library to be part of '{0}', not '{1}'._",
+    "description": "_The part-of directive of the included file refers to '{0}', not '{1}'._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a library attempts to include a\nfile as a part of itself when the other file is a part of a different\nlibrary.\n\n## Example\n\nGiven a file `part.dart` containing\n\n```dart\npart of 'library.dart';\n```\n\nThe following code, in any file other than `library.dart`, produces this\ndiagnostic because it attempts to include `part.dart` as a part of itself\nwhen `part.dart` is a part of a different library:\n\n```dart\npart [!'package:a/part.dart'!];\n```\n\n## Common fixes\n\nIf the library should be using a different file as a part, then change the\nURI in the part directive to be the URI of the other file.\n\nIf the [part file][] should be a part of this library, then update the URI\n(or library name) in the part-of directive to be the URI (or name) of the\ncorrect library.\n\n[part file]: /resources/glossary#part-file\n",
     "hasDocumentation": true,
     "fromLint": false,
@@ -7497,7 +7520,8 @@
   {
     "id": "prefer_null_aware_method_calls",
     "description": "_Use a null-aware invocation of the 'call' method rather than explicitly testing for 'null'._",
-    "hasDocumentation": false,
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when\na comparison with `null` (using the `!=` operator) is used to\nguard the invocation of a nullable function,\nand the function is invoked using the not-null assertion operator (`!`).\n\nThe diagnostic is only reported when\nthe comparison is the condition of either:\n\n- An `if` statement that doesn't have an `else` clause and\n  whose body contains only the invocation.\n- A conditional expression (using the `?:` operator)\n  whose then expression is the invocation and\n  whose else expression is `null`.\n\n## Examples\n\nThe following code produces this diagnostic because\nthe function `f` uses an `if` statement to check\nthat the top-level variable `g` isn't `null` before invoking it\nusing the not-null assertion operator (`!`):\n\n```dart\nvoid Function()? g;\n\nvoid f() {\n  if (g != null) {\n    [!g!()!];\n  }\n}\n```\n\nThe following code produces this diagnostic because\nthe function `f` uses a conditional expression to check\nthat the top-level variable `g` isn't `null` before invoking it\nusing the not-null assertion operator (`!`):\n\n```dart\nint Function()? g;\n\nint? f() => g != null ? [!g!()!] : null;\n```\n\n## Common fixes\n\nIf the invocation is guarded by an `if` statement,\nthen replace the `if` statement with\na null-aware invocation of the `call` method:\n\n```dart\nvoid Function()? g;\n\nvoid f() {\n  g?.call();\n}\n```\n\nIf the invocation is guarded by a conditional expression,\nthen replace the conditional expression with\na null-aware invocation of the `call` method:\n\n```dart\nint Function()? g;\n\nint? f() => g?.call();\n```\n",
+    "hasDocumentation": true,
     "fromLint": true,
     "previousNames": []
   },
@@ -7998,6 +8022,13 @@
     "description": "_The return value is missing after 'return'._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when it finds a `return` statement\nwithout an expression in a function that declares a return type.\n\n## Example\n\nThe following code produces this diagnostic because the function `f` is\nexpected to return an `int`, but no value is being returned:\n\n```dart\nint f() {\n  [!return!];\n}\n```\n\n## Common fixes\n\nAdd an expression that computes the value to be returned:\n\n```dart\nint f() {\n  return 0;\n}\n```\n",
     "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
+    "id": "script_tag_in_part_file",
+    "description": "_A part file can't have script tag._",
+    "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
   },
@@ -8989,7 +9020,7 @@
   },
   {
     "id": "undefined_static_member_read",
-    "description": "_The context type '{0}' doesn't have a {1} named '{2}'._\n\n_The context type '{0}' doesn't have static members or constructors._\n\n_The context type '{0}' is declared in '{1}', but private names are visible only in their own library._\n\n_The function type '{0}' doesn't have a static member named '{1}'._\n\n_The member '{0}' is declared in '{1}', but private names are visible only in their own library._\n\n_The {0} '{1}' doesn't have a {2} named '{3}'._\n\n_There's a static setter '{0}' in the {1} '{2}', but no getter._",
+    "description": "_The context type '{0}' doesn't have a {1} named '{2}'._\n\n_The context type '{0}' doesn't have static members or constructors._\n\n_The context type '{0}' is declared in '{1}', but private names are visible only in their own library._\n\n_The member '{0}' is declared in '{1}', but private names are visible only in their own library._\n\n_The type alias '{0}' doesn't have a static member named '{1}'._\n\n_The {0} '{1}' doesn't have a {2} named '{3}'._\n\n_There's a static setter '{0}' in the {1} '{2}', but no getter._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a static member of a class,\nenum, mixin, extension type, or extension is read, invoked, or torn\noff, but the declaration doesn't have an accessible static method,\ngetter, or field with that name. For an enum, static members include\nits enum values.\n\nFor a dot shorthand such as `.a`, the analyzer looks up the name in the\ndeclaration of its context type. It also produces this diagnostic when\nthe context type, such as a function type, doesn't have static members.\n\n## Examples\n\nThe following code produces this diagnostic because the class `C`\ndoesn't declare a static member named `b`:\n\n```dart\nclass C {\n  static int a = 0;\n}\n\nvar x = C.[!b!];\n```\n\nThe following code produces this diagnostic because the enum `E`\ndoesn't have a value named `c`:\n\n```dart\nenum E { a, b }\n\nvar e = E.[!c!];\n```\n\nThe following code produces this diagnostic because the enum `E`, which\nis the context type of the dot shorthand `.c`, doesn't have a value\nnamed `c`:\n\n```dart\nenum E { a, b }\n\nE e = .[!c!];\n```\n\n## Common fixes\n\nIf you intended to use a different static member, then use its name:\n\n```dart\nclass C {\n  static int a = 0;\n}\n\nvar x = C.a;\n```\n\nIf the member isn't declared, then declare it or remove the reference.\n",
     "hasDocumentation": true,
     "fromLint": false,
@@ -8997,7 +9028,7 @@
   },
   {
     "id": "undefined_static_member_write",
-    "description": "_The constant '{0}' in the {1} '{2}' can't be assigned to._\n\n_The function type '{0}' doesn't have a static setter named '{1}'._\n\n_The member '{0}' is declared in '{1}', but private names are visible only in their own library._\n\n_The static field '{0}' in the {1} '{2}' is final, so it can't be assigned to._\n\n_The {0} '{1}' doesn't have a static setter named '{2}'._\n\n_The {0} '{1}' in the {2} '{3}' can't be assigned to._\n\n_There's a static getter '{0}' in the {1} '{2}', but no setter._",
+    "description": "_The constant '{0}' in the {1} '{2}' can't be assigned to._\n\n_The member '{0}' is declared in '{1}', but private names are visible only in their own library._\n\n_The static field '{0}' in the {1} '{2}' is final, so it can't be assigned to._\n\n_The type alias '{0}' doesn't have a static setter named '{1}'._\n\n_The {0} '{1}' doesn't have a static setter named '{2}'._\n\n_The {0} '{1}' in the {2} '{3}' can't be assigned to._\n\n_There's a static getter '{0}' in the {1} '{2}', but no setter._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a value is assigned to a\nstatic member of a class, enum, mixin, extension type, or extension,\nbut the declaration doesn't have an accessible static setter or\nnon-final static field with that name.\n\n## Examples\n\nThe following code produces this diagnostic because the class `C`\ndoesn't declare a static setter named `b`:\n\n```dart\nclass C {\n  static int a = 0;\n}\n\nvoid f() {\n  C.[!b!] = 1;\n}\n```\n\nThe following code produces this diagnostic because the static field\n`a` is final:\n\n```dart\nclass C {\n  static final int a = 0;\n}\n\nvoid f() {\n  C.[!a!] = 1;\n}\n```\n\n## Common fixes\n\nIf you intended to assign a different static member, then use its name:\n\n```dart\nclass C {\n  static int a = 0;\n}\n\nvoid f() {\n  C.a = 1;\n}\n```\n\nIf the setter isn't declared, then declare it or remove the assignment.\n",
     "hasDocumentation": true,
     "fromLint": false,
@@ -9946,7 +9977,7 @@
   },
   {
     "id": "use_super_parameters",
-    "description": "_Parameter '{0}' could be a super parameter._\n\n_Parameters '{0}' could be super parameters._",
+    "description": "_Parameter '{0}' could be a super parameter._\n\n_Parameters {0} could be super parameters._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a parameter to a constructor is\npassed to a super constructor without being referenced or modified and a\n`super` parameter isn't used.\n\n## Example\n\nThe following code produces this diagnostic because the parameters of the\nconstructor for `B` are only used as arguments to the super constructor:\n\n```dart\nclass A {\n  A({int? x, int? y});\n}\n\nclass B extends A {\n  [!B!]({int? x, int? y}) : super(x: x, y: y);\n}\n```\n\n## Common fixes\n\nUse a `super` parameter to pass the arguments:\n\n```dart\nclass A {\n  A({int? x, int? y});\n}\n\nclass B extends A {\n  B({super.x, super.y});\n}\n```\n",
     "hasDocumentation": true,
     "fromLint": true,

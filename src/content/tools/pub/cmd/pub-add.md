@@ -83,7 +83,7 @@ dependency_overrides:
   foo: 1.0.0
 ```
 
-<a id="source-descriptor" aria-hidden="true"></a>
+<FragmentTarget id="source-descriptor" />
 
 ## Package descriptor
 

@@ -879,8 +879,8 @@ There isn't a null-aware function call operator, but you can write:
 function?.call(arg1, arg2);
 ```
 
-<a id="null-assertion-operator" aria-hidden="true"></a>
-<a id="non-null-assertion-operator" aria-hidden="true"></a>
+<FragmentTarget id="null-assertion-operator" />
+<FragmentTarget id="non-null-assertion-operator" />
 
 ### Not-null assertion operator
 

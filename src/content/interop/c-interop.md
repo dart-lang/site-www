@@ -330,7 +330,7 @@ and [`DefaultAsset`][].
 [`Native`]: {{site.dart-api}}/dart-ffi/Native-class.html
 [`DefaultAsset`]: {{site.dart-api}}/dart-ffi/DefaultAsset-class.html
 
-<a id="native-assets" aria-hidden="true"></a>
+<FragmentTarget id="native-assets" />
 
 ## Build and bundle native code {: #build-hooks }
 

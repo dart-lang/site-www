@@ -50,9 +50,7 @@ pass their directory paths as arguments:
 $ dart migrate --apply my_app packages/my_pkg
 ```
 
-The `dart migrate` command doesn't automatically expand [Pub workspaces][].
-To migrate packages in a workspace,
-pass each package's directory path to the command.
+The `dart migrate` command doesn't support [Pub workspaces][] yet.
 
 ## Options for `dart migrate`
 

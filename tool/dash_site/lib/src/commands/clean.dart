@@ -17,11 +17,9 @@ final class CleanSiteCommand extends Command<int> {
   Future<int> run() async {
     print('Cleaning the Jaspr setup...');
 
-    installJasprCliIfNecessary();
-
     final process = await Process.start(
       Platform.resolvedExecutable,
-      ['pub', 'global', 'run', 'jaspr_cli:jaspr', 'clean', '--kill'],
+      ['run', 'jaspr_cli:jaspr', 'clean', '--kill'],
       workingDirectory: 'site',
       mode: ProcessStartMode.inheritStdio,
     );

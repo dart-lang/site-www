@@ -53,7 +53,8 @@ Pub's subcommands fall into the following categories:
 * [Deploying packages and apps](#deploying-packages-and-apps)
 
 
-<a id="managing-apps"></a>
+<FragmentTarget id="managing-apps" />
+
 ### Managing package dependencies
 
 Pub provides a number of subcommands for managing the

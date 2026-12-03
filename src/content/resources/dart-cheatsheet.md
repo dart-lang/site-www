@@ -1018,7 +1018,8 @@ void main() {
 
 </details>
 
-<a id="optional-named-parameters"></a>
+<FragmentTarget id="optional-named-parameters" />
+
 ## Named parameters
 
 Using a curly brace syntax at the end of the parameter list,
