@@ -42,6 +42,9 @@ jobs:
       - name: Fetch Dart packages
         run: dart pub get
         continue-on-error: ${{ matrix.experimental }}
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
+        continue-on-error: ${{ matrix.experimental }}
       - name: Check Dart code formatting
         run: dart run dash_site format-dart --check
         continue-on-error: ${{ matrix.experimental }}
@@ -67,6 +70,8 @@ jobs:
           sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Check Markdown for any known issues
         run: dart run dash_site check-markdown
       - name: Validate changelog data
@@ -84,6 +89,8 @@ jobs:
           sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Check if excerpts are up to date
         run: dart run dash_site refresh-excerpts --fail-on-update --dry-run
 
@@ -99,6 +106,8 @@ jobs:
           sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Check if text can be replaced with site variables
         run: dart run dash_site check-site-variable
 
@@ -114,5 +123,7 @@ jobs:
           sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Validate the firebase.json file
         run: dart run dash_site verify-firebase-json
