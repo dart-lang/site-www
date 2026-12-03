@@ -8,14 +8,15 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 import 'package:site_shared/components/layout/banner.dart';
+import 'package:site_shared/material_symbols.dart';
+import 'package:site_shared/navigation.dart';
 import 'package:site_shared/server_util.dart';
 
 import '../components/layout/footer.dart';
 import '../components/layout/header.dart';
-import '../components/layout/sidenav.dart';
-import '../models/sidenav_model.dart';
 import '../pages/markdown.dart';
 import '../util.dart';
+import '../utils/active_nav.dart';
 
 /// The base Jaspr Content layout for wrapping site content.
 abstract class DashLayout extends PageLayoutBase {
@@ -263,6 +264,7 @@ ga('send', 'pageview');
     );
 
     final obsolete = pageData['obsolete'] == true;
+    final activeEntry = activeNavEntry(page.url);
 
     return Component.fragment(
       [
@@ -310,6 +312,51 @@ if (storedTheme === 'auto-mode') {
             DashSideNav(
               navEntries: sideNavEntries,
               currentPageUrl: pageUrl,
+              leading: _mobileSearchForm,
+              topNavItems: [
+                SideNavTopItem(
+                  href: '/overview',
+                  label: 'Overview',
+                  icon: MaterialSymbols.asterisk,
+                  active: activeEntry == ActiveNavEntry.overview,
+                ),
+                SideNavTopItem(
+                  href: '/docs',
+                  label: 'Docs',
+                  icon: MaterialSymbols.docs,
+                  active: activeEntry == ActiveNavEntry.docs,
+                ),
+                SideNavTopItem(
+                  href: '/blog',
+                  label: 'Blog',
+                  icon: MaterialSymbols.newsmode,
+                  active: activeEntry == ActiveNavEntry.blog,
+                ),
+                SideNavTopItem(
+                  href: '/community',
+                  label: 'Community',
+                  icon: MaterialSymbols.public,
+                  active: activeEntry == ActiveNavEntry.community,
+                ),
+                SideNavTopItem(
+                  href: '/learn',
+                  label: 'Learn Dart',
+                  icon: MaterialSymbols.play_lesson,
+                  active: activeEntry == ActiveNavEntry.learn,
+                ),
+                SideNavTopItem(
+                  href: '/get-dart',
+                  label: 'Get Dart',
+                  icon: MaterialSymbols.download,
+                  active: activeEntry == ActiveNavEntry.getDart,
+                ),
+              ],
+              rootParentId: 'docs',
+              wrapInNav: false,
+              navListClasses: 'nav',
+              emptyClass: true,
+              showTopDivider: true,
+              expanderIcon: MaterialSymbols.expand_more,
             ),
             main_(
               id: 'page-content',
@@ -413,3 +460,21 @@ if (storedTheme === 'auto-mode') {
 /// If [url] already has a scheme, it's returned unchanged.
 String _absoluteUrl(Uri siteBaseUrl, String url) =>
     Uri.parse(url).hasScheme ? url : siteBaseUrl.resolve(url).toString();
+
+const Component _mobileSearchForm = form(
+  action: '/search/',
+  classes: 'site-header-search form-inline',
+  [
+    input(
+      classes: 'site-header-searchfield search-field',
+      type: InputType.search,
+      name: 'q',
+      id: 'search-side',
+      attributes: {
+        'autocomplete': 'off',
+        'placeholder': 'Search',
+        'aria-label': 'Search',
+      },
+    ),
+  ],
+);

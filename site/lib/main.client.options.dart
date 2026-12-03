@@ -8,8 +8,6 @@ import 'package:jaspr/client.dart';
 
 import 'package:dart_dev_site/src/archive/archive_table.dart'
     deferred as _archive_table;
-import 'package:dart_dev_site/src/components/common/client/page_header_options.dart'
-    deferred as _page_header_options;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters.dart'
     deferred as _changelog_filters;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters_sidebar.dart'
@@ -30,6 +28,8 @@ import 'package:site_shared/components/common/client/glossary_search_section.dar
     deferred as _glossary_search_section;
 import 'package:site_shared/components/common/client/on_this_page_button.dart'
     deferred as _on_this_page_button;
+import 'package:site_shared/components/common/client/page_header_options.dart'
+    deferred as _page_header_options;
 import 'package:site_shared/components/common/client/simple_tooltip.dart'
     deferred as _simple_tooltip;
 import 'package:site_shared/components/common/client/tabs.dart'
@@ -72,15 +72,6 @@ ClientOptions get defaultClientOptions => ClientOptions(
     'archive_table': ClientLoader(
       (p) => _archive_table.ArchiveTable(channel: p.get<String>('channel')),
       loader: _archive_table.loadLibrary,
-    ),
-    'page_header_options': ClientLoader(
-      (p) => _page_header_options.PageHeaderOptions(
-        title: p.get<String>('title'),
-        markdownUrl: p.get<String?>('markdownUrl'),
-        sourceUrl: p.get<String?>('sourceUrl'),
-        issueUrl: p.get<String?>('issueUrl'),
-      ),
-      loader: _page_header_options.loadLibrary,
     ),
     'changelog_filters': ClientLoader(
       (p) => _changelog_filters.ChangelogFilters(),
@@ -137,6 +128,15 @@ ClientOptions get defaultClientOptions => ClientOptions(
     'site_shared:on_this_page_button': ClientLoader(
       (p) => _on_this_page_button.OnThisPageButton(),
       loader: _on_this_page_button.loadLibrary,
+    ),
+    'site_shared:page_header_options': ClientLoader(
+      (p) => _page_header_options.PageHeaderOptions(
+        title: p.get<String>('title'),
+        markdownUrl: p.get<String?>('markdownUrl'),
+        sourceUrl: p.get<String?>('sourceUrl'),
+        issueUrl: p.get<String?>('issueUrl'),
+      ),
+      loader: _page_header_options.loadLibrary,
     ),
     'site_shared:simple_tooltip': ClientLoader(
       (p) => _simple_tooltip.SimpleTooltip(
