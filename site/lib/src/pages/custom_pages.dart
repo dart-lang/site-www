@@ -11,6 +11,7 @@ import 'package:jaspr_content/jaspr_content.dart';
 import 'package:path/path.dart' as path;
 import 'package:site_shared/components/common/fragment_target.dart';
 import 'package:site_shared/markdown.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../components/common/tags.dart';
 import '../models/diagnostic_model.dart';
@@ -96,7 +97,7 @@ List<MemoryPage> get _diagnosticMemoryPages {
                 Tags([
                   Tag(
                     'Lint rule',
-                    icon: 'toggle_on',
+                    icon: MaterialSymbols.toggle_on_filled,
                     title:
                         'Learn about the lint rule that '
                         'enables this diagnostic.',
@@ -207,35 +208,35 @@ List<MemoryPage> get _lintMemoryPages {
                   if (unreleasedLint)
                     const Tag(
                       'Unreleased',
-                      icon: 'pending',
+                      icon: MaterialSymbols.pending_filled,
                       color: TagColor.orange,
                       title: 'Lint is unreleased or work in progress.',
                     )
                   else if (lint.state == 'experimental')
                     const Tag(
                       'Experimental',
-                      icon: 'science',
+                      icon: MaterialSymbols.science_filled,
                       color: TagColor.orange,
                       title: 'Lint is experimental.',
                     )
                   else if (lint.state == 'deprecated')
                     const Tag(
                       'Deprecated',
-                      icon: 'report',
+                      icon: MaterialSymbols.report_filled,
                       color: TagColor.orange,
                       title: 'Lint is deprecated.',
                     )
                   else if (lint.state == 'removed')
                     const Tag(
                       'Removed',
-                      icon: 'error',
+                      icon: MaterialSymbols.error_filled,
                       color: TagColor.red,
                       title: 'Lint has been removed.',
                     )
                   else
                     const Tag(
                       'Stable',
-                      icon: 'verified_user',
+                      icon: MaterialSymbols.verified_user_filled,
                       color: TagColor.green,
                       title: 'Lint is stable.',
                     ),
@@ -243,33 +244,33 @@ List<MemoryPage> get _lintMemoryPages {
                   if (lint.lintSets.contains('core'))
                     const Tag(
                       'Core',
-                      icon: 'circles',
+                      icon: MaterialSymbols.circles_filled,
                       title: 'Lint is included in the core set of rules.',
                     )
                   else if (lint.lintSets.contains('recommended'))
                     const Tag(
                       'Recommended',
-                      icon: 'thumb_up',
+                      icon: MaterialSymbols.thumb_up_filled,
                       title:
                           'Lint is included in the recommended set of rules.',
                     )
                   else if (lint.lintSets.contains('flutter'))
                     const Tag(
                       'Flutter',
-                      icon: 'flutter',
+                      icon: MaterialSymbols.flutter,
                       title: 'Lint is included in the Flutter set of rules.',
                     ),
 
                   if (lint.fixStatus == 'hasFix')
                     const Tag(
                       'Fix available',
-                      icon: 'build',
+                      icon: MaterialSymbols.build_filled,
                       title: 'Lint has one or more quick fixes available.',
                     ),
                   if (lint.sinceDartSdk != '2.0')
                     Tag(
                       'Released in Dart ${lint.sinceDartSdk}',
-                      icon: 'merge_type',
+                      icon: MaterialSymbols.merge_type,
                       color: TagColor.grey,
                       title: unreleasedLint
                           ? 'This lint is set to be '

@@ -116,9 +116,7 @@ body.dark-mode {
     color: var(--site-primary-color);
   }
 
-  .material-symbols-outlined {
-    font-size: 20px;
-  }
+  --icon-size: 20px;
 }
 
 .filter-backdrop {
@@ -265,15 +263,14 @@ body.dark-mode {
           color: var(--site-primary-color);
         }
 
-        &::before {
-          @include mixins.material-symbol(1.2rem);
-          content: 'chevron_right';
+        > .icon {
+          --icon-size: 1.2rem;
           margin-right: 0.25rem;
           transition: transform 0.2s ease;
         }
       }
 
-      &[open] summary::before {
+      &[open] summary > .icon {
         transform: rotate(90deg);
       }
 
@@ -330,9 +327,7 @@ body.dark-mode {
     font-family: var(--site-ui-fontFamily);
     font-size: 0.875rem;
 
-    .material-symbols-outlined {
-      font-size: 1.25rem;
-    }
+    --icon-size: 1.25rem;
 
     &:hover {
       color: var(--site-primary-color-active, #0553b1);
@@ -731,9 +726,7 @@ body.dark-mode {
           font-weight: 500;
           font-size: 1rem;
 
-          .material-symbols-outlined {
-            font-size: 1rem;
-          }
+          --icon-size: 1rem;
         }
       }
     }
@@ -867,10 +860,7 @@ body.dark-mode {
       outline: none;
     }
 
-    .material-symbols-outlined {
-      font-size: 1.25rem;
-      line-height: 1;
-    }
+    --icon-size: 1.25rem;
   }
 }
 
