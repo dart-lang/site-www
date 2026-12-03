@@ -363,23 +363,19 @@ class Chunk {
 
 Humans generalize well from examples,
 so even a single code sample makes an API easier to learn.
-For short, self-contained snippets,
-include a fenced code block directly in the doc comment:
 
-<?code-excerpt "docs_good.dart (code-sample)"?>
-````dart tag=good
-/// The lesser of two numbers.
-///
-/// ```dart
-/// min(5, 3) == 3
-/// ```
-num min(num a, num b) => ...
-````
+For Dart code samples in a package,
+prefer keeping the code in an external file
+and embedding it with the `{@example}` directive.
+Referenced files can live in your [`example` directory][]
+or `test/` directory.
+You can format external Dart files with `dart format`,
+check them with `dart analyze`,
+and verify them with tests.
+This approach helps prevent typos
+and keeps examples from drifting out of sync with your API.
 
-For longer, runnable examples in a package,
-consider keeping the code in your [`example` directory][]
-so that you can analyze and test it.
-Mark a snippet region in the example file:
+Mark a snippet region in an example file:
 
 <?code-excerpt "../../example/hello_world.dart" replace="/examples\/effective_dart\///g"?>
 ```dart title="example/hello_world.dart"
@@ -417,6 +413,27 @@ refer to the [`{@example}` directive documentation][example-directive].
 :::version-note
 [`dart doc`][] supports the `{@example}` directive starting in Dart 3.13.
 :::
+
+As a simpler alternative,
+you can include a fenced code block directly in a doc comment:
+
+<?code-excerpt "docs_good.dart (code-sample)"?>
+````dart tag=good
+/// The lesser of two numbers.
+///
+/// ```dart
+/// min(5, 3) == 3
+/// ```
+num min(num a, num b) => ...
+````
+
+Dart tooling doesn't format or analyze inline code blocks,
+so they work best for:
+
+* Quick, self-contained illustrative snippets.
+* Pseudocode or code that intentionally doesn't compile.
+* ASCII diagrams or illustrations.
+* Non-Dart code without formatting or analysis tooling.
 
 [`example` directory]: /tools/pub/package-layout#examples
 [example-directive]: {{site.repo.dart.org}}/dartdoc/blob/main/doc/directives.md#example
