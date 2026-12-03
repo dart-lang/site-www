@@ -9,10 +9,10 @@ import 'package:jaspr/server.dart';
 import 'package:site_shared/components/common/button.dart';
 import 'package:site_shared/components/common/card.dart';
 import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/components/common/static_copy_button.dart';
 import 'package:site_shared/markdown.dart';
 import 'package:site_shared/material_symbols.dart';
 
-import '../components/common/static_copy_button.dart';
 import '../components/pages/lint_filter_search_section.dart';
 import '../models/lints.dart';
 import '../util.dart';

@@ -7,12 +7,12 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 import 'package:site_shared/components/common/icon.dart';
 import 'package:site_shared/components/layout/menu_toggle.dart';
+import 'package:site_shared/components/layout/site_switcher.dart';
 import 'package:site_shared/components/layout/theme_switcher.dart';
 import 'package:site_shared/material_symbols.dart';
 
 import '../../util.dart';
 import '../../utils/active_nav.dart';
-import 'site_switcher.dart';
 
 /// The site-wide top navigation bar.
 class DashHeader extends StatelessComponent {
@@ -186,7 +186,7 @@ class DashHeader extends StatelessComponent {
             ),
 
             if (layout != 'homepage') const ThemeSwitcher(),
-            const SiteSwitcher(),
+            const SiteSwitcher(isFlutter: false),
             const MenuToggle(),
           ],
         ),

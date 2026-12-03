@@ -5,8 +5,8 @@
 @TestOn('browser')
 library;
 
-import 'package:dart_dev_site/src/pages/glossary.dart';
 import 'package:jaspr_test/client_test.dart';
+import 'package:site_shared/glossary.dart';
 import 'package:universal_web/web.dart' as web;
 
 final testGlossaryEntries = <Object>[
