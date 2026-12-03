@@ -6,10 +6,6 @@
 
 import 'package:jaspr/server.dart';
 import 'package:dart_dev_site/src/archive/archive_table.dart' as _archive_table;
-import 'package:dart_dev_site/src/components/blog/client/blog_categories.dart'
-    as _blog_categories;
-import 'package:dart_dev_site/src/components/blog/client/share_button.dart'
-    as _share_button;
 import 'package:dart_dev_site/src/components/common/client/page_header_options.dart'
     as _page_header_options;
 import 'package:dart_dev_site/src/components/layout/site_switcher.dart'
@@ -24,6 +20,10 @@ import 'package:dart_dev_site/src/components/pages/lint_filter_search_section.da
     as _lint_filter_search_section;
 import 'package:jaspr_content/components/file_tree.dart' as _file_tree;
 import 'package:jaspr_content/components/post_break.dart' as _post_break;
+import 'package:site_shared/components/blog/client/blog_categories.dart'
+    as _blog_categories;
+import 'package:site_shared/components/blog/client/share_button.dart'
+    as _share_button;
 import 'package:site_shared/components/common/client/collapse_button.dart'
     as _collapse_button;
 import 'package:site_shared/components/common/client/expandable.dart'
@@ -70,12 +70,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
       'archive_table',
       params: __archive_tableArchiveTable,
     ),
-    _blog_categories.BlogCategories:
-        ClientTarget<_blog_categories.BlogCategories>('blog_categories'),
-    _share_button.ShareButton: ClientTarget<_share_button.ShareButton>(
-      'share_button',
-      params: __share_buttonShareButton,
-    ),
     _page_header_options.PageHeaderOptions:
         ClientTarget<_page_header_options.PageHeaderOptions>(
           'page_header_options',
@@ -99,6 +93,15 @@ ServerOptions get defaultServerOptions => ServerOptions(
         ClientTarget<_lint_filter_search_section.LintFilterSearchSection>(
           'lint_filter_search_section',
         ),
+    _blog_categories.BlogCategories:
+        ClientTarget<_blog_categories.BlogCategories>(
+          'site_shared:blog_categories',
+          params: __blog_categoriesBlogCategories,
+        ),
+    _share_button.ShareButton: ClientTarget<_share_button.ShareButton>(
+      'site_shared:share_button',
+      params: __share_buttonShareButton,
+    ),
     _collapse_button.CollapseButton:
         ClientTarget<_collapse_button.CollapseButton>(
           'site_shared:collapse_button',
@@ -161,6 +164,9 @@ ServerOptions get defaultServerOptions => ServerOptions(
 Map<String, Object?> __archive_tableArchiveTable(
   _archive_table.ArchiveTable c,
 ) => {'channel': c.channel};
+Map<String, Object?> __blog_categoriesBlogCategories(
+  _blog_categories.BlogCategories c,
+) => {'categories': c.categories.map((i) => i.toMap()).toList()};
 Map<String, Object?> __share_buttonShareButton(_share_button.ShareButton c) => {
   'url': c.url,
   'title': c.title,

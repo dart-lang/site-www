@@ -1,0 +1,27 @@
+categories:
+  - slug: releases
+    label: Releases
+    description: >-
+      Dart SDK releases and summaries of the changes they include.
+    showFeatured: true
+  - slug: announcements
+    label: Announcements
+    description: >-
+      Announcements about Dart tools, events, and project milestones.
+    showFeatured: true
+  - slug: deep-dive
+    label: Deep Dive
+    description: >-
+      Explanations of Dart architecture, implementation, and technical
+      decisions.
+    showFeatured: false
+  - slug: other
+    label: Other
+    description: >-
+      Other articles from the Dart team and community.
+    showFeatured: false
+nextPostsTitle: "More from Dart"
+atom:
+  # The title used for links pointing readers at the blog Atom feed.
+  subscribeTitle: "Subscribe to the Dart Blog Atom feed"
+  feedAuthor: "Dart Team"

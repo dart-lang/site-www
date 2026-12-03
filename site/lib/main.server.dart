@@ -8,6 +8,8 @@ import 'package:jaspr_content/components/post_break.dart';
 import 'package:jaspr_content/jaspr_content.dart' hide BlogLayout;
 import 'package:jaspr_content/theme.dart';
 import 'package:path/path.dart' as path;
+import 'package:site_shared/blog.dart';
+import 'package:site_shared/components/blog/blog_index.dart';
 import 'package:site_shared/components/common/card.dart';
 import 'package:site_shared/components/common/fragment_target.dart';
 import 'package:site_shared/components/common/tabs.dart';
@@ -21,7 +23,6 @@ import 'package:site_shared/page_extensions.dart' hide CodeBlockProcessor;
 
 import 'main.server.options.dart'; // Generated. Do not remove or edit.
 import 'src/archive/archive_table.dart';
-import 'src/components/blog/blog_index.dart';
 import 'src/components/common/dash_image.dart';
 import 'src/components/common/github_embed.dart';
 import 'src/components/pages/changelog/changelog_index.dart';
@@ -33,7 +34,6 @@ import 'src/layouts/doc_layout.dart';
 import 'src/layouts/homepage_layout.dart';
 import 'src/layouts/learn_layout.dart';
 import 'src/loaders/data_processor.dart';
-import 'src/pages/atom_feed.dart';
 import 'src/pages/changelog_slices.dart';
 import 'src/pages/custom_pages.dart';
 import 'src/pages/diagnostic_index.dart';
@@ -139,7 +139,7 @@ void main() {
     ],
     theme: const ContentTheme.none(),
     secondaryOutputs: [
-      const AtomFeedOutput(),
+      const BlogAtomFeedOutput(),
       const RobotsTxtOutput(),
       canonicalMarkdownOutput,
     ],

@@ -8,10 +8,6 @@ import 'package:jaspr/client.dart';
 
 import 'package:dart_dev_site/src/archive/archive_table.dart'
     deferred as _archive_table;
-import 'package:dart_dev_site/src/components/blog/client/blog_categories.dart'
-    deferred as _blog_categories;
-import 'package:dart_dev_site/src/components/blog/client/share_button.dart'
-    deferred as _share_button;
 import 'package:dart_dev_site/src/components/common/client/page_header_options.dart'
     deferred as _page_header_options;
 import 'package:dart_dev_site/src/components/layout/site_switcher.dart'
@@ -24,6 +20,10 @@ import 'package:dart_dev_site/src/components/pages/glossary_search_section.dart'
     deferred as _glossary_search_section;
 import 'package:dart_dev_site/src/components/pages/lint_filter_search_section.dart'
     deferred as _lint_filter_search_section;
+import 'package:site_shared/components/blog/client/blog_categories.dart'
+    deferred as _blog_categories;
+import 'package:site_shared/components/blog/client/share_button.dart'
+    deferred as _share_button;
 import 'package:site_shared/components/common/client/collapse_button.dart'
     deferred as _collapse_button;
 import 'package:site_shared/components/common/client/expandable.dart'
@@ -75,17 +75,6 @@ ClientOptions get defaultClientOptions => ClientOptions(
       (p) => _archive_table.ArchiveTable(channel: p.get<String>('channel')),
       loader: _archive_table.loadLibrary,
     ),
-    'blog_categories': ClientLoader(
-      (p) => _blog_categories.BlogCategories(),
-      loader: _blog_categories.loadLibrary,
-    ),
-    'share_button': ClientLoader(
-      (p) => _share_button.ShareButton(
-        url: p.get<String>('url'),
-        title: p.get<String>('title'),
-      ),
-      loader: _share_button.loadLibrary,
-    ),
     'page_header_options': ClientLoader(
       (p) => _page_header_options.PageHeaderOptions(
         title: p.get<String>('title'),
@@ -114,6 +103,23 @@ ClientOptions get defaultClientOptions => ClientOptions(
     'lint_filter_search_section': ClientLoader(
       (p) => _lint_filter_search_section.LintFilterSearchSection(),
       loader: _lint_filter_search_section.loadLibrary,
+    ),
+    'site_shared:blog_categories': ClientLoader(
+      (p) => _blog_categories.BlogCategories(
+        categories: p
+            .get<List<Object?>>('categories')
+            .cast<Map<String, Object?>>()
+            .map((i) => _blog_categories.BlogCategory.fromMap(i))
+            .toList(),
+      ),
+      loader: _blog_categories.loadLibrary,
+    ),
+    'site_shared:share_button': ClientLoader(
+      (p) => _share_button.ShareButton(
+        url: p.get<String>('url'),
+        title: p.get<String>('title'),
+      ),
+      loader: _share_button.loadLibrary,
     ),
     'site_shared:collapse_button': ClientLoader(
       (p) => _collapse_button.CollapseButton(
