@@ -59,6 +59,13 @@ follow the [Google developer documentation style guide][].
 In Markdown files, use [semantic line breaks](https://sembr.org/) and
 try to keep each line under 80 characters long.
 
+## Agent skills
+
+The skills in `.agents/skills/` whose names begin with `site-skills-`
+are installed copies of skills shared with the Flutter websites.
+Don't edit them in this repository.
+To learn how to update them, refer to `.agents/README.md`.
+
 ## Coding guidelines
 
 All Dart code should follow [Effective Dart](https://dart.dev/effective-dart),
