@@ -131,6 +131,7 @@ This index provides a curated list of official documentation and resources cover
 - [dart migrate](https://dart.dev/tools/dart-migrate.md): Automating Dart SDK version constraint upgrades, lint adoption, and code migrations.
 - [dart compile](https://dart.dev/tools/dart-compile.md): Compiling Dart programs to self-contained native executables, AOT snapshots, JavaScript, and WebAssembly.
 - [dart build](https://dart.dev/tools/dart-build.md): Building CLI applications and bundling native code assets configured by build hooks.
+- [dart run](https://dart.dev/tools/dart-run.md): Running Dart programs from files, local or remote packages (`dart run pkg@`), or inline code (`dart run -e 'void main() { ... }'`).
 - [Testing Dart apps](https://dart.dev/tools/testing.md): Writing and running unit, asynchronous, and platform-targeted tests with `package:test` and `dart test`.
 - [build_runner](https://dart.dev/tools/build_runner.md): Running code generation for serialization, mocks, database schemas, and web builds.
 - [Dart DevTools](https://dart.dev/tools/dart-devtools.md): Profiling CPU, memory, network activity, and performance in Dart and Flutter applications.
