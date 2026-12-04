@@ -1,4 +1,4 @@
-name: Cross-repo dependencies
+name: Dependencies
 
 on:
   pull_request:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check-cross-repo-deps:
-    name: Check flutter/website PR dependencies
+    name: Check upstream PRs
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

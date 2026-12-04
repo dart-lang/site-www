@@ -20,7 +20,8 @@ const Duration _httpTimeout = Duration(seconds: 30);
 final RegExp _flutterWebsiteUrlPattern = RegExp(
   r'^https://github\.com/flutter/website(?:\.git|/)?$',
 );
-final RegExp _prTagPattern = RegExp(r'#\s*flutter/website#(\d+)');
+final RegExp _prTagPattern = RegExp(r'#\s*flutter/website#(\d+)(?:@(\S+))?');
+final RegExp _fullShaPattern = RegExp(r'^[0-9a-fA-F]{40}$');
 final RegExp _refPrefixPattern = RegExp(r'^(\s*ref:\s*)');
 final RegExp _dependencyOverridesPattern = RegExp(
   r'^dependency_overrides:\s*(.*)$',
@@ -38,6 +39,7 @@ final class CrossRepoDepRef {
     required this.gitPath,
     required this.prNumber,
     required this.refPrefix,
+    this.pinnedHeadSha,
   });
 
   /// Relative path of the `pubspec.yaml` file containing this reference.
@@ -57,6 +59,9 @@ final class CrossRepoDepRef {
 
   /// Leading indentation and `ref: ` prefix preserved in suggestions.
   final String refPrefix;
+
+  /// Optional full 40-character commit SHA pinned via `@<full-sha>`.
+  final String? pinnedHeadSha;
 }
 
 /// Metadata for a `flutter/website` pull request from the GitHub API.
@@ -69,6 +74,7 @@ final class PullRequestInfo {
     required this.headCloneUrl,
     required this.headSha,
     required this.mergeCommitSha,
+    this.headRepoFullName = 'flutter/website',
   });
 
   /// Parses pull request metadata from a decoded GitHub REST API JSON object.
@@ -93,6 +99,7 @@ final class PullRequestInfo {
       headCloneUrl: headRepoMap?['clone_url'] as String? ?? '',
       headSha: headMap?['sha'] as String? ?? '',
       mergeCommitSha: json['merge_commit_sha'] as String? ?? '',
+      headRepoFullName: headRepoMap?['full_name'] as String? ?? '',
     );
   }
 
@@ -114,8 +121,14 @@ final class PullRequestInfo {
   /// Merge commit SHA on `main`, if merged.
   final String mergeCommitSha;
 
+  /// Full `owner/name` of the pull request's head repository.
+  final String headRepoFullName;
+
   /// Whether the pull request is currently open.
   bool get isOpen => state == 'open';
+
+  /// Whether the pull request comes from a fork outside `flutter/website`.
+  bool get isFromFork => headRepoFullName != 'flutter/website';
 }
 
 /// A resolved `pubspec_overrides.yaml` target for a [CrossRepoDepRef].
@@ -285,14 +298,24 @@ List<CrossRepoDepRef> parseCrossRepoDepsFromContent({
       final prefixMatch = _refPrefixPattern.firstMatch(sourceLine);
 
       if (prMatch != null && prefixMatch != null) {
+        final prNumber = int.parse(prMatch.group(1)!);
+        final rawSha = prMatch.group(2);
+        if (rawSha != null && !_fullShaPattern.hasMatch(rawSha)) {
+          throw FormatException(
+            'Invalid pinned SHA "$rawSha" for flutter/website#$prNumber in '
+            '$file for `$pkgName`. Expected a full 40-character hexadecimal '
+            'commit SHA.',
+          );
+        }
         refs.add(
           CrossRepoDepRef(
             file: file,
             lineNumber: zeroBasedLine + 1,
             packageName: pkgName,
             gitPath: gitSpec['path']?.toString().trim() ?? '',
-            prNumber: int.parse(prMatch.group(1)!),
+            prNumber: prNumber,
             refPrefix: prefixMatch.group(1)!,
+            pinnedHeadSha: rawSha?.toLowerCase(),
           ),
         );
       } else if (_prTagPattern.hasMatch(gitSpec.span.text)) {
@@ -310,15 +333,17 @@ List<CrossRepoDepRef> parseCrossRepoDepsFromContent({
 
 /// Resolves unique package overrides and validates consistency.
 ///
-/// Throws a [FormatException] if the same package references conflicting PRs
-/// or `git.path` values, if [pullRequests] is missing a referenced PR, if an
-/// open PR has no accessible head repository, if a merged PR has no
-/// `merge_commit_sha`, or if a referenced PR was closed without merging.
+/// Throws a [FormatException] if the same package references conflicting PRs,
+/// `git.path` values, or pinned `@<full-sha>` values; if [pullRequests] is
+/// missing a referenced PR; if an open PR has no accessible head repository;
+/// if an open PR from a fork is missing `@<full-sha>`; if a merged PR has no
+/// `merge_commit_sha`; or if a referenced PR was closed without merging.
 List<ResolvedCrossRepoDep> resolveOverrides({
   required List<CrossRepoDepRef> refs,
   required Map<int, PullRequestInfo> pullRequests,
 }) {
-  final seenByPackage = <String, ({int prNumber, String gitPath})>{};
+  final seenByPackage =
+      <String, ({int prNumber, String gitPath, String? pinnedHeadSha})>{};
   final resolved = <ResolvedCrossRepoDep>[];
 
   for (final ref in refs) {
@@ -336,11 +361,18 @@ List<ResolvedCrossRepoDep> resolveOverrides({
           "('${previous.gitPath}' vs '${ref.gitPath}').",
         );
       }
+      if (previous.pinnedHeadSha != ref.pinnedHeadSha) {
+        throw FormatException(
+          "Package '${ref.packageName}' references conflicting pinned SHAs "
+          "('${previous.pinnedHeadSha}' vs '${ref.pinnedHeadSha}').",
+        );
+      }
       continue;
     }
     seenByPackage[ref.packageName] = (
       prNumber: ref.prNumber,
       gitPath: ref.gitPath,
+      pinnedHeadSha: ref.pinnedHeadSha,
     );
 
     final pr = pullRequests[ref.prNumber];
@@ -357,13 +389,20 @@ List<ResolvedCrossRepoDep> resolveOverrides({
           'repository.',
         );
       }
+      if (pr.isFromFork && ref.pinnedHeadSha == null) {
+        throw FormatException(
+          'flutter/website#${pr.number} is from a fork '
+          '(${pr.headRepoFullName}); pin a full commit SHA with '
+          '`# flutter/website#${pr.number}@<full-sha>`.',
+        );
+      }
       resolved.add(
         ResolvedCrossRepoDep(
           packageName: ref.packageName,
           gitPath: ref.gitPath,
           prNumber: ref.prNumber,
           targetUrl: pr.headCloneUrl,
-          targetRef: pr.headSha,
+          targetRef: ref.pinnedHeadSha ?? pr.headSha,
           statusLabel: 'open',
         ),
       );

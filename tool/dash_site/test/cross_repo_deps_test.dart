@@ -72,6 +72,35 @@ dev_dependencies:
       expect(refs.single.prNumber, 42);
     });
 
+    test('parses optional @<full-sha> and rejects short SHAs', () {
+      const fullSha = '0123456789abcdef0123456789abcdef01234567';
+      final refs = parseCrossRepoDepsFromContent(
+        file: 'site/pubspec.yaml',
+        content:
+            'dependencies:\n'
+            '  site_shared:\n'
+            '    git:\n'
+            '      url: https://github.com/flutter/website\n'
+            '      path: packages/site_shared\n'
+            '      ref: base # flutter/website#123@${fullSha.toUpperCase()}\n',
+      );
+      expect(refs.single.pinnedHeadSha, fullSha);
+
+      expect(
+        () => parseCrossRepoDepsFromContent(
+          file: 'site/pubspec.yaml',
+          content:
+              'dependencies:\n'
+              '  site_shared:\n'
+              '    git:\n'
+              '      url: https://github.com/flutter/website\n'
+              '      path: packages/site_shared\n'
+              '      ref: base # flutter/website#123@abc123\n',
+        ),
+        throwsFormatException,
+      );
+    });
+
     test('throws FormatException when tag is on non-single-line ref', () {
       const content = '''
 dependencies:
@@ -220,6 +249,52 @@ dependencies:
         ),
         throwsFormatException,
       );
+    });
+
+    test('requires @<full-sha> for fork PRs and uses pinned SHA when set', () {
+      const pinned = '0123456789abcdef0123456789abcdef01234567';
+      const forkPr = PullRequestInfo(
+        number: 100,
+        state: 'open',
+        isMerged: false,
+        headCloneUrl: 'https://github.com/fork/website.git',
+        headSha: 'fedcba9876543210fedcba9876543210fedcba98',
+        mergeCommitSha: '',
+        headRepoFullName: 'fork/website',
+      );
+
+      expect(
+        () => resolveOverrides(
+          refs: const [
+            CrossRepoDepRef(
+              file: 'site/pubspec.yaml',
+              lineNumber: 36,
+              packageName: 'site_shared',
+              gitPath: 'packages/site_shared',
+              prNumber: 100,
+              refPrefix: '      ref: ',
+            ),
+          ],
+          pullRequests: const {100: forkPr},
+        ),
+        throwsFormatException,
+      );
+
+      final resolved = resolveOverrides(
+        refs: const [
+          CrossRepoDepRef(
+            file: 'site/pubspec.yaml',
+            lineNumber: 36,
+            packageName: 'site_shared',
+            gitPath: 'packages/site_shared',
+            prNumber: 100,
+            refPrefix: '      ref: ',
+            pinnedHeadSha: pinned,
+          ),
+        ],
+        pullRequests: const {100: forkPr},
+      );
+      expect(resolved.single.targetRef, pinned);
     });
   });
 

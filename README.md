@@ -181,9 +181,11 @@ pass `--chapter <number_or_slug>` or `--verbose`.
 
 ### Reference pending `flutter/website` PRs
 
-When a PR depends on an unmerged `flutter/website` PR (for `site_shared`,
-`analysis_defaults`, or `excerpter`), append `# flutter/website#<PR>` to its
-`ref:` line in `site/pubspec.yaml` or `tool/dash_site/pubspec.yaml`:
+When a PR depends on an unmerged `flutter/website` PR that changes
+a shared package (such as `site_shared`, `analysis_defaults`, or `excerpter`),
+append `# flutter/website#<PR>` (or `# flutter/website#<PR>@<full-sha>`,
+required when the upstream PR is from a fork) to its `ref:` line in
+`site/pubspec.yaml` or `tool/dash_site/pubspec.yaml`:
 
 ```yaml
   site_shared:
@@ -194,7 +196,7 @@ When a PR depends on an unmerged `flutter/website` PR (for `site_shared`,
 ```
 
 CI and staging build against that PR automatically, and the
-**Check flutter/website PR dependencies** check posts an update suggestion
+**Check upstream PRs** check posts an update suggestion
 once the upstream PR merges.
 
 [Build Status SVG]: https://github.com/dart-lang/site-www/workflows/build/badge.svg

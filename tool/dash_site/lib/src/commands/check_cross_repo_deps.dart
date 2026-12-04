@@ -48,6 +48,7 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
         ..writeln();
 
       var anyOpen = false;
+      var anyMissingForkPin = false;
       var anyClosedUnmerged = false;
       final suggestions = <ReviewSuggestionComment>[];
 
@@ -55,16 +56,38 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
         final pr = pullRequests[ref.prNumber]!;
         if (pr.isOpen) {
           anyOpen = true;
-          print(
-            '::error file=${ref.file},line=${ref.lineNumber}::'
-            'Waiting on flutter/website#${ref.prNumber} '
-            '(${ref.packageName}) to merge.',
-          );
-          summary.writeln(
-            '- `${ref.packageName}` (`${ref.file}:${ref.lineNumber}`): '
-            '**open** — '
-            'https://github.com/flutter/website/pull/${ref.prNumber}',
-          );
+          if (pr.isFromFork && ref.pinnedHeadSha == null) {
+            anyMissingForkPin = true;
+            print(
+              '::error file=${ref.file},line=${ref.lineNumber}::'
+              'flutter/website#${ref.prNumber} (${ref.packageName}) is from '
+              'a fork (${pr.headRepoFullName}); pin a full commit SHA with '
+              '# flutter/website#${ref.prNumber}@<full-sha>.',
+            );
+            summary.writeln(
+              '- `${ref.packageName}` (`${ref.file}:${ref.lineNumber}`): '
+              '**open fork PR missing `@<full-sha>` pin** — '
+              'https://github.com/flutter/website/pull/${ref.prNumber}',
+            );
+          } else {
+            print(
+              '::error file=${ref.file},line=${ref.lineNumber}::'
+              'Waiting on flutter/website#${ref.prNumber} '
+              '(${ref.packageName}) to merge.',
+            );
+            final pinDetail = switch (ref.pinnedHeadSha) {
+              final pinned? when pinned != pr.headSha =>
+                ' (pinned at `${pinned.substring(0, 7)}`, '
+                    'head at `${pr.headSha.substring(0, 7)}`)',
+              final pinned? => ' (pinned at `${pinned.substring(0, 7)}`)',
+              null => '',
+            };
+            summary.writeln(
+              '- `${ref.packageName}` (`${ref.file}:${ref.lineNumber}`): '
+              '**open**$pinDetail — '
+              'https://github.com/flutter/website/pull/${ref.prNumber}',
+            );
+          }
         } else if (!pr.isMerged || pr.mergeCommitSha.isEmpty) {
           anyClosedUnmerged = true;
           print(
@@ -108,13 +131,18 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
       }
 
       if (anyOpen) {
-        summary
-          ..writeln()
-          ..writeln(
-            'Once all referenced `flutter/website` PRs merge, click '
-            '**Re-run all jobs** on this check to post the SHA update '
-            'suggestion.',
+        summary.writeln();
+        if (anyMissingForkPin) {
+          summary.writeln(
+            'Fork PRs in `flutter/website` require pinning a full commit SHA '
+            'using `# flutter/website#<PR>@<full-sha>`.',
           );
+        }
+        summary.writeln(
+          'Once all referenced `flutter/website` PRs merge, click '
+          '**Re-run all jobs** on this check to post the SHA update '
+          'suggestion.',
+        );
         _appendSummary(summary.toString());
         return 1;
       }
