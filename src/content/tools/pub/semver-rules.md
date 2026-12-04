@@ -1034,8 +1034,8 @@ void logMessage(String message, {required String level}) {} // Callers using `lo
 * **MINOR** for non-overridable functions and methods—top-level functions,
   constructors, `static` methods, `extension` and `extension type` methods,
   `enum` methods, and instance methods on `final` classes (or `sealed` classes
-  whose public subtypes cannot be implemented externally)—because existing call
-  sites can omit the new optional parameter without issue.
+  whose public subtypes cannot be extended or implemented externally)—because
+  existing call sites can omit the new optional parameter without issue.
 * **MAJOR** for instance methods on classes or mixins that external consumers
   can `extend` or `implement`, because existing subclass overrides (such as
   `@override void logMessage(String message)`) will fail to compile due to an
@@ -1293,10 +1293,9 @@ type or an already-generic function breaks any consumer code that passes
 explicit type arguments (such as `Store<String>`).
 
 *Note:* Adding a type parameter to a previously *non-generic*, non-overridable
-function (such as changing `T? firstOrNull(List<Object?> items)` or `void
-log(Object? value)` to `void log<T>(T value)`) does not break existing
-invocations because no existing call site could pass explicit type arguments, so
-type inference supplies them automatically.
+function (such as changing `void log(Object? value)` to `void log<T>(T value)`)
+does not break existing invocations because no existing call site could pass
+explicit type arguments, so type inference supplies them automatically.
 
 ```dart tag=bad
 // Before (v1.0.0):
