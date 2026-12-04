@@ -8,6 +8,7 @@ import 'package:jaspr_content/jaspr_content.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:site_shared/components/common/button.dart';
 import 'package:site_shared/markdown.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../../../models/changelog_model.dart';
 import '../../../util.dart';
@@ -286,7 +287,7 @@ class _ChangelogEntryCard extends StatelessComponent {
               Button(
                 href: entryLink,
                 content: 'Read more',
-                trailingIcon: 'open_in_new',
+                trailingIcon: MaterialSymbols.open_in_new,
                 attributes: {'target': '_blank'},
               ),
             ]),

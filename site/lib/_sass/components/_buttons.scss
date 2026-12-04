@@ -66,10 +66,7 @@ a, button {
       color: var(--site-filledButton-fgColor);
     }
 
-    span.material-symbols {
-      font-variation-settings: 'FILL' 1;
-      font-size: 20px;
-    }
+    --icon-size: 20px;
 
     code {
       background-color: var(--site-inset-bgColor-translucent-extra);
@@ -90,9 +87,7 @@ a, button {
     -webkit-user-select: none;
     background: none;
 
-    > span {
-      font-size: 1.5rem;
-    }
+    --icon-size: 1.5rem;
 
     &:hover {
       color: var(--site-base-fgColor);

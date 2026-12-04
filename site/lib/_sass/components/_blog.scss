@@ -32,9 +32,7 @@
       text-decoration: none;
     }
 
-    .material-symbols {
-      font-size: 1.25rem;
-    }
+    --icon-size: 1.25rem;
 
     .blog-feed-link-label {
       display: none;
@@ -450,12 +448,14 @@
 
     .dropdown-menu {
 
-      svg,
-      .material-symbols {
+      svg {
         width: 20px;
         height: 20px;
-        font-size: 20px;
         fill: currentColor;
+      }
+
+      .icon {
+        --icon-size: 20px;
       }
     }
   }

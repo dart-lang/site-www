@@ -6,6 +6,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:site_shared/components/common/chip.dart';
 import 'package:site_shared/components/common/search.dart';
+import 'package:site_shared/material_symbols.dart';
 import 'package:universal_web/web.dart' as web;
 
 import '../../util.dart';
@@ -210,17 +211,17 @@ class _LintFilterSearchSectionState extends State<LintFilterSearchSection> {
               menuId: 'rule-set-menu',
               menuItems: [
                 SelectMenuItem(
-                  icon: 'flutter',
+                  icon: MaterialSymbols.flutter,
                   label: RuleSetOption.inFlutter.label,
                   value: RuleSetOption.inFlutter,
                 ),
                 SelectMenuItem(
-                  icon: 'thumb_up',
+                  icon: MaterialSymbols.thumb_up,
                   label: RuleSetOption.inRecommended.label,
                   value: RuleSetOption.inRecommended,
                 ),
                 SelectMenuItem(
-                  icon: 'circles',
+                  icon: MaterialSymbols.circles,
                   label: RuleSetOption.inCore.label,
                   value: RuleSetOption.inCore,
                 ),
