@@ -365,7 +365,7 @@ Humans generalize well from examples,
 so even a single code sample makes an API easier to learn.
 
 For Dart code samples in a package,
-prefer keeping the code in an external file
+consider keeping the code in an external file
 and embedding it with the `{@example}` directive.
 Referenced files can live in your [`example` directory][]
 or `test/` directory.
@@ -427,13 +427,13 @@ you can include a fenced code block directly in a doc comment:
 num min(num a, num b) => ...
 ````
 
-Dart tooling doesn't format or analyze inline code blocks,
-so they work best for:
+Inline code blocks aren't formatted or analyzed by Dart tooling,
+so they work best for the following cases:
 
 * Quick, self-contained illustrative snippets.
 * Pseudocode or code that intentionally doesn't compile.
 * ASCII diagrams or illustrations.
-* Non-Dart code without formatting or analysis tooling.
+* Non-Dart code that your tooling doesn't format or analyze.
 
 [`example` directory]: /tools/pub/package-layout#examples
 [example-directive]: {{site.repo.dart.org}}/dartdoc/blob/main/doc/directives.md#example
