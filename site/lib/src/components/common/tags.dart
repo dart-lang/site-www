@@ -4,9 +4,9 @@
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:site_shared/components/common/icon.dart';
 
 import '../../util.dart';
-import 'material_icon.dart';
 
 /// A display of multiple categorical or descriptive tags.
 class Tags extends StatelessComponent {
@@ -34,7 +34,7 @@ class Tag extends StatelessComponent {
   });
 
   final String content;
-  final String? icon;
+  final IconData? icon;
   final String? title;
   final String? label;
   final String? link;
@@ -43,7 +43,7 @@ class Tag extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final children = <Component>[
-      if (icon case final iconId?) MaterialIcon(iconId),
+      if (icon case final iconData?) Icon(iconData),
       span([.text(content)]),
     ];
     final attributes = {

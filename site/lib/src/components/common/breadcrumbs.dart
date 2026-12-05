@@ -7,8 +7,10 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/material_symbols.dart';
+
 import '../../util.dart';
-import 'material_icon.dart';
 
 /// Breadcrumbs navigation component that
 /// follows ARIA guidelines and includes RDFa markup.
@@ -169,7 +171,7 @@ final class _BreadcrumbItemComponent extends StatelessComponent {
         ],
       ),
       meta(attributes: {'property': 'position', 'content': index.toString()}),
-      if (!isLast) const MaterialIcon('chevron_right'),
+      if (!isLast) const Icon(MaterialSymbols.chevron_right),
     ],
   );
 }

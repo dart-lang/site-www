@@ -175,10 +175,8 @@ article {
   .content {
     >p {
 
-      >i.material-symbols,
-      >span.material-symbols {
+      >.icon {
         vertical-align: bottom;
-        user-select: none;
       }
     }
 

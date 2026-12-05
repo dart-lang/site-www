@@ -93,6 +93,7 @@ void main() {
       const YoutubeEmbed(),
       const FileTree(),
       const FragmentTargetMarkdownComponent(),
+      const IconMarkdownComponent(),
       const Quiz(),
       const SummaryCard(),
       const TutorialOutline(showUnitTitle: false),

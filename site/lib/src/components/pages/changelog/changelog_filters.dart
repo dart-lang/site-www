@@ -9,6 +9,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:site_shared/components/common/button.dart';
 import 'package:site_shared/components/common/search.dart';
+import 'package:site_shared/material_symbols.dart';
 import 'package:universal_web/js_interop.dart';
 import 'package:universal_web/web.dart' as web;
 
@@ -265,7 +266,7 @@ class _ChangelogFiltersState extends State<ChangelogFilters> {
         // would otherwise match and get wrapped in <mark>.
         if (el.classList.contains('read-more') ||
             el.classList.contains('release-date') ||
-            el.classList.contains('material-symbols') ||
+            el.classList.contains('icon') ||
             el.getAttribute('aria-hidden') == 'true') {
           return;
         }
@@ -537,7 +538,7 @@ class _ChangelogFiltersState extends State<ChangelogFilters> {
       ),
       actions: [
         Button(
-          icon: 'filter_list',
+          icon: MaterialSymbols.filter_list,
           content: activeFilterCount > 0 ? '$activeFilterCount' : null,
           classes: ['show-filters-button'],
           title: 'Show filters',
@@ -559,7 +560,7 @@ class _ChangelogFiltersState extends State<ChangelogFilters> {
       ],
       trailingActions: [
         Button(
-          icon: 'close_small',
+          icon: MaterialSymbols.close_small,
           content: 'Clear filters',
           disabled:
               searchQuery.isEmpty &&
