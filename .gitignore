@@ -22,6 +22,7 @@ build
 firebase-debug.log
 node_modules
 pubspec.lock
+pubspec_overrides.yaml
 package-lock.json
 tmp
 
