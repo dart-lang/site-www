@@ -498,8 +498,9 @@ You have a few ways to exclude code from analysis:
 You can also [disable specific rules][disable individual rules]
 for all files or
 [change the severity of rules][].
-To stop comments from suppressing certain diagnostics, use the
-[`cannot-ignore` option](#preventing-diagnostics-from-being-suppressed).
+
+To stop comments from suppressing certain diagnostics,
+use the [`cannot-ignore` option][`cannot-ignore`].
 
 
 ### Excluding files
@@ -533,6 +534,8 @@ add an `ignore_for_file` comment to the file:
 
 This acts for the whole file, before or after the comment, and is
 particularly useful for generated code.
+An `ignore_for_file` comment can suppress any diagnostic
+that isn't listed under [`cannot-ignore`][].
 
 To suppress more than one diagnostic, use a comma-separated list:
 
@@ -557,8 +560,10 @@ Support for the `type=lint` specifier was added in Dart 2.15.
 ### Suppressing diagnostics for a line of code
 
 To suppress a specific diagnostic on a specific line of Dart code,
-put an `ignore` comment above the line of code. 
-Here's an example of ignoring code that causes a runtime error, 
+put an `ignore` comment above the line of code.
+An `ignore` comment works for any diagnostic unless it's
+listed under [`cannot-ignore`][].
+Here's an example of ignoring code that causes a compile-time error,
 as you might do in a language test:
 
 <?code-excerpt "analysis/lib/assignment.dart (invalid_assignment)"?>
@@ -584,7 +589,7 @@ int x = ''; // ignore: invalid_assignment
 
 ### Suppressing diagnostics in a pubspec file
 
-If you need to suppress a non-error diagnostic from the analyzer
+If you need to suppress a diagnostic from the analyzer
 in a `pubspec.yaml` file, add an `ignore` comment above the affected line.
 
 The following example ignores the [`sort_pub_dependencies`][] lint
@@ -609,11 +614,11 @@ the ignored diagnostic will still be triggered.
 
 ### Preventing diagnostics from being suppressed
 
-To prevent `ignore` and `ignore_for_file` comments from
+To stop `ignore` and `ignore_for_file` comments in Dart files from
 suppressing specific diagnostics,
-list those diagnostics under the `cannot-ignore:` analyzer option.
-For example, the following analysis options file prevents comments from
-suppressing any error or the `unused_local_variable` diagnostic:
+list them under the `cannot-ignore:` analyzer option.
+For example, the following options file doesn't allow comments to
+suppress any error or the `unused_local_variable` warning:
 
 <?code-excerpt "analysis_alt/analysis_options.yaml (cannot-ignore)" plaster="none"?>
 ```yaml
@@ -623,20 +628,20 @@ analyzer:
     - unused_local_variable
 ```
 
-Each entry is one of the following:
+Each entry can be the name of an
+[analyzer diagnostic][analyzer diagnostics] or [linter rule][linter rules],
+or a [severity level](#customizing-analysis-rules)
+(`error`, `warning`, or `info`).
+A severity entry applies to every analyzer diagnostic
+reported at that severity,
+including diagnostics whose severity you changed in the
+[`errors:` field][change the severity of rules].
+Severity entries don't apply to linter rules;
+list linter rules by name instead.
 
-* The name of an [analyzer diagnostic][analyzer diagnostics] or
-  [linter rule][linter rules].
-* A [severity level](#customizing-analysis-rules):
-  `error`, `warning`, or `info`.
-  A severity entry applies to each analyzer diagnostic that's
-  reported with that severity, including diagnostics whose severity you
-  [changed][change the severity of rules] with the `errors:` field.
-  To cover a linter rule, list the rule by name.
-
-If an ignore comment names a diagnostic that can't be ignored,
-the analyzer still reports that diagnostic.
-It also reports an `unignorable_ignore` warning for the comment.
+If an ignore comment names a diagnostic listed in `cannot-ignore`,
+the analyzer doesn't suppress that diagnostic and reports an
+`unignorable_ignore` warning on the comment.
 
 ## Customizing analysis rules
 
@@ -739,6 +744,7 @@ Use the following resources to learn more about static analysis in Dart:
 
 [invalid_null_aware_operator]: /tools/diagnostics/invalid_null_aware_operator
 [analyzer diagnostics]: /tools/diagnostics
+[`cannot-ignore`]: #preventing-diagnostics-from-being-suppressed
 [change the severity of rules]: #changing-the-severity-of-rules
 [diagnostics]: /tools/diagnostics
 [invalid_assignment]: /tools/diagnostics/invalid_assignment
