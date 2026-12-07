@@ -492,12 +492,14 @@ that you want to suppress.
 You have a few ways to exclude code from analysis:
 
 * Exclude entire files from analysis.
-* Stop specific non-error rules from being applied to individual files.
-* Stop specific non-error rules from being applied to individual lines of code.
+* Stop specific rules from being applied to individual files.
+* Stop specific rules from being applied to individual lines of code.
 
 You can also [disable specific rules][disable individual rules]
 for all files or
 [change the severity of rules][].
+To stop comments from suppressing certain diagnostics, use the
+[`cannot-ignore` option](#preventing-diagnostics-from-being-suppressed).
 
 
 ### Excluding files
@@ -521,7 +523,7 @@ analyzer:
 
 ### Suppressing diagnostics for a file
 
-To ignore a specific non-error diagnostic for a specific file,
+To ignore a specific diagnostic for a specific file,
 add an `ignore_for_file` comment to the file:
 
 <?code-excerpt "analysis/lib/assignment.dart (ignore_for_file)" replace="/, \w+//g"?>
@@ -554,7 +556,7 @@ Support for the `type=lint` specifier was added in Dart 2.15.
 
 ### Suppressing diagnostics for a line of code
 
-To suppress a specific non-error diagnostic on a specific line of Dart code,
+To suppress a specific diagnostic on a specific line of Dart code,
 put an `ignore` comment above the line of code. 
 Here's an example of ignoring code that causes a runtime error, 
 as you might do in a language test:
@@ -604,6 +606,37 @@ the ignored diagnostic will still be triggered.
 :::
 
 [`sort_pub_dependencies`]: /tools/linter-rules/sort_pub_dependencies
+
+### Preventing diagnostics from being suppressed
+
+To prevent `ignore` and `ignore_for_file` comments from
+suppressing specific diagnostics,
+list those diagnostics under the `cannot-ignore:` analyzer option.
+For example, the following analysis options file prevents comments from
+suppressing any error or the `unused_local_variable` diagnostic:
+
+<?code-excerpt "analysis_alt/analysis_options.yaml (cannot-ignore)" plaster="none"?>
+```yaml
+analyzer:
+  cannot-ignore:
+    - error
+    - unused_local_variable
+```
+
+Each entry is one of the following:
+
+* The name of an [analyzer diagnostic][analyzer diagnostics] or
+  [linter rule][linter rules].
+* A [severity level](#customizing-analysis-rules):
+  `error`, `warning`, or `info`.
+  A severity entry applies to each analyzer diagnostic that's
+  reported with that severity, including diagnostics whose severity you
+  [changed][change the severity of rules] with the `errors:` field.
+  To cover a linter rule, list the rule by name.
+
+If an ignore comment names a diagnostic that can't be ignored,
+the analyzer still reports that diagnostic.
+It also reports an `unignorable_ignore` warning for the comment.
 
 ## Customizing analysis rules
 
