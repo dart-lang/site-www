@@ -12,7 +12,7 @@ visit the **Versions** tab of a package on the [pub.dev site]({{site.pub}}).
 _Unpack_ is one of the commands of the [pub tool](/tools/pub/cmd).
 
 ```plaintext
-$ dart pub unpack <package>[:<descriptor>] [--[no-]resolve] [--output=<output directory>] [--[no-]force] [other options]
+$ dart pub unpack <package>[@<descriptor>] [--[no-]resolve] [--output=<output directory>] [--[no-]force] [other options]
 ```
 
 This command downloads the specified `<package>` and
@@ -27,13 +27,19 @@ $ dart pub unpack http
 ```
 
 To change the source or version of the downloaded package,
-add a [package descriptor][] after the package name and a colon.
+add a [package descriptor][] after the package name and an `@` symbol.
 For example, the following command downloads the `1.2.0` release
 of `package:http` from the pub.dev site:
 
 ```console
-$ dart pub unpack http:1.2.0
+$ dart pub unpack http@1.2.0
 ```
+
+:::version-note
+Dart 3.12 introduced `@` as the preferred descriptor separator
+for `dart pub unpack`.
+The legacy colon (`:`) separator remains supported for backward compatibility.
+:::
 
 To learn more about configuring the dependency source,
 check out the documentation on [package descriptors][package descriptor].
@@ -71,7 +77,7 @@ For example, the following command unpacks the
 `1.2.0` release of `package:http` to the `local_http_copies` directory.
 
 ```console
-$ dart pub unpack http:1.2.0 -o local_http_copies
+$ dart pub unpack http@1.2.0 -o local_http_copies
 ```
 
 

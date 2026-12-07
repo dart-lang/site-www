@@ -286,19 +286,27 @@ If it's an unknown identifier, the dependency is always considered unsatisfied.
 
 ## Package descriptors
 
-Several [`dart` tool][dart-tool] commands, such as
-[`dart pub add`][pub-add] and [`dart pub unpack`][pub-unpack],
-accept a _package descriptor_ after the package name
-to specify the version or dependency source of a package.
+Several [`dart` tool][dart-tool] commands—including [`dart install`][],
+[`dart run <package>@`][remote-run], [`dart pub add`][pub-add],
+and [`dart pub unpack`][pub-unpack]—accept a _package descriptor_
+after the package name and an `@` symbol to specify a package's version
+or dependency source.
+
+:::version-note
+Dart 3.12 standardized `@` as the preferred descriptor separator
+across `dart install`, `dart run`, `dart pub add`, and `dart pub unpack`.
+For backward compatibility, `dart pub add` and `dart pub unpack`
+also accept a colon (`:`) separator.
+:::
 
 The simplest form of a package descriptor is
 a [version constraint](#version-constraints),
 assuming the default source of the [pub.dev site][pubsite].
 For example, the following command uses a descriptor of `^1.2.3`
-to [add a dependency][pub-add] on `package:foo` with a constraint of `^1.2.3`.
+to [add a dependency][pub-add] on `package:foo` with a constraint of `^1.2.3`:
 
 ```console
-dart pub add foo:^1.2.3
+$ dart pub add "foo@^1.2.3"
 ```
 
 To specify a custom [dependency source](#dependency-sources),
@@ -309,10 +317,17 @@ but using [flow-style YAML][flow-style]:
 {<source>: <descriptor>, [version: <constraint>]}
 ```
 
+Double-quote arguments containing flow-style YAML descriptors
+(such as `"foo@{path: ../foo}"`) or shell operators such as `^`, `<`, or `>`
+so your shell passes them as a single argument
+across macOS, Linux, and Windows.
+
 The following subsections show the package descriptor syntax
 for each type of pub [dependency source](#dependency-sources).
 
 [dart-tool]: /tools/dart-tool
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
 [pub-add]: /tools/pub/cmd/pub-add
 [pub-unpack]: /tools/pub/cmd/pub-unpack
 [flow-style]: https://yaml.org/spec/1.2.2/#chapter-7-flow-style-productions
