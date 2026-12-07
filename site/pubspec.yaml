@@ -60,7 +60,7 @@ dev_dependencies:
       url: https://github.com/flutter/website
       path: packages/site_skills
       ref: c4b2b80aa6d3905965d17b5e058a2c86418ef363
-  skills_lint: ^0.5.3+1
+  skills_lint: ^0.5.4
   test: ^1.33.0
 
 jaspr:
