@@ -111,11 +111,14 @@ aren't supported.
 ### Pass arguments to inline code
 
 Pass program arguments after the `-e` argument.
-Insert `--` before flags that might otherwise be parsed as Dart VM options
-(such as `--enable-asserts`):
+Because `-e` is an option rather than a positional target,
+`dart run` parses any leading `-` flags as its own options until it
+sees `--` or a positional argument.
+Insert `--` before leading program flags so `dart run` passes them
+to `main()`:
 
 ```console
-$ dart run -e 'void main(List<String> args) => print(args);' -- --enable-asserts hello
+$ dart run -e 'void main(List<String> args) => print(args);' -- --verbose hello
 ```
 
 ### Import packages in inline code
@@ -131,7 +134,8 @@ If your inline program imports `package:` libraries,
   in a temporary workspace.
 
 To pin a version constraint or specify a custom [package descriptor][],
-pass one or more `-P` (or `--package-constraint`) options:
+pass one or more `-P` (or `--package-constraint`) options using the
+`<PACKAGE>[:<DESCRIPTOR>]` syntax (with `:` rather than `@`):
 
 ```console
 $ dart run -P 'path:^1.9.0' -e 'import "package:path/path.dart" as p; void main() => print(p.join("a", "b"));'
