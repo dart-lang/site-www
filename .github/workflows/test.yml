@@ -45,6 +45,15 @@ jobs:
       - name: Check Dart code formatting
         run: dart run dash_site format-dart --check
         continue-on-error: ${{ matrix.experimental }}
+      - name: Check installed agent skills
+        run: |
+          dart run skills@ get --package site_skills --agent generic \
+            --skill site-skills-write-technical-docs \
+            --skill site-skills-format-markdown \
+            --skill site-skills-write-dart
+          git add --intent-to-add .agents/skills
+          git diff --exit-code -- .agents/skills
+        continue-on-error: ${{ matrix.experimental }}
       - name: Analyze Dart code
         run: dart run dash_site analyze-dart
         continue-on-error: ${{ matrix.experimental }}

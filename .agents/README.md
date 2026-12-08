@@ -21,6 +21,8 @@ as a `SKILL.md` file with YAML frontmatter and Markdown instructions:
 
 ### Available skills
 
+The following skills are specific to this repository:
+
 - [`sync-changelog`](skills/sync-changelog/SKILL.md)
 
   Sync the changelog from the Dart SDK repo to update `src/data/changelog.yml`.
@@ -34,6 +36,50 @@ as a `SKILL.md` file with YAML frontmatter and Markdown instructions:
 
   Update the "What's new" page at `src/content/resources/whats-new.md` with
   important changes to the website since the previous release.
+
+The following skills are shared with the Flutter websites.
+They're installed copies of the skills in the
+[`site_skills` package][] of the `flutter/website` repository:
+
+- [`site-skills-write-technical-docs`][]
+
+  Write or review developer-facing prose.
+
+- [`site-skills-format-markdown`][]
+
+  Write or edit Markdown and site-specific Markdown extensions.
+
+- [`site-skills-write-dart`][]
+
+  Write, review, or refactor Dart code.
+
+[`site_skills` package]: https://github.com/flutter/website/tree/main/packages/site_skills
+[`site-skills-write-technical-docs`]: skills/site-skills-write-technical-docs/SKILL.md
+[`site-skills-format-markdown`]: skills/site-skills-format-markdown/SKILL.md
+[`site-skills-write-dart`]: skills/site-skills-write-dart/SKILL.md
+
+### Updating the shared skills
+
+Don't edit the skills whose names begin with `site-skills-`
+in this repository, because the next installation overwrites them.
+Instead, follow these steps:
+
+1.  Change the skill in the `packages/site_skills/skills/` directory
+    of the `flutter/website` repository.
+
+1.  After that change lands, update the `ref` value of
+    the `site_skills` dependency in `site/pubspec.yaml`
+    to the new `flutter/website` commit.
+
+1.  Install the updated skills and commit the result:
+
+    ```bash
+    dart pub get
+    dart run skills@ get --package site_skills --agent generic \
+      --skill site-skills-write-technical-docs \
+      --skill site-skills-format-markdown \
+      --skill site-skills-write-dart
+    ```
 
 ### Using a skill
 
