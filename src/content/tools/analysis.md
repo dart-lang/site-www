@@ -636,8 +636,9 @@ A severity entry applies to every analyzer diagnostic
 reported at that severity,
 including diagnostics whose severity you changed in the
 [`errors:` field][change the severity of rules].
-Severity entries don't apply to linter rules;
-list linter rules by name instead.
+Severity entries don't apply to linter rules
+or to diagnostics from analyzer plugins.
+To cover a linter rule, list it by name.
 
 If an ignore comment names a diagnostic listed in `cannot-ignore`,
 the analyzer doesn't suppress that diagnostic and reports an
