@@ -6,11 +6,12 @@ description: Command-line tool for running a Dart program.
 The `dart run` command supports running a Dart program—located in a file,
 in the current package, in one of the dependencies of the current package,
 or in a remote package—from the command line.
+You can also run an inline Dart program directly with `-e`.
 This command provides functionality that was previously in `pub run`
 and the Dart VM tool.
 
 ```plaintext
-dart run [options] [<DART_FILE> | <PACKAGE_TARGET>] [args]
+dart run [options] [<DART_FILE> | <PACKAGE_TARGET> | -e <CODE>] [args]
 ```
 
 Here's an example of creating a new app and running it:
@@ -87,6 +88,60 @@ When running a remote package,
 [debugging flags]: #debugging
 
 {% render 'tools/dart-tool-note.md' %}
+
+## Evaluate inline Dart code
+
+:::version-note
+Support for evaluating inline Dart code with `-e` / `--eval` was introduced
+in Dart 3.14.
+:::
+
+To run an inline Dart program without creating a file,
+pass `-e` (or `--eval`) to `dart run`:
+
+```console
+$ dart run -e 'void main() => print("Hello, world!");'
+```
+
+The `-e` option belongs to `dart run` (not top-level `dart -e`) and
+requires a complete Dart program with a `main()` function.
+Bare expressions or statements, such as `dart run -e 'print(1)'`,
+aren't supported.
+
+### Pass arguments to inline code
+
+Pass program arguments after the `-e` argument.
+Because `-e` is an option rather than a positional target,
+`dart run` parses any leading `-` flags as its own options until it
+sees `--` or a positional argument.
+Insert `--` before leading program flags so `dart run` passes them
+to `main()`:
+
+```console
+$ dart run -e 'void main(List<String> args) => print(args);' -- --verbose hello
+```
+
+### Import packages in inline code
+
+If your inline program imports `package:` libraries,
+`dart run -e` resolves dependencies automatically:
+
+- If the current directory, or one of its parent directories,
+  has a `.dart_tool/package_config.json` that already contains all imported
+  packages (and you don't pass `-P`), `dart run` reuses that configuration.
+  Pass `--packages=<path>` to specify a different package configuration file.
+- Otherwise, `dart run` resolves the imported packages from [pub.dev][]
+  in a temporary workspace.
+
+To pin a version constraint or specify a custom [package descriptor][],
+pass one or more `-P` (or `--package-constraint`) options using the
+`<PACKAGE>[:<DESCRIPTOR>]` syntax (with `:` rather than `@`):
+
+```console
+$ dart run -P 'path:^1.9.0' -e 'import "package:path/path.dart" as p; void main() => print(p.join("a", "b"));'
+```
+
+Pass `--offline` to resolve from your local pub cache without network access.
 
 ## Running a Dart file
 
