@@ -196,8 +196,8 @@ required when the upstream PR is from a fork) to its `ref:` line in
 ```
 
 CI and staging build against that PR automatically, and the
-**Check upstream PRs** check posts an update suggestion
-once the upstream PR merges.
+**Check upstream PRs** check posts the merge commit SHA (with a link to edit
+`pubspec.yaml`) once the upstream PR merges.
 
 [Build Status SVG]: https://github.com/dart-lang/site-www/workflows/build/badge.svg
 [OpenSSF Scorecard SVG]: https://api.securityscorecards.dev/projects/github.com/dart-lang/site-www/badge

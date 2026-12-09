@@ -86,7 +86,7 @@ Once the `site-www` PR is opened or updated:
 
 Once `flutter/website#<PR>` squash-merges onto `main`, the author re-runs the
 failed **Check upstream PRs** check on the `site-www` PR.
-The check posts a PR review with a one-click suggestion updating `ref:` to
-the merge commit SHA and removing `# flutter/website#<PR>` (alternatively,
-`ref:` can be updated manually to the merged commit or a later commit on
-`main`); once updated, the check passes so the PR can merge.
+The check posts a PR review containing the merge commit SHA and a link to edit
+`pubspec.yaml` directly on GitHub (or `ref:` can be updated locally to the
+merged commit or a later commit on `main`). Once `ref:` is updated and
+`# flutter/website#<PR>` is removed, the check passes so the PR can merge.

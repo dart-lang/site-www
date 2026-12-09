@@ -586,11 +586,48 @@ String buildStagingNote(List<ResolvedCrossRepoDep> deps) {
   return buffer.toString().trimRight();
 }
 
-/// Formats a GitHub PR suggestion block replacing a tagged `ref:` line.
-String buildSuggestionBody({
+/// Builds the GitHub Web UI edit URL for [file] at [lineNumber] on [headRef].
+String? buildGitHubEditUrl({
+  required String repository,
+  required String headRef,
+  required String file,
+  required int lineNumber,
+}) {
+  if (repository.isEmpty || headRef.isEmpty) return null;
+  return Uri(
+    scheme: 'https',
+    host: 'github.com',
+    path: '/$repository/edit/$headRef/$file',
+    fragment: 'L$lineNumber',
+  ).toString();
+}
+
+/// Formats an inline review comment body with the merged `ref:` line and an
+/// optional GitHub edit link (avoiding `suggestion` blocks so commits are
+/// attributed solely to the user and pass CLA checks).
+String buildMergeUpdateCommentBody({
+  required int prNumber,
   required String refPrefix,
   required String mergeCommitSha,
-}) => '```suggestion\n$refPrefix$mergeCommitSha\n```';
+  required String file,
+  String? editUrl,
+}) {
+  final buffer = StringBuffer()
+    ..writeln('`flutter/website#$prNumber` merged. Replace this line with:')
+    ..writeln()
+    ..writeln('```yaml')
+    ..writeln('$refPrefix$mergeCommitSha')
+    ..write('```');
+
+  if (editUrl != null && editUrl.isNotEmpty) {
+    buffer
+      ..writeln()
+      ..writeln()
+      ..write('[Edit `$file` on GitHub]($editUrl)');
+  }
+
+  return buffer.toString();
+}
 
 /// Minimal GitHub REST API client that isolates cross-repo requests from
 /// repo-scoped tokens such as `GITHUB_TOKEN`.

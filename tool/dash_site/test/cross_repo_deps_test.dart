@@ -518,10 +518,44 @@ extra_section:
     );
   });
 
-  test('buildSuggestionBody preserves ref indentation', () {
+  test('buildGitHubEditUrl builds link with branch and line fragment', () {
     expect(
-      buildSuggestionBody(refPrefix: '      ref: ', mergeCommitSha: 'deadbeef'),
-      '```suggestion\n      ref: deadbeef\n```',
+      buildGitHubEditUrl(
+        repository: 'dart-lang/site-www',
+        headRef: 'feat/tree-shakeable-icons',
+        file: 'site/pubspec.yaml',
+        lineNumber: 36,
+      ),
+      'https://github.com/dart-lang/site-www/edit/feat/tree-shakeable-icons/'
+      'site/pubspec.yaml#L36',
+    );
+    expect(
+      buildGitHubEditUrl(
+        repository: '',
+        headRef: 'feat/x',
+        file: 'site/pubspec.yaml',
+        lineNumber: 36,
+      ),
+      isNull,
+    );
+  });
+
+  test('buildMergeUpdateCommentBody formats yaml snippet and edit link', () {
+    expect(
+      buildMergeUpdateCommentBody(
+        prNumber: 14151,
+        refPrefix: '      ref: ',
+        mergeCommitSha: 'deadbeef',
+        file: 'site/pubspec.yaml',
+        editUrl:
+            'https://github.com/dart-lang/site-www/edit/main/'
+            'site/pubspec.yaml#L36',
+      ),
+      '`flutter/website#14151` merged. Replace this line with:\n\n'
+      '```yaml\n      ref: deadbeef\n```\n\n'
+      '[Edit `site/pubspec.yaml` on GitHub]('
+      'https://github.com/dart-lang/site-www/edit/main/'
+      'site/pubspec.yaml#L36)',
     );
   });
 }

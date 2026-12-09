@@ -12,12 +12,12 @@ import '../cross_repo_deps.dart';
 import '../utils.dart';
 
 /// Checks for pending `# flutter/website#<PR>` tags in `pubspec.yaml` files
-/// and posts one-click PR review suggestions once upstream PRs merge.
+/// and posts inline review comments with the merge SHA once upstream PRs merge.
 final class CheckCrossRepoDepsCommand extends Command<int> {
   @override
   String get description =>
       'Check referenced flutter/website PR dependencies and post update '
-      'suggestions once merged.';
+      'instructions once merged.';
 
   @override
   String get name => 'check-cross-repo-deps';
@@ -47,10 +47,14 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
         ..writeln('### Cross-repo `flutter/website` dependencies')
         ..writeln();
 
+      final env = Platform.environment;
+      final repository = env['GITHUB_REPOSITORY'] ?? '';
+      final headRef = env['HEAD_REF'] ?? '';
+
       var anyOpen = false;
       var anyMissingForkPin = false;
       var anyClosedUnmerged = false;
-      final suggestions = <ReviewSuggestionComment>[];
+      final reviewComments = <ReviewSuggestionComment>[];
 
       for (final ref in refs) {
         final pr = pullRequests[ref.prNumber]!;
@@ -101,18 +105,33 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
             'https://github.com/flutter/website/pull/${ref.prNumber}',
           );
         } else {
+          final editUrl = env['IS_FORK'] == 'true'
+              ? null
+              : buildGitHubEditUrl(
+                  repository: repository,
+                  headRef: headRef,
+                  file: ref.file,
+                  lineNumber: ref.lineNumber,
+                );
+          final editLink = editUrl != null
+              ? ' ([Edit `${ref.file}`]($editUrl))'
+              : '';
           summary.writeln(
             '- `${ref.packageName}` (`${ref.file}:${ref.lineNumber}`): '
             '**merged** at `${pr.mergeCommitSha}` — '
-            'https://github.com/flutter/website/pull/${ref.prNumber}',
+            'https://github.com/flutter/website/pull/${ref.prNumber}'
+            '$editLink',
           );
-          suggestions.add(
+          reviewComments.add(
             ReviewSuggestionComment(
               path: ref.file,
               line: ref.lineNumber,
-              body: buildSuggestionBody(
+              body: buildMergeUpdateCommentBody(
+                prNumber: ref.prNumber,
                 refPrefix: ref.refPrefix,
                 mergeCommitSha: pr.mergeCommitSha,
+                file: ref.file,
+                editUrl: editUrl,
               ),
             ),
           );
@@ -140,16 +159,15 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
         }
         summary.writeln(
           'Once all referenced `flutter/website` PRs merge, click '
-          '**Re-run all jobs** on this check to post the SHA update '
-          'suggestion.',
+          '**Re-run all jobs** on this check to post the merge commit SHA.',
         );
         _appendSummary(summary.toString());
         return 1;
       }
 
-      await _postMissingSuggestions(
+      await _postMissingComments(
         client: client,
-        suggestions: suggestions,
+        comments: reviewComments,
         summary: summary,
       );
       _appendSummary(summary.toString());
@@ -181,9 +199,9 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
     return 1;
   }
 
-  Future<void> _postMissingSuggestions({
+  Future<void> _postMissingComments({
     required GitHubApiClient client,
-    required List<ReviewSuggestionComment> suggestions,
+    required List<ReviewSuggestionComment> comments,
     required StringBuffer summary,
   }) async {
     final env = Platform.environment;
@@ -210,7 +228,7 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
 
     // Active comments in GitHub's API carry a non-null `line` even across new
     // commits; outdated comments have `line == null`.
-    final pending = suggestions.where((candidate) {
+    final pending = comments.where((candidate) {
       return !existing.any(
         (c) =>
             c.line != null &&
@@ -221,12 +239,13 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
     }).toList();
 
     if (pending.isEmpty) {
-      print('PR review suggestion(s) already posted for this diff.');
+      print('PR review update comment(s) already posted for this diff.');
       summary
         ..writeln()
         ..writeln(
-          'PR review suggestion(s) already posted. Click **Commit suggestion** '
-          'in the PR conversation to apply.',
+          'PR review update comment(s) already posted. Update the tagged '
+          '`ref:` line(s) and remove `# flutter/website#<PR>` to pass this '
+          'check.',
         );
       return;
     }
@@ -236,29 +255,30 @@ final class CheckCrossRepoDepsCommand extends Command<int> {
       prNumber: prNumber,
       commitId: headSha,
       body:
-          'Upstream `flutter/website` PR(s) merged. Click **Commit '
-          'suggestion** below to update `ref:` to the merge commit SHA.',
+          'Upstream `flutter/website` PR(s) merged. Update the tagged `ref:` '
+          'line(s) below to the merge commit SHA(s) and remove the '
+          '`# flutter/website#<PR>` comment.',
       comments: pending,
     );
 
     if (result.ok) {
-      print('Posted PR review suggestion(s) for commit $headSha.');
+      print('Posted PR review update comment(s) for commit $headSha.');
       summary
         ..writeln()
         ..writeln(
-          'Posted PR review suggestion(s). Click **Commit suggestion** in '
-          'the PR conversation to apply.',
+          'Posted PR review update comment(s) with the merge commit SHA(s) '
+          'and edit link(s).',
         );
     } else {
       print(
-        '::warning::Could not post inline PR review suggestion '
+        '::warning::Could not post inline PR review comment '
         '(${result.errorMessage}). Update pubspec.yaml manually with the '
         'merged SHA(s) listed above.',
       );
       summary
         ..writeln()
         ..writeln(
-          'Could not post inline PR review suggestion '
+          'Could not post inline PR review comment '
           '(${result.errorMessage}). Update the tagged `ref:` line(s) in '
           '`pubspec.yaml` manually to the merge commit SHA(s) above.',
         );

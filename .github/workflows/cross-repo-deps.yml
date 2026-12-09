@@ -32,5 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
           IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
         run: dart run dash_site check-cross-repo-deps
