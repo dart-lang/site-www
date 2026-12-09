@@ -24,6 +24,9 @@ For Flutter framework, engine, and platform breaking changes,
 review the [Flutter breaking changes documentation][flutter-breaking-changes].
 :::
 
+[Dart changelog]: /changelog
+[flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
+
 ## Prepare your project today {:#how-to-prepare}
 
 Run through these four checks on Dart 3.14 or later to
@@ -49,6 +52,13 @@ audit your app or package for confirmed Dart 4 changes:
     with `dart install` and `dart run <package>@`.
     Refer to [Switch from `dart pub global`][pub-global].
 
+[sdk-constraints]: #sdk-constraints
+[legacy-web]: #legacy-web
+[dart-mirrors]: #dart-mirrors
+[dart-internal]: #dart-internal
+[language-syntax]: #language-syntax
+[pub-global]: #pub-global
+
 ## Set SDK constraints for Dart 4 {:#sdk-constraints}
 
 Dart breaking changes fall into two categories,
@@ -62,6 +72,8 @@ explained in [Language versioning][]:
   Pub derives your language version
   from the **lower bound** of `environment.sdk`
   in [`pubspec.yaml`][sdk-constraints-doc].
+
+[language version]: /language/versioning#language-version-numbers
 
 ### Understand caret (`^`) versus range (`>= ... <`) syntax {:#caret-vs-range-syntax}
 
@@ -87,6 +99,8 @@ using `^3.0.0` as the floor.
 
 For full version-constraint rules, refer to
 [SDK constraints][sdk-constraints-doc] and [Caret syntax][caret syntax].
+
+[caret syntax]: /tools/pub/dependencies#caret-syntax
 
 ### Don't set `<5.0.0` before Dart 4 beta {:#sdk-upper-bound}
 
@@ -119,6 +133,8 @@ All Dart 3.x language versions (`3.0` and later) remain supported in Dart 4.
   removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#65203`][sdk-65203].
 
+[sdk-65203]: {{site.repo.dart.sdk}}/issues/65203
+
 #### Symptom {:#language-version-symptom}
 
 In Dart 4, `dart pub get` fails to
@@ -148,6 +164,14 @@ until those dependencies publish with a `>=3.0.0` lower bound.
     across the workspace.
     :::
 
+[library override comments]: /language/versioning#library-override
+[Dart 3 migration guide]: /resources/dart-3-migration
+[`dart analyze`]: /tools/dart-analyze
+[`dart test`]: /tools/dart-test
+[`dart migrate`]: /tools/dart-migrate
+[Pub workspaces]: /tools/pub/workspaces
+[sdk-65176]: {{site.repo.dart.sdk}}/issues/65176
+
 ### Replace legacy web and JavaScript interop libraries {:#legacy-web}
 
 Dart 4 removes the legacy browser and JavaScript interop libraries:
@@ -162,6 +186,9 @@ and `package:js`.
   libraries and flag removed in Dart 4.0.
 - **Tracking issues:** [`dart-lang/sdk#63919`][sdk-63919]
   and [`dart-lang/sdk#64523`][sdk-64523].
+
+[sdk-63919]: {{site.repo.dart.sdk}}/issues/63919
+[sdk-64523]: {{site.repo.dart.sdk}}/issues/64523
 
 #### Symptom {:#legacy-web-symptom}
 
@@ -193,6 +220,10 @@ These libraries also don't compile to [WebAssembly][].
 Migrating to `package:web` and `dart:js_interop` also
 enables [WebAssembly compilation][WebAssembly] for your web apps and packages.
 
+[`package:web`]: /interop/js-interop/package-web
+[`dart:js_interop`]: /interop/js-interop
+[Past JS interop]: /interop/js-interop/past-js-interop
+
 ### Remove `dart:mirrors` dependencies {:#dart-mirrors}
 
 Dart 4 removes the experimental `dart:mirrors` core library from the SDK.
@@ -202,6 +233,8 @@ isn't supported on web, WebAssembly, or Flutter targets.
 - **Scope:** Unversioned removal in Dart 4.0.
 - **Timeline:** Annotated `@deprecated` in Dart 3.14; removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#44489`][sdk-44489].
+
+[sdk-44489]: {{site.repo.dart.sdk}}/issues/44489
 
 #### Symptom {:#dart-mirrors-symptom}
 
@@ -231,6 +264,8 @@ and fails with a compile-time error in Dart 4.0.
       If your workload requires reflection-like APIs,
       evaluate `package:reflectable`.
 
+[`build_runner`]: /tools/build_runner
+
 ### Switch from `dart pub global` to `dart install` and `dart run` {:#pub-global}
 
 Dart 4 discontinues the `dart pub global` commands
@@ -244,6 +279,8 @@ for installing and running CLI executables.
   deprecation warnings planned for Dart 3.15;
   discontinued in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#64955`][sdk-64955].
+
+[sdk-64955]: {{site.repo.dart.sdk}}/issues/64955
 
 #### Symptom {:#pub-global-symptom}
 
@@ -268,6 +305,12 @@ If you previously ran `flutter pub global activate`,
 migrate to `dart install`
 (because `flutter install` deploys an app to a device).
 
+[`dart install`]: /tools/dart-install
+[dart-run]: /tools/dart-run
+[`dart installed`]: /tools/dart-install#dart-installed
+[`dart uninstall`]: /tools/dart-install#dart-uninstall
+[Add installed tools to your PATH]: /tools/dart-install#add-installed-tools-to-your-path
+
 ### Remove `package:dart_internal` dependencies {:#dart-internal}
 
 `package:dart_internal` is discontinued and won't support Dart 4.0.
@@ -276,6 +319,8 @@ Remove any direct or transitive dependency before upgrading.
 - **Scope:** Unversioned removal in Dart 4.0.
 - **Timeline:** Discontinued during Dart 3.x; support removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/language#4744`][language-4744].
+
+[language-4744]: {{site.repo.dart.lang}}/issues/4744
 
 #### Symptom {:#dart-internal-symptom}
 
@@ -319,6 +364,8 @@ import 'package:collection/collection.dart'
 import 'package:collection/collection.dart' show ListEquality;
 ```
 
+[language-2824]: {{site.repo.dart.lang}}/issues/2824
+
 #### Legacy function type and `typedef` syntax {:#legacy-function-syntax}
 
 - **Scope:** Language-versioned change in language version `4.0`.
@@ -349,6 +396,11 @@ and running [`dart fix --apply`][`dart fix`]:
 $ dart fix --apply --code=prefer_generic_function_type_aliases,use_function_type_syntax_for_parameters
 ```
 
+[language-2901]: {{site.repo.dart.lang}}/issues/2901
+[language-2517]: {{site.repo.dart.lang}}/issues/2517
+[`prefer_generic_function_type_aliases`]: /tools/linter-rules/prefer_generic_function_type_aliases
+[`use_function_type_syntax_for_parameters`]: /tools/linter-rules/use_function_type_syntax_for_parameters
+
 ### Migrate off 32-bit IA32 targets {:#ia32}
 
 Dart 4.0 removes all remaining support for 32-bit x86 (IA32) on the Dart VM.
@@ -358,6 +410,8 @@ Prebuilt IA32 SDK downloads are already discontinued on `dart.dev`.
 - **Timeline:** SDK downloads already discontinued on `dart.dev`;
   remaining VM support removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#59698`][sdk-59698].
+
+[sdk-59698]: {{site.repo.dart.sdk}}/issues/59698
 
 #### Symptom {:#ia32-symptom}
 
@@ -369,46 +423,9 @@ isn't supported.
 Move any remaining 32-bit x86 builds, CI runners, or deployment environments
 to 64-bit architectures (x64 or ARM64).
 
-[Dart changelog]: /changelog
-[Dart 3 migration guide]: /resources/dart-3-migration
-[`dart migrate`]: /tools/dart-migrate
-[Pub workspaces]: /tools/pub/workspaces
-[sdk-constraints]: #sdk-constraints
+
 [language-version]: #language-version
-[legacy-web]: #legacy-web
-[dart-mirrors]: #dart-mirrors
-[dart-internal]: #dart-internal
-[language-syntax]: #language-syntax
-[pub-global]: #pub-global
-[`dart fix`]: /tools/dart-fix
-[`dart install`]: /tools/dart-install
-[`dart installed`]: /tools/dart-install#dart-installed
-[`dart uninstall`]: /tools/dart-install#dart-uninstall
-[Add installed tools to your PATH]: /tools/dart-install#add-installed-tools-to-your-path
-[dart-run]: /tools/dart-run
 [Language versioning]: /language/versioning
-[language version]: /language/versioning#language-version-numbers
 [sdk-constraints-doc]: /tools/pub/pubspec#sdk-constraints
-[caret syntax]: /tools/pub/dependencies#caret-syntax
-[library override comments]: /language/versioning#library-override
-[`dart analyze`]: /tools/dart-analyze
-[`dart test`]: /tools/dart-test
+[`dart fix`]: /tools/dart-fix
 [WebAssembly]: /web/wasm
-[`package:web`]: /interop/js-interop/package-web
-[`dart:js_interop`]: /interop/js-interop
-[Past JS interop]: /interop/js-interop/past-js-interop
-[`build_runner`]: /tools/build_runner
-[flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
-[sdk-65203]: {{site.repo.dart.sdk}}/issues/65203
-[sdk-65176]: {{site.repo.dart.sdk}}/issues/65176
-[sdk-63919]: {{site.repo.dart.sdk}}/issues/63919
-[sdk-64523]: {{site.repo.dart.sdk}}/issues/64523
-[sdk-44489]: {{site.repo.dart.sdk}}/issues/44489
-[sdk-64955]: {{site.repo.dart.sdk}}/issues/64955
-[sdk-59698]: {{site.repo.dart.sdk}}/issues/59698
-[language-4744]: {{site.repo.dart.lang}}/issues/4744
-[language-2824]: {{site.repo.dart.lang}}/issues/2824 
-[language-2901]: {{site.repo.dart.lang}}/issues/2901
-[language-2517]: {{site.repo.dart.lang}}/issues/2517
-[`prefer_generic_function_type_aliases`]: /tools/linter-rules/prefer_generic_function_type_aliases
-[`use_function_type_syntax_for_parameters`]: /tools/linter-rules/use_function_type_syntax_for_parameters
