@@ -64,17 +64,23 @@ Dart breaking changes fall into two categories, explained in
 ### Understand caret (`^`) versus range (`>= ... <`) syntax
 
 Since Dart 2.19, `environment.sdk` supports [caret syntax][]:
-`^3.5.0` is shorthand for `'>=3.5.0 <4.0.0'`.
+`^3.14.0` is shorthand for `'>=3.14.0 <4.0.0'`.
 Many packages already use `^3.x.y` without realizing it sets an upper bound
 of `<4.0.0`, while older packages still write explicit ranges like
 `'>=2.19.0 <4.0.0'`.
 
 | `environment.sdk` in `pubspec.yaml` | Equivalent range | Dart 4 readiness |
 | :--- | :--- | :--- |
-| `sdk: ^3.5.0` _(recommended)_ | `>=3.5.0 <4.0.0` | Ready today. Clears the 3.0 cutoff and safely keeps the upper bound at `<4.0.0`. |
-| `sdk: '>=3.0.0 <4.0.0'` | Same as `^3.0.0` | Ready today. You can simplify this to `^3.0.0`. |
+| `sdk: ^3.x.y` (for example, `^3.14.0`) | `>=3.x.y <4.0.0` | **Ready today (recommended syntax).** Clears the 3.0 cutoff and safely keeps the upper bound at `<4.0.0`. |
+| `sdk: '>=3.0.0 <4.0.0'` | Same as `^3.0.0` | **Ready today.** You can simplify this to `^3.0.0`, or raise the lower bound to adopt newer Dart 3.x language features. |
 | `sdk: '>=2.19.0 <4.0.0'` | Lower bound `2.19` | **Breaks in Dart 4.** Resolving on Dart 3 doesn't opt into Dart 3 language semantics; [migrate to `^3.0.0` or later][language-version]. |
 | `sdk: '>=3.0.0 <5.0.0'` | Includes untested Dart 4 | **Don't publish yet.** Wait for Dart 4 beta guidance. |
+
+**Choosing a lower bound:**
+For apps, set the lower bound to the latest stable SDK (such as `^3.14.0`)
+so you get the latest Dart 3.x language features.
+For published packages, balance adopting newer language features against
+supporting users on older Dart 3.x releases, using `^3.0.0` as the floor.
 
 Refer to [SDK constraints][sdk-constraints-doc] and [Caret syntax][caret syntax]
 for full version-constraint rules.
@@ -127,7 +133,7 @@ dependencies publish with a `>=3.0.0` lower bound.
    | Current lower bound | Required path |
    | :--- | :--- |
    | **Below `3.0.0`** (for example, `'>=2.19.0 <4.0.0'`) | Update `environment.sdk` to at least `^3.0.0`, remove `// @dart=2.x` comments, and resolve Dart 3.0 changes (such as `mixin` class modifiers, `switch` patterns, and `:` default-value syntax) using the [Dart 3 migration guide][]. Verify with [`dart analyze`][] and [`dart test`][]. (`dart migrate` rejects packages below `3.0.0`.) |
-   | **`3.0.0` or later** (for example, `^3.0.0` or `^3.5.0`) | Your package already clears the Dart 4 cutoff. To adopt newer Dart 3.x language versions incrementally on Dart 3.14+, run [`dart migrate --dry-run`][`dart migrate`] to preview changes, then `dart migrate --apply`. |
+   | **`3.0.0` or later** (for example, `^3.0.0` or `^3.14.0`) | Your package already clears the Dart 4 cutoff. To adopt newer Dart 3.x language versions incrementally on Dart 3.14+, run [`dart migrate --dry-run`][`dart migrate`] to preview changes, then `dart migrate --apply`. |
 
    :::note
    `dart migrate` doesn't yet support [Pub workspaces][]
