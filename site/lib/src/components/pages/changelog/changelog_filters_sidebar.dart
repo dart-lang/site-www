@@ -7,11 +7,12 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:site_shared/components/common/button.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../../../models/changelog_model.dart';
 import '../../../util.dart';
 import '../../common/client/filtering.dart';
-import '../../common/material_icon.dart';
 import 'breaking_changes_legend.dart';
 import 'changelog_filters_notifier.dart';
 
@@ -62,14 +63,14 @@ class _ChangelogFiltersSidebarState extends State<ChangelogFiltersSidebar> {
               attributes: {'for': 'open-filter-toggle', 'aria-hidden': 'true'},
               classes: 'close-icon',
               [
-                MaterialIcon('close', title: 'Close filters'),
+                Icon(MaterialSymbols.close, title: 'Close filters'),
               ],
             ),
           ]),
           div(classes: 'table-title', [
             const .text('Filter by'),
             Button(
-              icon: 'info',
+              icon: MaterialSymbols.info,
               classes: ['info-icon'],
               title: 'About changelog',
               onClick: () {

@@ -46,11 +46,9 @@
     font-size: 1rem;
     padding: 0.1rem 0.4rem;
 
-    span.material-symbols {
-      fill: currentcolor;
+    .icon {
       position: relative;
-      font-size: 1.25rem;
-      font-variation-settings: "FILL" 1;
+      --icon-size: 1.25rem;
     }
 
     &.green {

@@ -6,9 +6,9 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:site_shared/components/common/button.dart';
 import 'package:site_shared/components/common/dropdown.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/material_symbols.dart';
 import 'package:universal_web/web.dart' as web;
-
-import '../../common/material_icon.dart';
 
 @client
 class ShareButton extends StatelessComponent {
@@ -28,7 +28,7 @@ class ShareButton extends StatelessComponent {
     return Dropdown(
       id: 'share-menu-${url.hashCode}',
       toggle: const Button(
-        icon: 'share',
+        icon: MaterialSymbols.share,
         title: 'Share this post',
       ),
       content: div(classes: 'dropdown-menu', [
@@ -44,7 +44,7 @@ class ShareButton extends StatelessComponent {
                     );
                   },
                   [
-                    const MaterialIcon('content_copy'),
+                    const Icon(MaterialSymbols.content_copy),
                     const .text('Copy link'),
                   ],
                 );
