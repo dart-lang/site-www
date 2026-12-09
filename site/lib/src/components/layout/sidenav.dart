@@ -6,11 +6,12 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 import 'package:site_shared/components/common/client/expandable.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../../models/sidenav_model.dart';
 import '../../util.dart';
 import '../../utils/active_nav.dart';
-import '../common/material_icon.dart';
 
 /// The site-wide side navigation menu,
 /// with entries loaded from the `src/data/sidenav.yml` file.
@@ -53,37 +54,37 @@ final class DashSideNav extends StatelessComponent {
         _TopNavItem(
           href: '/overview',
           label: 'Overview',
-          iconId: 'asterisk',
+          icon: MaterialSymbols.asterisk,
           active: activeEntry == ActiveNavEntry.overview,
         ),
         _TopNavItem(
           href: '/docs',
           label: 'Docs',
-          iconId: 'docs',
+          icon: MaterialSymbols.docs,
           active: activeEntry == ActiveNavEntry.docs,
         ),
         _TopNavItem(
           href: '/blog',
           label: 'Blog',
-          iconId: 'newsmode',
+          icon: MaterialSymbols.newsmode,
           active: activeEntry == ActiveNavEntry.blog,
         ),
         _TopNavItem(
           href: '/community',
           label: 'Community',
-          iconId: 'public',
+          icon: MaterialSymbols.public,
           active: activeEntry == ActiveNavEntry.community,
         ),
         _TopNavItem(
           href: '/learn',
           label: 'Learn Dart',
-          iconId: 'play_lesson',
+          icon: MaterialSymbols.play_lesson,
           active: activeEntry == ActiveNavEntry.learn,
         ),
         _TopNavItem(
           href: '/get-dart',
           label: 'Get Dart',
-          iconId: 'download',
+          icon: MaterialSymbols.download,
           active: activeEntry == ActiveNavEntry.getDart,
         ),
         const _SideNavDivider(),
@@ -108,13 +109,13 @@ class _TopNavItem extends StatelessComponent {
   const _TopNavItem({
     required this.href,
     required this.label,
-    required this.iconId,
+    required this.icon,
     this.active = false,
   });
 
   final String href;
   final String label;
-  final String iconId;
+  final IconData icon;
   final bool active;
 
   @override
@@ -123,7 +124,7 @@ class _TopNavItem extends StatelessComponent {
       href: href,
       classes: ['nav-button', if (active) 'active'].toClasses,
       [
-        MaterialIcon(iconId),
+        Icon(icon),
         .text(label),
       ],
     ),
@@ -262,7 +263,7 @@ class _SideNavCollapsibleSection extends StatelessComponent {
             },
             [
               span([.text(section.title)]),
-              const MaterialIcon('expand_more', classes: ['expander']),
+              const Icon(MaterialSymbols.expand_more, classes: ['expander']),
             ],
           ),
         ),
@@ -322,7 +323,7 @@ class _SideNavLink extends StatelessComponent {
         [
           div([
             span([.text(link.title)]),
-            if (isExternal) const MaterialIcon('open_in_new'),
+            if (isExternal) const Icon(MaterialSymbols.open_in_new),
           ]),
         ],
       ),

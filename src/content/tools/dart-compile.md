@@ -201,7 +201,7 @@ Support for Linux ARM and RISCV64 was introduced in Dart 3.9.
 The following table shows which 64-bit host operating systems support
 cross-compilation to which targets:
 
-{% assign y = '<span class="material-symbols system-support" title="Supported" aria-label="Supported">done</span>' %}
+{% assign y = '<Icon id="done" class="system-support" title="Supported" label="Supported"></Icon>' %}
 
 | 64-bit host OS | Linux ARM | Linux ARM64 | Linux RISCV64 | Linux x64 |
 |----------------|-----------|-------------|---------------|-----------|

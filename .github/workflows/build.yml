@@ -34,6 +34,8 @@ jobs:
           sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Install firebase-tools
         # Pinned because the hosting emulator fails to start with
         # firebase-tools 15.31.0 (ERR_REQUIRE_ESM from stream-chain).

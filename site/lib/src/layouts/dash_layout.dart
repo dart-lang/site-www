@@ -180,14 +180,6 @@ abstract class DashLayout extends PageLayoutBase {
       ),
       for (final url in additionalFontStylesheetUrls)
         link(rel: 'stylesheet', href: url),
-      const link(
-        rel: 'stylesheet',
-        href:
-            'https://fonts.googleapis.com/css2?'
-            'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@'
-            '24,400,0..1,0'
-            '&display=block',
-      ),
 
       // Load the managed cookie banner styles before our theme overrides.
       const link(
