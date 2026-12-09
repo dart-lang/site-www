@@ -18,6 +18,7 @@ This index provides a curated list of official documentation and resources cover
 ## Latest release
 
 - [Announcing Dart 3.14](https://dart.dev/blog/announcing-dart-3-14.md): Official announcement for Dart 3.14 covering `dart migrate`, WebAssembly SIMD and exceptions, re-engineered DartPad, and stable native interop generators.
+- [Prepare for Dart 4](https://dart.dev/resources/dart-4-migration.md): Actionable migration guide covering pre-3.0 language version removal, legacy web library and `dart:mirrors` replacements, `dart pub global` migration, SDK constraints, and deprecated syntax.
 - [Dart changelog](https://dart.dev/changelog.md): Release-by-release summary of new features, fixes, deprecations, and breaking changes across the Dart SDK.
 - [Dart changelog index (JSON)](https://dart.dev/changelog/index.json): Machine-readable index of Dart SDK releases with links to compact per-version (`/changelog/versions/<major.minor>.md`) and cross-version (`/changelog/tags/breaking.md`, `/changelog/tags/deprecated-removed.md`, `/changelog/areas/language.md`) slices.
 - [Dart breaking changes changelog](https://dart.dev/changelog/tags/breaking.md): All breaking changes across Dart SDK releases in a single compact Markdown slice.
