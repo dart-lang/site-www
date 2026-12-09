@@ -66,6 +66,7 @@ class BlogLayout extends DashLayout {
     final categorySlug = pageData['category'] as String?;
     final pageCategory =
         categories.firstWhereOrNull((c) => c.slug == categorySlug) ??
+        categories.firstWhereOrNull((c) => c.slug == 'other') ??
         categories.last;
 
     final isPost = page.url.startsWith('/blog/');
