@@ -61,7 +61,7 @@ Dart breaking changes fall into two categories, explained in
   Pub derives your language version from the **lower bound** of
   `environment.sdk` in [`pubspec.yaml`][sdk-constraints-doc].
 
-### Understand caret (`^`) versus range (`>= ... <`) syntax
+### Understand caret (`^`) versus range (`>= ... <`) syntax {:#caret-vs-range-syntax}
 
 Since Dart 2.19, `environment.sdk` supports [caret syntax][]:
 `^3.14.0` is shorthand for `'>=3.14.0 <4.0.0'`.
@@ -85,7 +85,7 @@ supporting users on older Dart 3.x releases, using `^3.0.0` as the floor.
 Refer to [SDK constraints][sdk-constraints-doc] and [Caret syntax][caret syntax]
 for full version-constraint rules.
 
-### Don't set `<5.0.0` before Dart 4 beta
+### Don't set `<5.0.0` before Dart 4 beta {:#sdk-upper-bound}
 
 :::important
 **Keep your SDK upper bound at `<4.0.0` (which `^3.x.y` sets automatically).**
@@ -98,7 +98,7 @@ unversioned changes affect your package.
 The Dart team plans to publish official SDK upper-bound compatibility guidance
 ahead of Dart 4 beta.
 
-## Prepare for planned Dart 4 changes
+## Prepare for planned Dart 4 changes {:#planned-changes}
 
 The following sections document confirmed removals and language changes
 with actionable steps you can take today.
@@ -114,7 +114,7 @@ All Dart 3.x language versions (`3.0` and later) remain supported in Dart 4.
   upcoming Dart 3.x releases; removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#65203`][sdk-65203].
 
-#### Symptom
+#### Symptom {:#language-version-symptom}
 
 In Dart 4, `dart pub get` fails to resolve any package with an
 `environment.sdk` lower bound below `3.0.0`, including ranges like
@@ -124,7 +124,7 @@ fails analysis and compilation.
 Apps that depend on pre-3.0 packages can't upgrade to Dart 4 until those
 dependencies publish with a `>=3.0.0` lower bound.
 
-#### Migrate your code
+#### Migrate your code {:#language-version-migrate}
 
 1. Inspect `environment.sdk` in `pubspec.yaml` and search your codebase for
    `// @dart=2.` [library override comments][].
@@ -157,14 +157,14 @@ and `package:js`.
 - **Tracking issues:** [`dart-lang/sdk#63919`][sdk-63919] and
   [`dart-lang/sdk#64523`][sdk-64523].
 
-#### Symptom
+#### Symptom {:#legacy-web-symptom}
 
 Web builds fail with compile-time errors when your code or a transitive
 dependency imports a legacy web library (unless you pass the temporary
 `--deprecated-js-interop` opt-in on Dart 3.15).
 These libraries also don't compile to [WebAssembly][].
 
-#### Migrate your code
+#### Migrate your code {:#legacy-web-migrate}
 
 1. Run your web build on Dart 3.14 with legacy web libraries disabled:
 
@@ -197,12 +197,12 @@ supported on web, WebAssembly, or Flutter targets.
 - **Timeline:** Annotated `@deprecated` in Dart 3.14; removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#44489`][sdk-44489].
 
-#### Symptom
+#### Symptom {:#dart-mirrors-symptom}
 
 Importing `dart:mirrors` emits `deprecated_member_use` warnings on Dart 3.14+
 and fails with a compile-time error in Dart 4.0.
 
-#### Migrate your code
+#### Migrate your code {:#dart-mirrors-migrate}
 
 1. Run `dart analyze` and `dart pub deps` to locate both direct imports and
    transitive dependencies (including dev and test packages such as
@@ -233,12 +233,12 @@ running CLI executables.
   discontinued in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#64955`][sdk-64955].
 
-#### Symptom
+#### Symptom {:#pub-global-symptom}
 
 In Dart 4.0, `dart pub global` subcommands exit with an error directing you
 to `dart install` or `dart run <package>@`.
 
-#### Migrate your workflow
+#### Migrate your workflow {:#pub-global-migrate}
 
 Replace `dart pub global` invocations in developer docs, shell scripts,
 and CI pipelines with their modern equivalents:
@@ -263,13 +263,13 @@ Remove any direct or transitive dependency before upgrading.
 - **Timeline:** Discontinued during Dart 3.x; support removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/language#4744`][language-4744].
 
-#### Symptom
+#### Symptom {:#dart-internal-symptom}
 
 Packages with direct or transitive dependencies on `package:dart_internal`
 (for example, through legacy `package:observable`) fail dependency resolution
 on Dart 4.0.
 
-#### Migrate your code
+#### Migrate your code {:#dart-internal-migrate}
 
 1. Run `dart pub deps` to determine whether your project depends on
    `dart_internal` directly or transitively.
@@ -283,7 +283,7 @@ Dart 4.0.
 Both changes are language-versioned, so you can clean them up today
 before bumping your language version.
 
-#### Multiple `show` or `hide` combinators on one directive
+#### Multiple `show` or `hide` combinators on one directive {:#show-hide-combinators}
 
 - **Scope:** Language-versioned change starting in language version `3.15`.
 - **Tracking issue:** [`dart-lang/language#2824`][language-2824].
@@ -302,7 +302,7 @@ import 'package:collection/collection.dart'
 import 'package:collection/collection.dart' show ListEquality;
 ```
 
-#### Legacy function type and `typedef` syntax
+#### Legacy function type and `typedef` syntax {:#legacy-function-syntax}
 
 - **Scope:** Language-versioned change in language version `4.0`.
 - **Tracking issues:** [`dart-lang/language#2901`][language-2901] and
@@ -342,12 +342,12 @@ Prebuilt IA32 SDK downloads are already discontinued on `dart.dev`.
   remaining VM support removed in Dart 4.0.
 - **Tracking issue:** [`dart-lang/sdk#59698`][sdk-59698].
 
-#### Symptom
+#### Symptom {:#ia32-symptom}
 
 Building or running the Dart 4.0 VM on 32-bit x86 (IA32) hosts or toolchains
 isn't supported.
 
-#### Migrate your builds
+#### Migrate your builds {:#ia32-migrate}
 
 Move any remaining 32-bit x86 builds, CI runners, or deployment environments
 to 64-bit architectures (x64 or ARM64).
