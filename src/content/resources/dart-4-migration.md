@@ -1,6 +1,6 @@
 ---
 title: Prepare for Dart 4
-shortTitle: Prepare for Dart 4
+shortTitle: Dart 4
 description: >-
   How to prepare your Dart apps and packages for
   upcoming breaking changes and removals in Dart 4.
@@ -15,8 +15,8 @@ well before Dart 4 ships.
 **This is a living guide.**
 The Dart team updates this page as deprecations finalize in Dart 3.15
 and as Dart 4 beta becomes available.
-Bookmark `/dart-4` or check out the [Dart changelog][]
-for release-by-release updates.
+Bookmark [dart.dev/dart-4][] or
+check out the [Dart changelog][] for release-by-release updates.
 
 **Building with Flutter?**
 This guide covers Dart language, core library, and SDK tool changes.
@@ -24,12 +24,13 @@ For Flutter framework, engine, and platform breaking changes,
 review the [Flutter breaking changes documentation][flutter-breaking-changes].
 :::
 
+[dart.dev/dart-4]: {{site.url}}/dart-4
 [Dart changelog]: /changelog
 [flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
 
 ## Prepare your project today {:#how-to-prepare}
 
-Run through these four checks on Dart 3.14 or later to
+Run through these checks on Dart 3.14 or later to
 audit your app or package for confirmed Dart 4 changes:
 
 1.  **Check `environment.sdk` in `pubspec.yaml`:**
@@ -41,16 +42,24 @@ audit your app or package for confirmed Dart 4 changes:
     Build with `--no-deprecated-js-interop` to
     catch `dart:html`, `dart:js`, `dart:js_util`, and `package:js` imports.
     Refer to [Replace legacy web and JavaScript interop libraries][legacy-web].
-1.  **Audit dependencies and static analysis:**
-    Run `dart analyze` and `dart pub deps` to
-    locate `dart:mirrors`, `package:dart_internal`, and deprecated syntax.
-    Refer to [Remove `dart:mirrors` dependencies][dart-mirrors],
-    [Remove `package:dart_internal` dependencies][dart-internal],
+1.  **Analyze your code for deprecations:**
+    Run `dart analyze` to locate `dart:mirrors` imports
+    and deprecated language syntax in your package.
+    Refer to [Remove `dart:mirrors` dependencies][dart-mirrors]
     and [Update deprecated language syntax][language-syntax].
+1.  **Audit dependencies for removed packages:**
+    Run `dart pub deps` to locate `package:dart_internal`
+    and dependencies that import `dart:mirrors`.
+    Refer to [Remove `package:dart_internal` dependencies][dart-internal]
+    and [Remove `dart:mirrors` dependencies][dart-mirrors].
 1.  **Update global CLI commands in scripts and CI:**
     Replace `dart pub global` invocations
     with `dart install` and `dart run <package>@`.
     Refer to [Switch from `dart pub global`][pub-global].
+1.  **Check build and CI architectures:**
+    Move any 32-bit x86 (IA32) builds, CI runners,
+    or deployment environments to 64-bit architectures.
+    Refer to [Migrate off 32-bit IA32 targets][ia32].
 
 [sdk-constraints]: #sdk-constraints
 [legacy-web]: #legacy-web
@@ -58,6 +67,7 @@ audit your app or package for confirmed Dart 4 changes:
 [dart-internal]: #dart-internal
 [language-syntax]: #language-syntax
 [pub-global]: #pub-global
+[ia32]: #ia32
 
 ## Set SDK constraints for Dart 4 {:#sdk-constraints}
 
@@ -148,7 +158,17 @@ until those dependencies publish with a `>=3.0.0` lower bound.
 #### Migrate your code {:#language-version-migrate}
 
 1.  Inspect `environment.sdk` in `pubspec.yaml` and
-    search your codebase for `// @dart=2.` [library override comments][].
+    search your codebase for [library override comments][] that
+    select a `2.x` language version, such as `// @dart=2.` or `// @dart = 2.`.
+    Because the spacing in these comments varies,
+    search with the following regular expression:
+
+    ```plaintext
+    ^\s*// *@dart *= *2\.\d+
+    ```
+
+    Most editors support regular expression searches,
+    such as the **Use Regular Expression** option in VS Code's Search view.
 1.  Follow the path for your current lower bound:
 
     | Current lower bound | Required path |
@@ -174,10 +194,17 @@ until those dependencies publish with a `>=3.0.0` lower bound.
 
 ### Replace legacy web and JavaScript interop libraries {:#legacy-web}
 
-Dart 4 removes the legacy browser and JavaScript interop libraries:
-`dart:html`, `dart:html_common`, `dart:indexed_db`, `dart:js`,
-`dart:js_util`, `dart:svg`, `dart:web_audio`, `dart:web_gl`,
-and `package:js`.
+Dart 4 removes the following legacy browser and JavaScript interop libraries:
+
+- `dart:html`
+- `dart:html_common`
+- `dart:indexed_db`
+- `dart:js`
+- `dart:js_util`
+- `dart:svg`
+- `dart:web_audio`
+- `dart:web_gl`
+- `package:js`
 
 - **Scope:** Unversioned removal in Dart 4.0; rejected by default in Dart 3.15.
 - **Timeline:** `--no-deprecated-js-interop` testing flag shipped in Dart 3.14;
@@ -211,6 +238,9 @@ These libraries also don't compile to [WebAssembly][].
     $ flutter build web --no-deprecated-js-interop
     ```
 
+    To use the flag with `webdev` or with `build_web_compilers`,
+    refer to [Disallow deprecated JS interop libraries][disallow-legacy].
+
 1.  Replace `dart:html`, `dart:svg`, `dart:indexed_db`, `dart:web_audio`,
     and `dart:web_gl` imports with [`package:web`][].
 1.  Replace `dart:js`, `dart:js_util`, and `package:js` usages
@@ -220,6 +250,7 @@ These libraries also don't compile to [WebAssembly][].
 Migrating to `package:web` and `dart:js_interop` also
 enables [WebAssembly compilation][WebAssembly] for your web apps and packages.
 
+[disallow-legacy]: /interop/js-interop/past-js-interop#disallow-deprecated-js-interop
 [`package:web`]: /interop/js-interop/package-web
 [`dart:js_interop`]: /interop/js-interop
 [Past JS interop]: /interop/js-interop/past-js-interop
@@ -248,7 +279,21 @@ and fails with a compile-time error in Dart 4.0.
     (including dev and test packages such as
     `test_reflective_loader`, `grinder`, and `gcloud`)
     that import `dart:mirrors`.
-1.  Replace runtime reflection with static or standard-library alternatives:
+1.  Remove or replace dependencies that import `dart:mirrors`:
+    - **Direct dependencies:**
+      Upgrade to a mirror-free release, remove the package, or migrate to
+      a replacement.
+      For `test_reflective_loader`, switch to standard `package:test`
+      `group()` and `test()` calls.
+      For other packages (such as `grinder` or `gcloud`), check for an
+      updated release or mirror-free alternative, or file an issue with
+      the package maintainer.
+    - **Transitive dependencies:**
+      Use `dart pub deps` to identify which direct dependency pulls in the
+      package, upgrade that direct dependency, or open an issue on its
+      repository.
+1.  Replace your own runtime reflection with static or standard-library
+    alternatives:
     - **Package or script URI lookups:**
       Use `Isolate.resolvePackageUriSync` from `dart:isolate` or
       `Platform.script` from `dart:io`.
@@ -300,10 +345,15 @@ with their modern equivalents:
 | `dart pub global list` | [`dart installed`][] |
 | `dart pub global deactivate <package>` | [`dart uninstall <package>`][`dart uninstall`] |
 
-Refer to [Add installed tools to your PATH][] for `PATH` configuration details.
-If you previously ran `flutter pub global activate`,
-migrate to `dart install`
-(because `flutter install` deploys an app to a device).
+To ensure tools installed with `dart install` are available to use,
+refer to [Add installed tools to your PATH][].
+
+:::flutter-note
+The `flutter pub global` commands are affected too.
+Replace them with the same `dart` commands from the preceding table.
+Despite their names, `flutter install` and `flutter run` aren't replacements:
+they install and run a Flutter app on a connected device.
+:::
 
 [`dart install`]: /tools/dart-install
 [dart-run]: /tools/dart-run
@@ -355,12 +405,12 @@ becomes a compile-time error in language version `3.15`.
 Consolidate each directive to at most one `show` or one `hide` clause:
 
 ```dart
-// Before
+// Before:
 import 'package:collection/collection.dart'
     show ListEquality, MapEquality
     hide MapEquality;
 
-// After
+// After:
 import 'package:collection/collection.dart' show ListEquality;
 ```
 
@@ -378,11 +428,11 @@ old-style function `typedef` syntax (`typedef void Handler(int x);`).
 Migrate both forms to modern generic function type syntax today:
 
 ```dart
-// Before
+// Before:
 typedef void Handler(int value);
 void register(bool predicate(int value)) {}
 
-// After
+// After:
 typedef Handler = void Function(int value);
 void register(bool Function(int value) predicate) {}
 ```
