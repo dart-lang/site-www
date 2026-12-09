@@ -3,7 +3,7 @@ title: Prepare for Dart 4
 shortTitle: Prepare for Dart 4
 description: >-
   How to prepare your Dart apps and packages for
-  upcoming breaking change and removals in Dart 4.
+  upcoming breaking changes and removals in Dart 4.
 ---
 
 Dart 4 is an upcoming major release focused on removing legacy APIs,
@@ -29,25 +29,25 @@ review the [Flutter breaking changes documentation][flutter-breaking-changes].
 Run through these four checks on Dart 3.14 or later to
 audit your app or package for confirmed Dart 4 changes:
 
-1. **Check `environment.sdk` in `pubspec.yaml`:**
-   Raise any lower bound earlier than `3.0.0`,
-   and keep your upper bound at `<4.0.0` (the default for `^3.x.y`).
-   Refer to [Set SDK constraints for Dart 4][sdk-constraints]
-   and [Migrate off pre-3.0 language versions][language-version].
-1. **Test web builds without legacy libraries:**
-   Build with `--no-deprecated-js-interop` to
-   catch `dart:html`, `dart:js`, `dart:js_util`, and `package:js` imports.
-   Refer to [Replace legacy web and JavaScript interop libraries][legacy-web].
-1. **Audit dependencies and static analysis:**
-   Run `dart analyze` and `dart pub deps` to
-   locate `dart:mirrors`, `package:dart_internal`, and deprecated syntax.
-   Refer to [Remove `dart:mirrors` dependencies][dart-mirrors],
-   [Remove `package:dart_internal` dependencies][dart-internal],
-   and [Update deprecated language syntax][language-syntax].
-1. **Update global CLI commands in scripts and CI:**
-   Replace `dart pub global` invocations
-   with `dart install` and `dart run <package>@`.
-   Refer to [Switch from `dart pub global`][pub-global].
+1.  **Check `environment.sdk` in `pubspec.yaml`:**
+    Raise any lower bound earlier than `3.0.0`,
+    and keep your upper bound at `<4.0.0` (the default for `^3.x.y`).
+    Refer to [Set SDK constraints for Dart 4][sdk-constraints]
+    and [Migrate off pre-3.0 language versions][language-version].
+1.  **Test web builds without legacy libraries:**
+    Build with `--no-deprecated-js-interop` to
+    catch `dart:html`, `dart:js`, `dart:js_util`, and `package:js` imports.
+    Refer to [Replace legacy web and JavaScript interop libraries][legacy-web].
+1.  **Audit dependencies and static analysis:**
+    Run `dart analyze` and `dart pub deps` to
+    locate `dart:mirrors`, `package:dart_internal`, and deprecated syntax.
+    Refer to [Remove `dart:mirrors` dependencies][dart-mirrors],
+    [Remove `package:dart_internal` dependencies][dart-internal],
+    and [Update deprecated language syntax][language-syntax].
+1.  **Update global CLI commands in scripts and CI:**
+    Replace `dart pub global` invocations
+    with `dart install` and `dart run <package>@`.
+    Refer to [Switch from `dart pub global`][pub-global].
 
 ## Set SDK constraints for Dart 4 {:#sdk-constraints}
 
@@ -131,22 +131,22 @@ until those dependencies publish with a `>=3.0.0` lower bound.
 
 #### Migrate your code {:#language-version-migrate}
 
-1. Inspect `environment.sdk` in `pubspec.yaml` and
-   search your codebase for `// @dart=2.` [library override comments][].
-1. Follow the path for your current lower bound:
+1.  Inspect `environment.sdk` in `pubspec.yaml` and
+    search your codebase for `// @dart=2.` [library override comments][].
+1.  Follow the path for your current lower bound:
 
-   | Current lower bound | Required path |
-   | :--- | :--- |
-   | **Below `3.0.0`** (for example, `'>=2.19.0 <4.0.0'`) | Update `environment.sdk` to at least `^3.0.0`, remove `// @dart=2.x` comments, and resolve Dart 3.0 changes (such as `mixin` class modifiers, `switch` patterns, and `:` default-value syntax) using the [Dart 3 migration guide][]. Verify with [`dart analyze`][] and [`dart test`][]. (`dart migrate` rejects packages below `3.0.0`.) |
-   | **`3.0.0` or later** (for example, `^3.0.0` or `^3.14.0`) | Your package already clears the Dart 4 cutoff. To adopt newer Dart 3.x language versions incrementally on Dart 3.14+, run [`dart migrate --dry-run`][`dart migrate`] to preview changes, then `dart migrate --apply`. |
+    | Current lower bound | Required path |
+    | :--- | :--- |
+    | **Below `3.0.0`** (for example, `'>=2.19.0 <4.0.0'`) | Update `environment.sdk` to at least `^3.0.0`, remove `// @dart=2.x` comments, and resolve Dart 3.0 changes (such as `mixin` class modifiers, `switch` patterns, and `:` default-value syntax) using the [Dart 3 migration guide][]. Verify with [`dart analyze`][] and [`dart test`][]. (`dart migrate` rejects packages below `3.0.0`.) |
+    | **`3.0.0` or later** (for example, `^3.0.0` or `^3.14.0`) | Your package already clears the Dart 4 cutoff. To adopt newer Dart 3.x language versions incrementally on Dart 3.14+, run [`dart migrate --dry-run`][`dart migrate`] to preview changes, then `dart migrate --apply`. |
 
-   :::note
-   `dart migrate` doesn't yet support [Pub workspaces][]
-   (tracked in [`dart-lang/sdk#65176`][sdk-65176]).
-   In a workspace, update each member's `pubspec.yaml` and
-   run [`dart fix --apply`][`dart fix`] and [`dart analyze`][]
-   across the workspace.
-   :::
+    :::note
+    `dart migrate` doesn't yet support [Pub workspaces][]
+    (tracked in [`dart-lang/sdk#65176`][sdk-65176]).
+    In a workspace, update each member's `pubspec.yaml` and
+    run [`dart fix --apply`][`dart fix`] and [`dart analyze`][]
+    across the workspace.
+    :::
 
 ### Replace legacy web and JavaScript interop libraries {:#legacy-web}
 
@@ -172,23 +172,23 @@ These libraries also don't compile to [WebAssembly][].
 
 #### Migrate your code {:#legacy-web-migrate}
 
-1. Run your web build on Dart 3.14 with legacy web libraries disabled:
+1.  Run your web build on Dart 3.14 with legacy web libraries disabled:
 
-   ```console
-   $ dart compile js --no-deprecated-js-interop web/main.dart
-   ```
+    ```console
+    $ dart compile js --no-deprecated-js-interop web/main.dart
+    ```
 
-   For Flutter web apps, run:
+    For Flutter web apps, run:
 
-   ```console
-   $ flutter build web --no-deprecated-js-interop
-   ```
+    ```console
+    $ flutter build web --no-deprecated-js-interop
+    ```
 
-1. Replace `dart:html`, `dart:svg`, `dart:indexed_db`, `dart:web_audio`,
-   and `dart:web_gl` imports with [`package:web`][].
-1. Replace `dart:js`, `dart:js_util`, and `package:js` usages
-   with static [`dart:js_interop`][].
-   Review [Past JS interop][] for migration mappings.
+1.  Replace `dart:html`, `dart:svg`, `dart:indexed_db`, `dart:web_audio`,
+    and `dart:web_gl` imports with [`package:web`][].
+1.  Replace `dart:js`, `dart:js_util`, and `package:js` usages
+    with static [`dart:js_interop`][].
+    Review [Past JS interop][] for migration mappings.
 
 Migrating to `package:web` and `dart:js_interop` also
 enables [WebAssembly compilation][WebAssembly] for your web apps and packages.
@@ -210,26 +210,26 @@ and fails with a compile-time error in Dart 4.0.
 
 #### Migrate your code {:#dart-mirrors-migrate}
 
-1. Run `dart analyze` and `dart pub deps` to
-   locate both direct imports and transitive dependencies
-   (including dev and test packages such as
-   `test_reflective_loader`, `grinder`, and `gcloud`)
-   that import `dart:mirrors`.
-1. Replace runtime reflection with static or standard-library alternatives:
-   - **Package or script URI lookups:**
-     Use `Isolate.resolvePackageUriSync` from `dart:isolate` or
-     `Platform.script` from `dart:io`.
-   - **Static code inspection in tests and tools:** Use `package:analyzer`
-     to inspect ASTs and resolved elements at analysis time.
-   - **Enums, dispatch, and test registration:**
-     Use `Enum.values`, `Enum.byName`, exhaustive `switch` expressions,
-     and standard `package:test` `group()` and `test()` calls.
-   - **Code generation:**
-     Use [`build_runner`][] and `package:source_gen` for
-     JSON encoding, dependency injection, and boilerplate generation.
-   - **Pre-generated reflection:**
-     If your workload requires reflection-like APIs,
-     evaluate `package:reflectable`.
+1.  Run `dart analyze` and `dart pub deps` to
+    locate both direct imports and transitive dependencies
+    (including dev and test packages such as
+    `test_reflective_loader`, `grinder`, and `gcloud`)
+    that import `dart:mirrors`.
+1.  Replace runtime reflection with static or standard-library alternatives:
+    - **Package or script URI lookups:**
+      Use `Isolate.resolvePackageUriSync` from `dart:isolate` or
+      `Platform.script` from `dart:io`.
+    - **Static code inspection in tests and tools:** Use `package:analyzer`
+      to inspect ASTs and resolved elements at analysis time.
+    - **Enums, dispatch, and test registration:**
+      Use `Enum.values`, `Enum.byName`, exhaustive `switch` expressions,
+      and standard `package:test` `group()` and `test()` calls.
+    - **Code generation:**
+      Use [`build_runner`][] and `package:source_gen` for
+      JSON encoding, dependency injection, and boilerplate generation.
+    - **Pre-generated reflection:**
+      If your workload requires reflection-like APIs,
+      evaluate `package:reflectable`.
 
 ### Switch from `dart pub global` to `dart install` and `dart run` {:#pub-global}
 
@@ -285,12 +285,12 @@ fail dependency resolution on Dart 4.0.
 
 #### Migrate your code {:#dart-internal-migrate}
 
-1. Run `dart pub deps` to
-   determine whether your project depends on `dart_internal`
-   directly or transitively.
-1. Remove the dependency or migrate away from packages
-   that still require `dart_internal`,
-   then run `dart pub upgrade` and `dart test`.
+1.  Run `dart pub deps` to
+    determine whether your project depends on `dart_internal`
+    directly or transitively.
+1.  Remove the dependency or migrate away from packages
+    that still require `dart_internal`,
+    then run `dart pub upgrade` and `dart test`.
 
 ### Update deprecated language syntax {:#language-syntax}
 
@@ -407,7 +407,7 @@ to 64-bit architectures (x64 or ARM64).
 [sdk-64955]: {{site.repo.dart.sdk}}/issues/64955
 [sdk-59698]: {{site.repo.dart.sdk}}/issues/59698
 [language-4744]: {{site.repo.dart.lang}}/issues/4744
-[language-2824]: {{site.repo.dart.lang}}/issues/2824
+[language-2824]: {{site.repo.dart.lang}}/issues/2824 
 [language-2901]: {{site.repo.dart.lang}}/issues/2901
 [language-2517]: {{site.repo.dart.lang}}/issues/2517
 [`prefer_generic_function_type_aliases`]: /tools/linter-rules/prefer_generic_function_type_aliases
