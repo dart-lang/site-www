@@ -1,11 +1,11 @@
 ---
 title: Collections
 description: Summary of the different types of collections in Dart.
-prevpage:
-  url: /language/records
+prev:
+  path: /language/records
   title: Records
-nextpage:
-  url: /language/generics
+next:
+  path: /language/generics
   title: Generics
 ---
 

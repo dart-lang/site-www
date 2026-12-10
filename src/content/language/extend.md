@@ -1,11 +1,11 @@
 ---
 title: Extend a class
 description: Learn how to create subclasses from a superclass.
-prevpage:
-  url: /language/methods
+prev:
+  path: /language/methods
   title: Methods
-nextpage:
-  url: /language/mixins
+next:
+  path: /language/mixins
   title: Mixins
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: Migrate to package:web
 description: How to migrate web interop code from dart:html to package:web.
-prevpage:
-  url: /interop/js-interop/past-js-interop
+prev:
+  path: /interop/js-interop/past-js-interop
   title: Past JS interop
 ---
 

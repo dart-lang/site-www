@@ -2,11 +2,11 @@
 title: Class modifiers
 description: >-
   Modifier keywords for class declarations to control external library access.
-prevpage:
-  url: /language/callable-objects
+prev:
+  path: /language/callable-objects
   title: Callable objects
-nextpage:
-  url: /language/class-modifiers-for-apis
+next:
+  path: /language/class-modifiers-for-apis
   title: Class modifiers for API maintainers
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: Variables
 description: Learn about variables in Dart.
-prevpage:
-  url: /language
+prev:
+  path: /language
   title: Introduction
-nextpage:
-  url: /language/operators
+next:
+  path: /language/operators
   title: Operators
 ---
 

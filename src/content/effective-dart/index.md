@@ -3,8 +3,8 @@ title: Effective Dart
 description: >-
   Best practices for building consistent, maintainable,
   and efficient Dart libraries.
-nextpage:
-  url: /effective-dart/style
+next:
+  path: /effective-dart/style
   title: Style
 ---
 

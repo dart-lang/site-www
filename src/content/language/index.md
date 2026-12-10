@@ -3,8 +3,8 @@ title: Introduction to Dart
 shortTitle: Dart basics
 breadcrumb: Language
 description: A brief introduction to Dart programs and important concepts.
-nextpage:
-  url: /language/variables
+next:
+  path: /language/variables
   title: Variables
 ---
 

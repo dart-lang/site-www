@@ -2,11 +2,11 @@
 title: "Effective Dart: Style"
 breadcrumb: Style
 description: Formatting and naming rules for consistent, readable code.
-nextpage:
-  url: /effective-dart/documentation
+next:
+  path: /effective-dart/documentation
   title: Documentation
-prevpage:
-  url: /effective-dart
+prev:
+  path: /effective-dart
   title: Overview
 ---
 <?code-excerpt plaster="none"?>

@@ -4,8 +4,8 @@ shortTitle: Tutorial
 description: >-
   Begin your Dart learning journey by building an interactive CLI app.
 layout: learn
-nextpage:
-  url: /learn/tutorial/first-app
+next:
+  path: /learn/tutorial/first-app
   title: Build your first app
 ---
 

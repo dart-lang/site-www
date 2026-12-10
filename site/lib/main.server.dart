@@ -83,9 +83,6 @@ void main() {
       const GlossaryLinkProcessor(),
       const TutorialNavigationExtension(
         pathPrefix: 'learn/tutorial/',
-        nextKey: 'nextpage',
-        prevKey: 'prevpage',
-        urlKey: 'url',
       ),
       assetManager.pageExtension,
     ],

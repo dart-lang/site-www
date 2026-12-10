@@ -1,11 +1,11 @@
 ---
 title: dart:io
 description: Learn about the major features in Dart's dart:io library.
-prevpage:
-  url: /libraries/dart-convert
+prev:
+  path: /libraries/dart-convert
   title: dart:convert
-nextpage:
-  url: /interop/js-interop/
+next:
+  path: /interop/js-interop/
   title: dart:js_interop
 ---
 

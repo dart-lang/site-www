@@ -2,11 +2,11 @@
 title: Libraries & imports
 shortTitle: Libraries
 description: Guidance on importing and implementing libraries.
-prevpage:
-  url: /language/metadata
+prev:
+  path: /language/metadata
   title: Metadata
-nextpage:
-  url: /language/classes
+next:
+  path: /language/classes
   title: Classes
 ---
 

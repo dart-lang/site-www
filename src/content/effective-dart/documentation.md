@@ -2,11 +2,11 @@
 title: "Effective Dart: Documentation"
 breadcrumb: Documentation
 description: Clear, helpful comments and documentation.
-nextpage:
-  url: /effective-dart/usage
+next:
+  path: /effective-dart/usage
   title: Usage
-prevpage:
-  url: /effective-dart/style
+prev:
+  path: /effective-dart/style
   title: Style
 ---
 

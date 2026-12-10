@@ -2,8 +2,8 @@
 title: Dart's core libraries
 shortTitle: Core libraries
 description: Learn about Dart's core libraries and APIs.
-nextpage:
-  url: /libraries/dart-core
+next:
+  path: /libraries/dart-core
   title: dart:core
 ---
 

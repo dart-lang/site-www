@@ -2,11 +2,11 @@
 title: JS interop usage
 breadcrumb: Usage
 description: How to declare and use JS interop members.
-prevpage:
-  url: /interop/js-interop/
+prev:
+  path: /interop/js-interop/
   title: JS interop
-nextpage:
-  url: /interop/js-interop/js-types
+next:
+  path: /interop/js-interop/js-types
   title: JS types
 ---
 

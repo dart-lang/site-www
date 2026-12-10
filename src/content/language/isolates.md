@@ -3,11 +3,11 @@ title: Isolates
 description: Information on writing isolates in Dart.
 shortTitle: Isolates
 lastVerified: 2024-01-04
-prevpage:
-  url: /language/async
+prev:
+  path: /language/async
   title: Asynchronous support
-nextpage:
-  url: /null-safety
+next:
+  path: /null-safety
   title: Sound null safety
 ---
 

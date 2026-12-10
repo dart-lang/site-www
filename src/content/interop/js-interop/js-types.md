@@ -2,11 +2,11 @@
 title: JS types
 breadcrumb: Types
 description: Usage information about the core types in JS interop.
-prevpage:
-  url: /interop/js-interop/usage
+prev:
+  path: /interop/js-interop/usage
   title: Usage
-nextpage:
-  url: /interop/js-interop/tutorials
+next:
+  path: /interop/js-interop/tutorials
   title: JS interop tutorials
 ---
 

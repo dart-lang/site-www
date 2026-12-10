@@ -1,11 +1,11 @@
 ---
 title: Built-in types
 description: Information on the types Dart supports.
-prevpage:
-  url: /language/comments
+prev:
+  path: /language/comments
   title: Comments
-nextpage:
-  url: /language/records
+next:
+  path: /language/records
   title: Records
 ---
 

@@ -3,11 +3,11 @@ title: Primary constructors
 description: >-
   Create classes concisely by
   declaring parameters and fields in the class header.
-prevpage:
-  url: /language/constructors
+prev:
+  path: /language/constructors
   title: Constructors
-nextpage:
-  url: /language/methods
+next:
+  path: /language/methods
   title: Methods
 ---
 

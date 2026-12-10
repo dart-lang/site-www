@@ -2,11 +2,11 @@
 title: Callable objects
 description: Learn how to create and use callable objects in Dart.
 showToc: false
-prevpage:
-  url: /language/extension-types
+prev:
+  path: /language/extension-types
   title: Extension types
-nextpage:
-  url: /language/class-modifiers
+next:
+  path: /language/class-modifiers
   title: Class modifiers
 ---
 
