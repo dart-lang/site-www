@@ -51,7 +51,6 @@ MemoryPage get _glossaryPage => MemoryPage.builder(
       null,
       'The following are definitions of terms used across '
       'the Dart documentation.',
-      false,
     );
   },
 );
