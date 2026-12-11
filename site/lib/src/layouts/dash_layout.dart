@@ -351,12 +351,6 @@ if (storedTheme === 'auto-mode') {
                   active: activeEntry == ActiveNavEntry.getDart,
                 ),
               ],
-              rootParentId: 'docs',
-              wrapInNav: false,
-              navListClasses: 'nav',
-              emptyClass: true,
-              showTopDivider: true,
-              expanderIcon: MaterialSymbols.expand_more,
             ),
             main_(
               id: 'page-content',

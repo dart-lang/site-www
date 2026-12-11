@@ -66,14 +66,12 @@ class DocLayout extends DashLayout {
                   showBreadcrumbs: pageData['showBreadcrumbs'] as bool? ?? true,
                   splitTitleByUnderscores:
                       pageData['underscore_breaker_titles'] as bool? ?? false,
-                  markdownTitle: false,
                   markdownUrl: canonicalMarkdownOutput.routeForPage(page),
                 ),
                 child,
                 PrevNext(
                   previousPage: PageNavigationEntry.fromData(pageData['prev']),
                   nextPage: PageNavigationEntry.fromData(pageData['next']),
-                  markdownTitle: false,
                 ),
                 const TrailingContent(
                   productName: 'Dart',
