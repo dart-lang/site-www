@@ -15,6 +15,7 @@
 
 // Shared styles from site_shared package, alphabetically ordered.
 @use 'package:site_shared/_sass/components/alert';
+@use 'package:site_shared/_sass/components/blog';
 @use 'package:site_shared/_sass/components/breadcrumbs';
 @use 'package:site_shared/_sass/components/cookie-notice';
 @use 'package:site_shared/_sass/components/dropdown';
@@ -25,7 +26,6 @@
 @use 'package:site_shared/_sass/components/tooltip';
 
 @use 'components/banner';
-@use 'components/blog';
 @use 'components/buttons';
 @use 'components/card';
 @use 'components/code';

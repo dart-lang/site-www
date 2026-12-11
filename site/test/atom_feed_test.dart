@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'package:dart_dev_site/src/pages/atom_feed.dart';
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:site_shared/blog.dart';
 import 'package:test/test.dart';
 import 'package:xml/xml.dart';
 
@@ -14,7 +14,7 @@ final MemoryLoader _loader = MemoryLoader(pages: const []);
 
 void main() {
   test('renders Atom XML for blog posts', () {
-    const output = AtomFeedOutput();
+    const output = BlogAtomFeedOutput();
 
     final blogIndex = _page(
       path: 'blog/index.md',
@@ -51,6 +51,7 @@ void main() {
           'publishDate': '2026-04-10',
           'updatedDate': '2026-04-11',
           'author': ['author-b', 'author-c'],
+          'category': 'announcements',
         },
         authors: {
           'author-b': {'name': 'Author Two'},
@@ -136,7 +137,7 @@ void main() {
   });
 
   test('orders same-day posts by URL', () {
-    const output = AtomFeedOutput();
+    const output = BlogAtomFeedOutput();
 
     const authors = {
       'dash': {'name': 'dash'},
@@ -160,6 +161,7 @@ void main() {
           'description': 'B.',
           'publishDate': '2026-04-01',
           'author': 'dash',
+          'category': 'other',
         },
         authors: authors,
       ),
@@ -171,6 +173,7 @@ void main() {
           'description': 'A.',
           'publishDate': '2026-04-01',
           'author': 'dash',
+          'category': 'other',
         },
         authors: authors,
       ),
@@ -210,7 +213,41 @@ Page _page({
     initialData: {
       'page': pageData,
       'site': siteData,
-      if (authors.isNotEmpty) 'authors': authors,
+      'blog': {
+        'data': const {
+          'categories': [
+            {
+              'slug': 'releases',
+              'label': 'Releases',
+              'description': 'Release updates.',
+              'showFeatured': true,
+            },
+            {
+              'slug': 'announcements',
+              'label': 'Announcements',
+              'description': 'Announcements.',
+              'showFeatured': true,
+            },
+            {
+              'slug': 'deep-dive',
+              'label': 'Deep dives',
+              'description': 'Deep dives.',
+              'showFeatured': false,
+            },
+            {
+              'slug': 'other',
+              'label': 'Other',
+              'description': 'Other posts.',
+              'showFeatured': false,
+            },
+          ],
+          'atom': {
+            'feedAuthor': 'Dart Team',
+            'subscribeTitle': 'Subscribe to the Dart Blog Atom feed',
+          },
+        },
+        if (authors.isNotEmpty) 'authors': authors,
+      },
     },
     config: const PageConfig(),
     loader: _loader,
