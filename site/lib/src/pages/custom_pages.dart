@@ -9,13 +9,17 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart' show Component;
 import 'package:jaspr_content/jaspr_content.dart';
 import 'package:path/path.dart' as path;
+import 'package:site_shared/components/common/fragment_target.dart';
+import 'package:site_shared/glossary.dart';
+import 'package:site_shared/markdown.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../components/common/tags.dart';
-import '../markdown/markdown_parser.dart';
 import '../models/diagnostic_model.dart';
 import '../models/lints.dart';
+import '../utils/last_modified.dart';
 import '../utils/server_only_utils.dart';
-import 'glossary.dart';
+import 'changelog_slices.dart';
 
 /// All pages that should be loaded from memory rather than
 /// from content loaded from the file system.
@@ -25,11 +29,12 @@ List<MemoryPage> get allMemoryPages => [
   _allLinterRulesJson,
   ..._lintMemoryPages,
   ..._diagnosticMemoryPages,
+  ...changelogSliceMemoryPages,
 ];
 
 /// The `/resources/glossary` page which hosts the [GlossaryIndex].
 MemoryPage get _glossaryPage => MemoryPage.builder(
-  path: 'resources/glossary.md',
+  path: 'resources/glossary.html',
   initialData: {
     'page': <String, Object?>{
       'title': 'Glossary',
@@ -42,13 +47,25 @@ MemoryPage get _glossaryPage => MemoryPage.builder(
     },
   },
   builder: (_) {
-    return const GlossaryIndex();
+    return const GlossaryIndex.fromPageData(
+      introText:
+          'The following are definitions of terms used across '
+          'the Dart documentation.',
+    );
   },
 );
 
-/// The date the diagnostic and lint docs were last extracted from the SDK.
-/// Should be in `yyyy-mm-dd` format.
-const String _diagnosticsLastUpdated = '2025-12-07';
+/// The date `src/data/diagnostics.json` was last updated in git history,
+/// in `yyyy-mm-dd` format.
+final String? _diagnosticsLastUpdated = lastModifiedDateForPath(
+  'src/data/diagnostics.json',
+);
+
+/// The date `src/data/linter_rules.json` was last updated in git history,
+/// in `yyyy-mm-dd` format.
+final String? _lintsLastUpdated = lastModifiedDateForPath(
+  'src/data/linter_rules.json',
+);
 
 /// The individual diagnostic message pages,
 /// rendered at `/tools/diagnostics/<name>`.
@@ -61,11 +78,12 @@ List<MemoryPage> get _diagnosticMemoryPages {
         path: path.posix.join(
           'tools',
           'diagnostics',
-          '${diagnostic.id}.md',
+          '${diagnostic.id}.html',
         ),
         initialData: {
           'page': <String, Object?>{
             'title': diagnostic.id,
+            'titleBase': 'Dart diagnostic',
             'underscore_breaker_titles': true,
             'description':
                 'Details about the \'${diagnostic.id}\' diagnostic '
@@ -83,11 +101,11 @@ List<MemoryPage> get _diagnosticMemoryPages {
                 Tags([
                   Tag(
                     'Lint rule',
-                    icon: 'toggle_on',
+                    icon: MaterialSymbols.toggle_on_filled,
                     title:
                         'Learn about the lint rule that '
                         'enables this diagnostic.',
-                    link: '/tools/linter-rules/${diagnostic.id}',
+                    link: lintRuleUrl(diagnostic.id),
                   ),
                 ]),
               DashMarkdown(
@@ -109,7 +127,7 @@ List<MemoryPage> get _diagnosticMemoryPages {
           path: path.posix.join(
             'tools',
             'diagnostics',
-            '$previousDiagnosticName.md',
+            '$previousDiagnosticName.html',
           ),
           initialData: {
             'page': <String, Object?>{
@@ -121,7 +139,6 @@ List<MemoryPage> get _diagnosticMemoryPages {
               'canonical':
                   'https://dart.dev/tools/diagnostics/${diagnostic.id}',
               'redirectTo': '/tools/diagnostics/${diagnostic.id}',
-              'noindex': true,
               'sitemap': false,
             },
           },
@@ -142,31 +159,27 @@ List<MemoryPage> get _diagnosticMemoryPages {
 List<MemoryPage> get _lintMemoryPages {
   final lintRules = readAndLoadLints();
 
-  return [
-    for (final lint in lintRules)
-      for (final lintId in {lint.id, lint.id.toLowerCase()})
-        MemoryPage.builder(
+  return lintRules
+      .map(
+        (lint) => MemoryPage.builder(
           path: path.posix.join(
             'tools',
             'linter-rules',
-            '$lintId.md',
+            '${lint.id.toLowerCase()}.html',
           ),
           initialData: {
             'page': <String, Object?>{
               'title': lint.name,
+              'titleBase': 'Dart linter',
               'underscore_breaker_titles': true,
               'description': 'Learn about the ${lint.name} linter rule.',
               'bodyClass': 'highlight-diagnostics',
-              // If this lint has a version not fully lower case,
-              // specify that version as the canonical destination.
-              if (lintId != lint.id)
-                'canonical': 'https://dart.dev/tools/linter-rules/${lint.id}',
               if (lint.state == 'removed') ...const {
                 'noindex': true,
                 'sitemap': false,
               } else
                 'sitemap': {
-                  'lastmod': _diagnosticsLastUpdated,
+                  'lastmod': _lintsLastUpdated,
                 },
             },
           },
@@ -181,7 +194,7 @@ List<MemoryPage> get _lintMemoryPages {
               incompatibleLintsText.writeln();
               for (final incompatibleLint in lint.incompatibleLints) {
                 incompatibleLintsText.writeln(
-                  '- [`$incompatibleLint`](/tools/linter-rules/$incompatibleLint)',
+                  '- [`$incompatibleLint`](${lintRuleUrl(incompatibleLint)})',
                 );
               }
             }
@@ -199,35 +212,35 @@ List<MemoryPage> get _lintMemoryPages {
                   if (unreleasedLint)
                     const Tag(
                       'Unreleased',
-                      icon: 'pending',
+                      icon: MaterialSymbols.pending_filled,
                       color: TagColor.orange,
                       title: 'Lint is unreleased or work in progress.',
                     )
                   else if (lint.state == 'experimental')
                     const Tag(
                       'Experimental',
-                      icon: 'science',
+                      icon: MaterialSymbols.science_filled,
                       color: TagColor.orange,
                       title: 'Lint is experimental.',
                     )
                   else if (lint.state == 'deprecated')
                     const Tag(
                       'Deprecated',
-                      icon: 'report',
+                      icon: MaterialSymbols.report_filled,
                       color: TagColor.orange,
                       title: 'Lint is deprecated.',
                     )
                   else if (lint.state == 'removed')
                     const Tag(
                       'Removed',
-                      icon: 'error',
+                      icon: MaterialSymbols.error_filled,
                       color: TagColor.red,
                       title: 'Lint has been removed.',
                     )
                   else
                     const Tag(
                       'Stable',
-                      icon: 'verified_user',
+                      icon: MaterialSymbols.verified_user_filled,
                       color: TagColor.green,
                       title: 'Lint is stable.',
                     ),
@@ -235,33 +248,33 @@ List<MemoryPage> get _lintMemoryPages {
                   if (lint.lintSets.contains('core'))
                     const Tag(
                       'Core',
-                      icon: 'circles',
+                      icon: MaterialSymbols.circles_filled,
                       title: 'Lint is included in the core set of rules.',
                     )
                   else if (lint.lintSets.contains('recommended'))
                     const Tag(
                       'Recommended',
-                      icon: 'thumb_up',
+                      icon: MaterialSymbols.thumb_up_filled,
                       title:
                           'Lint is included in the recommended set of rules.',
                     )
                   else if (lint.lintSets.contains('flutter'))
                     const Tag(
                       'Flutter',
-                      icon: 'flutter',
+                      icon: MaterialSymbols.flutter,
                       title: 'Lint is included in the Flutter set of rules.',
                     ),
 
                   if (lint.fixStatus == 'hasFix')
                     const Tag(
                       'Fix available',
-                      icon: 'build',
+                      icon: MaterialSymbols.build_filled,
                       title: 'Lint has one or more quick fixes available.',
                     ),
                   if (lint.sinceDartSdk != '2.0')
                     Tag(
                       'Released in Dart ${lint.sinceDartSdk}',
-                      icon: 'merge_type',
+                      icon: MaterialSymbols.merge_type,
                       color: TagColor.grey,
                       title: unreleasedLint
                           ? 'This lint is set to be '
@@ -282,10 +295,10 @@ ${lint.docs}
 $incompatibleLintsText
 ''',
                 ),
+                const FragmentTarget('usage'),
                 DashMarkdown(
                   content:
                       '''
-<a id="usage" aria-hidden="true"></a>
 ## Enable
 
 To enable the `${lint.id}` rule, add `${lint.id}` under
@@ -311,7 +324,8 @@ linter:
             );
           },
         ),
-  ];
+      )
+      .toList(growable: false);
 }
 
 final List<LintDetails> linterRulesToShow = readAndLoadLints()
@@ -335,20 +349,20 @@ MemoryPage get _allLinterRulesPage {
 
   return MemoryPage(
     path: 'tools/linter-rules/all.md',
-    initialData: const {
+    initialData: {
       'page': <String, Object?>{
         'title': 'All linter rules',
         'description':
             'Auto-generated configuration enabling all linter rules.',
         'sitemap': {
-          'lastmod': _diagnosticsLastUpdated,
+          'lastmod': _lintsLastUpdated,
         },
       },
     },
     content:
         '''
 The following is an auto-generated list of all linter rules
-available in the Dart SDK as of version `{{site.sdkVersion}}`.
+available in the Dart SDK as of version `{{site.documentedDartVersion}}`.
 Add them to your
 [`analysis_options.yaml`](/tools/analysis) file
 and adjust as you see fit.

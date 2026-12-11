@@ -5,13 +5,14 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/components/layout/menu_toggle.dart';
+import 'package:site_shared/components/layout/site_switcher.dart';
+import 'package:site_shared/components/layout/theme_switcher.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../../util.dart';
 import '../../utils/active_nav.dart';
-import '../common/material_icon.dart';
-import 'menu_toggle.dart';
-import 'site_switcher.dart';
-import 'theme_switcher.dart';
 
 /// The site-wide top navigation bar.
 class DashHeader extends StatelessComponent {
@@ -42,7 +43,8 @@ class DashHeader extends StatelessComponent {
               img(
                 src: '/assets/img/logo/dart-192.svg',
                 alt: 'Dart logo',
-                attributes: {'width': '192'},
+                width: 192,
+                height: 192,
               ),
               span(
                 classes: 'name',
@@ -156,6 +158,7 @@ class DashHeader extends StatelessComponent {
               action: '/search/',
               id: 'header-search',
               [
+                Icon(MaterialSymbols.search),
                 input(
                   classes: 'search-field',
                   type: InputType.search,
@@ -178,12 +181,12 @@ class DashHeader extends StatelessComponent {
                 'title': 'Navigate to the dart.dev search page.',
               },
               [
-                MaterialIcon('search'),
+                Icon(MaterialSymbols.search),
               ],
             ),
 
             if (layout != 'homepage') const ThemeSwitcher(),
-            const SiteSwitcher(),
+            const SiteSwitcher(isFlutter: false),
             const MenuToggle(),
           ],
         ),

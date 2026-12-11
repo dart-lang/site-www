@@ -28,29 +28,43 @@ jobs:
       matrix:
         include:
           - sdk: beta
-            experimental: false
-          - sdk: stable
             experimental: true
+          - sdk: 3.14.2
+            experimental: false
     continue-on-error: ${{ matrix.experimental }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
           sdk: ${{ matrix.sdk }}
       - name: Fetch Dart packages
         run: dart pub get
         continue-on-error: ${{ matrix.experimental }}
-# Temporarily disabled due to formatting differences between branches:
-#      - name: Check Dart code formatting
-#        run: dart run dash_site format-dart --check
-#        continue-on-error: ${{ matrix.experimental }}
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
+        continue-on-error: ${{ matrix.experimental }}
+      - name: Check Dart code formatting
+        run: dart run dash_site format-dart --check
+        continue-on-error: ${{ matrix.experimental }}
+      - name: Check installed agent skills
+        run: |
+          dart run skills@ get --package site_skills --agent generic \
+            --skill site-skills-write-technical-docs \
+            --skill site-skills-format-markdown \
+            --skill site-skills-write-dart
+          git add --intent-to-add .agents/skills
+          git diff --exit-code -- .agents/skills
+        continue-on-error: ${{ matrix.experimental }}
       - name: Analyze Dart code
         run: dart run dash_site analyze-dart
         continue-on-error: ${{ matrix.experimental }}
       - name: Run Dart tests
         run: dart run dash_site test-dart
+        continue-on-error: ${{ matrix.experimental }}
+      - name: Validate tutorial code snippets
+        run: dart run dash_site check-tutorial-code
         continue-on-error: ${{ matrix.experimental }}
 
   markdown-check:
@@ -60,13 +74,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Check Markdown for any known issues
         run: dart run dash_site check-markdown
+      - name: Validate changelog data
+        run: dart run dash_site check-changelog
 
   excerpts:
     name: Check if code excerpts are up to date
@@ -75,11 +93,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Check if excerpts are up to date
         run: dart run dash_site refresh-excerpts --fail-on-update --dry-run
 
@@ -90,11 +110,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Check if text can be replaced with site variables
         run: dart run dash_site check-site-variable
 
@@ -105,10 +127,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: beta
+          sdk: 3.14.2
       - name: Fetch Dart packages
         run: dart pub get
+      - name: Prepare cross-repo dependencies
+        run: dart run dash_site prepare-cross-repo-deps
       - name: Validate the firebase.json file
         run: dart run dash_site verify-firebase-json

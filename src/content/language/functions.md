@@ -1,11 +1,11 @@
 ---
 title: Functions
 description: Everything about functions in Dart.
-prevpage:
-  url: /language/error-handling
+prev:
+  path: /language/error-handling
   title: Error handling
-nextpage:
-  url: /language/metadata
+next:
+  path: /language/metadata
   title: Metadata
 ---
 
@@ -105,7 +105,8 @@ For example:
 enableFlags(bold: true, hidden: false);
 ```
 
-<a id="default-parameters"></a>
+<FragmentTarget id="default-parameters" />
+
 To define a default value for a named parameter besides `null`,
 use `=` to specify a default value.
 The specified value must be a compile-time constant.
@@ -209,7 +210,7 @@ String say(String from, String msg, [String device = 'carrier pigeon']) {
 assert(say('Bob', 'Howdy') == 'Bob says Howdy with a carrier pigeon');
 ```
 
-<a id="the-main-function" aria-hidden="true"></a>
+<FragmentTarget id="the-main-function" />
 
 ### Parameter modifiers
 

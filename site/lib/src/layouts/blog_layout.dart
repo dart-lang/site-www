@@ -2,16 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:collection/collection.dart';
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'package:jaspr_content/jaspr_content.dart';
+import 'package:jaspr_content/jaspr_content.dart' hide BlogLayout;
+import 'package:site_shared/blog.dart';
+import 'package:site_shared/components/blog/blog_next_posts.dart';
+import 'package:site_shared/components/blog/post_info.dart';
+import 'package:site_shared/components/common/breadcrumbs.dart';
 
-import '../components/blog/blog_next_posts.dart';
-import '../components/blog/client/blog_categories.dart';
-import '../components/blog/post_info.dart';
-import '../components/common/breadcrumbs.dart';
-import '../models/blog.dart';
-import '../pages/atom_feed.dart';
 import '../util.dart';
 import 'dash_layout.dart';
 
@@ -27,6 +26,14 @@ class BlogLayout extends DashLayout {
 
   @override
   String get defaultSidenav => 'blog';
+
+  @override
+  List<String> get additionalFontStylesheetUrls => const [
+    'https://fonts.googleapis.com/css2?'
+        'family=Roboto+Serif:ital,opsz,wght@'
+        '0,8..72,400..700;1,8..72,400..700'
+        '&display=swap',
+  ];
 
   @override
   Iterable<Component> buildHead(Page page) {
@@ -55,7 +62,12 @@ class BlogLayout extends DashLayout {
   Component buildBody(Page page, Component child) {
     final pageData = page.data.page;
     final pageTitle = pageData['title'] as String? ?? 'Untitled';
-    final pageCategory = BlogCategory.fromSlug(pageData['category'] as String?);
+    final categories = page.blogCategories;
+    final categorySlug = pageData['category'] as String?;
+    final pageCategory =
+        categories.firstWhereOrNull((c) => c.slug == categorySlug) ??
+        categories.firstWhereOrNull((c) => c.slug == 'other') ??
+        categories.last;
 
     final isPost = page.url.startsWith('/blog/');
 
@@ -74,12 +86,11 @@ class BlogLayout extends DashLayout {
                         title: _blogTitle,
                         url: '/blog',
                       ),
-                      if (pageCategory != BlogCategory.other) ...[
+                      if (pageCategory.slug != 'other')
                         BreadcrumbItem(
-                          title: pageCategory.displayName,
+                          title: pageCategory.label,
                           url: '/blog?category=${pageCategory.slug}',
                         ),
-                      ],
                       BreadcrumbItem(
                         title: pageTitle.split(':').first,
                         url: page.url,
@@ -93,7 +104,7 @@ class BlogLayout extends DashLayout {
                     .text(pageTitle),
                 ]),
                 if (pageData['description'] != null)
-                  p(classes: 'subtitle', [
+                  p(classes: 'blog-subtitle', [
                     .text(pageData['description'] as String),
                   ]),
               ]),

@@ -1,11 +1,11 @@
 ---
 title: Error handling
 description: Learn about handling errors and exceptions in Dart.
-prevpage:
-  url: /language/branches
+prev:
+  path: /language/branches
   title: Branches
-nextpage:
-  url: /language/functions
+next:
+  path: /language/functions
   title: Functions
 ---
 

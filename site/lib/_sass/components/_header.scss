@@ -1,3 +1,5 @@
+@use '../base/mixins';
+
 #site-header {
   --header-bg: var(--site-chrome-bgColor);
   --header-fg: var(--site-chrome-fgColor);
@@ -98,9 +100,7 @@
       color: var(--header-highlight);
     }
 
-    >.material-symbols {
-      font-size: 1.75rem;
-    }
+    --icon-size: 1.75rem;
   }
 
   #call-to-action {
@@ -123,16 +123,15 @@
       display: flex;
     }
 
-    &::before {
-      content: 'search';
+    .icon {
+      --icon-size: 28px;
       color: var(--header-fg-alt);
-      font: 28px/1 var(--site-icon-fontFamily);
       pointer-events: none;
       position: absolute;
       left: 1rem;
     }
 
-    &:hover::before {
+    &:hover .icon {
       color: var(--header-fg);
     }
 
@@ -226,9 +225,9 @@
 }
 
 // Toggle between menu and close buttons if sidenav is open or not.
-#menu-toggle span.material-symbols {
+#menu-toggle .icon {
   &:first-child {
-    display: inline;
+    display: inline-flex;
   }
 
   &:last-child {
@@ -236,12 +235,12 @@
   }
 }
 
-body.open_menu #menu-toggle span.material-symbols {
+body.open_menu #menu-toggle .icon {
   &:first-child {
     display: none;
   }
 
   &:last-child {
-    display: inline;
+    display: inline-flex;
   }
 }

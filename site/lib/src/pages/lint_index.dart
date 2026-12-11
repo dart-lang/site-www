@@ -6,12 +6,14 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr/server.dart';
 
-import '../components/common/button.dart';
-import '../components/common/card.dart';
-import '../components/common/client/copy_button.dart';
-import '../components/common/material_icon.dart';
+import 'package:site_shared/components/common/button.dart';
+import 'package:site_shared/components/common/card.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/components/common/static_copy_button.dart';
+import 'package:site_shared/markdown.dart';
+import 'package:site_shared/material_symbols.dart';
+
 import '../components/pages/lint_filter_search_section.dart';
-import '../markdown/markdown_parser.dart';
 import '../models/lints.dart';
 import '../util.dart';
 
@@ -55,7 +57,7 @@ class _LintRuleCard extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    final lintId = lint.name.toLowerCase();
+    final lintId = lint.id.toLowerCase();
 
     final attributes = <String, String>{
       if (lint.state == 'stable' && !lint.sinceDartSdk.contains('wip'))
@@ -72,25 +74,34 @@ class _LintRuleCard extends StatelessComponent {
       attributes: attributes,
       header: [
         header(
-          id: lintId,
           classes: 'card-title',
-          splitByUnderscore(lintId),
+          [
+            a(
+              href: lintRuleUrl(lint.id),
+              splitByUnderscore(lint.name),
+            ),
+          ],
         ),
       ],
       content: [
+        // DashMarkdown can only render on the server, but this page is
+        // built on the client in tests, so fall back to the raw text there.
         if (lint.description.isNotEmpty)
-          DashMarkdown(content: lint.description),
+          if (kIsWeb)
+            .text(lint.description)
+          else
+            DashMarkdown(content: lint.description),
       ],
       actions: CardActions(
         leading: _statusIcons,
         trailing: [
           Button(
-            href: '/tools/linter-rules/${lint.name}',
+            href: lintRuleUrl(lint.id),
             style: ButtonStyle.outlined,
             title: 'Learn more about this lint and when to enable it.',
             content: 'Learn more',
           ),
-          CopyButton(toCopy: lint.name, buttonText: 'Copy name'),
+          StaticCopyButton(toCopy: lint.name, buttonText: 'Copy name'),
         ],
       ),
     );
@@ -98,23 +109,23 @@ class _LintRuleCard extends StatelessComponent {
 
   List<Component> get _statusIcons => [
     ?switch (lint.state) {
-      'removed' => const MaterialIcon(
-        'error',
+      'removed' => const Icon(
+        MaterialSymbols.error_filled,
         title: 'Lint has been removed.',
         classes: ['removed-lints'],
       ),
-      'deprecated' => const MaterialIcon(
-        'report',
+      'deprecated' => const Icon(
+        MaterialSymbols.report_filled,
         title: 'Lint is deprecated.',
         classes: ['deprecated-lints'],
       ),
-      'experimental' => const MaterialIcon(
-        'science',
+      'experimental' => const Icon(
+        MaterialSymbols.science_filled,
         title: 'Lint is experimental.',
         classes: ['experimental-lints'],
       ),
-      _ when lint.sinceDartSdk.contains('wip') => const MaterialIcon(
-        'pending',
+      _ when lint.sinceDartSdk.contains('wip') => const Icon(
+        MaterialSymbols.pending_filled,
         title: 'Lint is unreleased.',
         classes: ['wip-lints'],
       ),
@@ -122,27 +133,27 @@ class _LintRuleCard extends StatelessComponent {
     },
 
     if (lint.fixStatus == 'hasFix')
-      const MaterialIcon(
-        'build',
+      const Icon(
+        MaterialSymbols.build_filled,
         title: 'Lint has a quick fix.',
         classes: ['has-fix'],
       ),
 
     if (lint.lintSets.contains('core'))
-      const MaterialIcon(
-        'circles',
+      const Icon(
+        MaterialSymbols.circles_filled,
         title: 'Lint is included in the core lint set.',
       ),
 
     if (lint.lintSets.contains('recommended'))
-      const MaterialIcon(
-        'thumb_up',
+      const Icon(
+        MaterialSymbols.thumb_up_filled,
         title: 'Lint is included in the recommended lint set.',
       ),
 
     if (lint.lintSets.contains('flutter'))
-      const MaterialIcon(
-        'flutter',
+      const Icon(
+        MaterialSymbols.flutter,
         title: 'Lint is included in the Flutter lint set.',
       ),
   ];

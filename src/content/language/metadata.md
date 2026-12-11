@@ -1,11 +1,11 @@
 ---
 title: Metadata
 description: Metadata and annotations in Dart.
-prevpage:
-  url: /language/functions
+prev:
+  path: /language/functions
   title: Functions
-nextpage:
-  url: /language/libraries
+next:
+  path: /language/libraries
   title: Libraries & imports
 ---
 

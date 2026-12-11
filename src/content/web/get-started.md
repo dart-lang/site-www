@@ -24,14 +24,14 @@ which includes the full Dart SDK.
 
 ## 2. Get CLI tools or an IDE (or both) {:#tools}
 
-<i class="material-symbols">terminal</i>
+<Icon id="terminal"></Icon>
 If you like to use the command line, install the [`webdev`][] package:
 
 ```console
 $ dart pub global activate webdev
 ```
 
-<i class="material-symbols">web</i>
+<Icon id="web"></Icon>
 Although using an IDE is optional, we highly recommend using one.
 For a list of available IDEs, see the
 [overview of editors & debuggers][].
@@ -40,7 +40,7 @@ For a list of available IDEs, see the
 
 ## 3. Create a web app {:#create}
 
-<i class="material-symbols">terminal</i>
+<Icon id="terminal"></Icon>
 To create a web app from the command line,
 use the [`dart create`][] command with the `web` template:
 
@@ -48,7 +48,7 @@ use the [`dart create`][] command with the `web` template:
 $ dart create -t web quickstart
 ```
 
-<i class="material-symbols">web</i>
+<Icon id="web"></Icon>
 To create the same web app from an IDE that has Dart integration,
 [create a project]({{site.flutter}}/tools/vs-code#creating-a-new-project)
 using the template named **Bare-bones Web App**.
@@ -62,7 +62,7 @@ interop solution built for the modern web. To learn more about it, check out the
 
 ## 4. Run the app {:#run}
 
-<i class="material-symbols">terminal</i>
+<Icon id="terminal"></Icon>
 To run the app from the command line,
 use [`webdev`][] to build and serve the app:
 
@@ -71,7 +71,7 @@ $ cd quickstart
 $ webdev serve
 ```
 
-<i class="material-symbols">web</i>
+<Icon id="web"></Icon>
 Or run the app from your IDE.
 
 To view your app, use the Chrome browser

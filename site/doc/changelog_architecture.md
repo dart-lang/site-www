@@ -85,8 +85,21 @@ without requiring page reloads or server round-trips.
         +   The **Search Bar** updates the notifier when text is typed.
 
     +   **Rendering Updates**: When the notifier changes, `ChangelogFilters`
-        calculates which entries match the criteria and toggles the `hidden` CSS
-        class on the corresponding DOM elements.
+        calculates which entries match the criteria, toggles the `hidden` CSS
+        class on the corresponding DOM elements, and updates `window.location.hash`
+        via `history.replaceState`.
+
+    +   **URL `#fragment` Routing & State Sync**: `ChangelogFilters` supports
+        two `#fragment` modes on load and `hashchange`:
+
+        +   **Direct Anchor (`#v3-13` or `#<card-id>`)**: Ensures the target
+            section or card is visible, scrolls it into view, and applies the
+            `.highlighted-card` style to the card.
+
+        +   **Structured Filter Hash
+            (`#from=3.5&to=3.13&tags=breaking&area=Language&q=macro`)**:
+            Hydrates `ChangelogFiltersNotifier` and the search bar without
+            fragmenting static CDN cache keys.
 
 ## Data flow
 
@@ -138,6 +151,26 @@ without requiring page reloads or server round-trips.
     the server just renders HTML, and the client treats that HTML as its source
     of truth.
 
+## Static Markdown and JSON slices
+
+For AI coding assistants, MCP tools, and automated scripts that need smaller
+payloads than the full `/changelog` HTML page or `/changelog.md`, build-time
+`MemoryPage` slices are emitted from `src/data/changelog.yml` by
+`site/lib/src/pages/changelog_slices.dart`:
+
++   **Root JSON index**: `/changelog/index.json` lists total counts, release
+    summaries (dates, tag counts, highlights), and links to every static slice.
+    `/changelog` advertises it via `<link rel="alternate"
+    type="application/json" href="/changelog/index.json">`.
++   **Per-version slices**: `/changelog/versions/<major.minor>.md` and `.json`
+    contain all entries for a single minor release (including patch releases).
++   **Cross-version tag slices**: `/changelog/tags/breaking.{md,json}` and
+    `/changelog/tags/deprecated-removed.{md,json}` aggregate upgrade-critical
+    entries across all SDK versions.
++   **Cross-version area slices**: `/changelog/areas/<area-slug>.{md,json}`
+    (such as `/changelog/areas/language.md`) group all entries for a given
+    area across releases.
+
 ## Managing changelog entries
 
 All changelog data is stored in a single YAML file. To add, edit, or remove
@@ -153,7 +186,8 @@ Each entry is a YAML list item with the following fields:
 
 ```yaml
 - version: 3.10.0          # (Required) The SDK version number
-  releaseDate: 2025-11-12  # (Optional) YYYY-MM-DD or "TBD"
+  id: null-safety-default  # (Optional) Explicit slug ID for card permalink
+  releaseDate: 2025-11-12  # (Required) YYYY-MM-DD; shown in the version header
   area: Language           # (Required) Broad category: SDK, Language, Libraries, Tools
   subArea: Null safety     # (Optional) Specific feature or library name
   description: |           # (Required) Multiline description of the change.

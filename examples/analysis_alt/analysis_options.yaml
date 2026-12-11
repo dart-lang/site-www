@@ -1,14 +1,19 @@
 include: analysis_options_linter.yaml
 
-# #docregion exclude, errors
+# #docregion exclude, errors, cannot-ignore
 analyzer:
-  # #enddocregion exclude
+  # #enddocregion exclude, cannot-ignore
   errors:
     todo: ignore
     invalid_assignment: warning
     missing_return: error
     dead_code: info
   # #enddocregion errors
+  # #docregion cannot-ignore
+  cannot-ignore:
+    - error
+    - unused_local_variable
+  # #enddocregion cannot-ignore
   # #docregion exclude
   exclude:
     - lib/client.dart

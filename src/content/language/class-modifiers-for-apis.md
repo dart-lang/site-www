@@ -3,11 +3,11 @@ title: Class modifiers for API maintainers
 description: >-
  How to use the class modifiers added in Dart 3.0
  to make your package's API more robust and maintainable.
-prevpage:
-  url: /language/class-modifiers
+prev:
+  path: /language/class-modifiers
   title: Class modifiers
-nextpage:
-  url: /language/modifier-reference
+next:
+  path: /language/modifier-reference
   title: Class modifiers reference
 ---
 
@@ -233,7 +233,7 @@ In return, you have the fewest restrictions as the class maintainer.
 You can add new methods, turn constructors into factory constructors, etc.
 without worrying about breaking any downstream users.
 
-<a id="the-sealed-modifer" aria-hidden="true"></a>
+<FragmentTarget id="the-sealed-modifer" />
 
 ## The `sealed` modifier
 

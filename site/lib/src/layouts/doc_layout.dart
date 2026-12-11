@@ -27,8 +27,8 @@ class DocLayout extends DashLayout {
   ({Set<String> prerender, Set<String> prefetch}) speculationUrls(Page page) {
     final pageData = page.data.page;
     return (
-      prerender: {?_urlFromPageInfo(pageData['nextpage'])},
-      prefetch: {?_urlFromPageInfo(pageData['prevpage'])},
+      prerender: {?_urlFromPageInfo(pageData['next'])},
+      prefetch: {?_urlFromPageInfo(pageData['prev'])},
     );
   }
 
@@ -68,8 +68,8 @@ class DocLayout extends DashLayout {
                 ),
                 child,
                 PrevNext(
-                  previousPage: _pageInfoFromObject(pageData['prevpage']),
-                  nextPage: _pageInfoFromObject(pageData['nextpage']),
+                  previousPage: _pageInfoFromObject(pageData['prev']),
+                  nextPage: _pageInfoFromObject(pageData['next']),
                 ),
                 const TrailingContent(),
               ]),
@@ -83,7 +83,7 @@ class DocLayout extends DashLayout {
 
 ({String url, String title})? _pageInfoFromObject(Object? data) {
   if (data case {
-    'url': final String pageUrl,
+    'path': final String pageUrl,
     'title': final String pageTitle,
   }) {
     return (url: pageUrl, title: pageTitle);
@@ -92,10 +92,10 @@ class DocLayout extends DashLayout {
   return null;
 }
 
-/// Extracts and returns the `url` value from a page info map,
-/// or `null` if [data] is not a map or has no `url` entry.
+/// Extracts and returns the `path` value from a page info map,
+/// or `null` if [data] is not a map or has no `path` entry.
 String? _urlFromPageInfo(Object? data) {
-  if (data case {'url': final String url}) {
+  if (data case {'path': final String url}) {
     return url;
   }
   return null;

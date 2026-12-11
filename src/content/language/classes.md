@@ -1,11 +1,11 @@
 ---
 title: Classes
 description: Summary of classes, class instances, and their members.
-prevpage:
-  url: /language/error-handling
+prev:
+  path: /language/error-handling
   title: Error handling
-nextpage:
-  url: /language/constructors
+next:
+  path: /language/constructors
   title: Constructors
 ---
 

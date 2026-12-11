@@ -1,17 +1,17 @@
 ---
 title: Operators
 description: Learn about the operators Dart supports.
-prevpage:
-  url: /language/variables
+prev:
+  path: /language/variables
   title: Variables
-nextpage:
-  url: /language/comments
+next:
+  path: /language/comments
   title: Comments
 ---
 
 <?code-excerpt replace="/ *\/\/\s+ignore_for_file:[^\n]+\n//g; /(^|\n) *\/\/\s+ignore:[^\n]+\n/$1/g; /(\n[^\n]+) *\/\/\s+ignore:[^\n]+\n/$1\n/g; / *\/\/\s+ignore:[^\n]+//g; /([A-Z]\w*)\d\b/$1/g"?>
 
-<a name="operators"></a>
+<FragmentTarget id="operators" />
 
 Dart supports the operators shown in the following table.
 The table shows Dart's operator associativity 

@@ -1,11 +1,11 @@
 ---
 title: Extension types
 description: Learn how to write a static-only interface for an existing type.
-prevpage:
-  url: /language/extension-methods
+prev:
+  path: /language/extension-methods
   title: Extension methods
-nextpage:
-  url: /language/callable-objects
+next:
+  path: /language/callable-objects
   title: Callable objects
 ---
 
@@ -65,7 +65,7 @@ whose static type is that extension type.
 They are distinct from the interface of their underlying type by default.
 :::
 
-[static JS interop]: /go/next-gen-js-interop
+[static JS interop]: /interop/js-interop
 [ext]: /language/extension-methods
 
 ## Syntax
@@ -331,8 +331,8 @@ so a representation type can't be used interchangeably where
 the extension type is needed.
 :::
 
-<a id="transparency" aria-hidden="true"></a>
-<a id="1-provide-an-extended-interface-to-an-existing-type" aria-hidden="true"></a>
+<FragmentTarget id="transparency" />
+<FragmentTarget id="1-provide-an-extended-interface-to-an-existing-type" />
 
 ### 1. Provide an *extended* interface to an existing type {: #provide-extended-interface}
 
@@ -381,7 +381,7 @@ a type that is a supertype of the representation type.
 For example, if the representation type is private but its supertype
 defines the part of the interface that matters for clients.
 
-<a id="2-provide-a-different-interface-to-an-existing-type" aria-hidden="true"></a>
+<FragmentTarget id="2-provide-a-different-interface-to-an-existing-type" />
 
 ### 2. Provide a *different* interface to an existing type {:#provide-different-interface}
 

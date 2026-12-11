@@ -31,6 +31,8 @@ The following diagram shows the simplest layout of a package:
 <img
   src="/assets/img/libraries/simple-lib2.png"
   class="diagram-wrap"
+  width="284"
+  height="72"
   alt="root directory contains pubspec.yaml and lib/file.dart">
 
 The minimal requirements for a library are:
@@ -88,6 +90,8 @@ and is laid out in a structure that is commonly used for Dart packages:
 <img
   src="/assets/img/libraries/shelf.png"
   class="diagram-wrap"
+  width="658"
+  height="207"
   alt="shelf root directory contains example, lib, test, and tool subdirectories">
 
 Directly under lib, the main library file,
@@ -145,6 +149,8 @@ to import `lib/foo/a.dart` from both lib and web.
 <img
   src="/assets/img/libraries/import-lib-rules.png"
   class="diagram-wrap"
+  width="615"
+  height="292"
   alt="lib/bar/b.dart uses a relative import; web/main.dart uses a package import">
 
 
@@ -233,13 +239,12 @@ placing the test code in the `test` directory at the
 top of the package.
 
 If you create any command-line tools intended for public consumption,
-place those in the `bin` directory, which is public.
-Enable running a tool from the command line, using
-[`dart pub global activate`](/tools/pub/cmd/pub-global#activating-a-package).
-Listing the tool in the
-[`executables` section](/tools/pub/pubspec#executables)
-of the pubspec allows a user to run it directly without calling
-[`dart pub global run`](/tools/pub/cmd/pub-global#running-a-script-using-dart-pub-global-run).
+place them in the `bin` directory, which is public,
+and list them in the [`executables` section][] of the `pubspec.yaml` file.
+Users can then install a tool globally using [`dart install`][]
+or run it directly without installing it using
+[`dart run <package>@`][remote-run].
+For details, refer to [Packaging and distributing Dart CLI tools][].
 
 It's helpful if you include an example of how to use your library.
 This goes into the `example` directory at the top of the package.
@@ -252,6 +257,11 @@ Other files that are required if you publish your library to the
 described in [Publishing a package](/tools/pub/publishing).
 For more information on how to organize a package directory,
 see the [pub package layout conventions](/tools/pub/package-layout).
+
+[`executables` section]: /tools/pub/pubspec#executables
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 
 ## Documenting a library
 

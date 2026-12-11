@@ -2,11 +2,11 @@
 title: "Effective Dart: Style"
 breadcrumb: Style
 description: Formatting and naming rules for consistent, readable code.
-nextpage:
-  url: /effective-dart/documentation
+next:
+  path: /effective-dart/documentation
   title: Documentation
-prevpage:
-  url: /effective-dart
+prev:
+  path: /effective-dart
   title: Overview
 ---
 <?code-excerpt plaster="none"?>
@@ -105,7 +105,8 @@ extension SmartIterable<T> on Iterable<T> {
 
 [extensions]: /language/extension-methods
 
-<a id="do-name-libraries-and-source-files-using-lowercase_with_underscores"></a>
+<FragmentTarget id="do-name-libraries-and-source-files-using-lowercase_with_underscores" />
+
 ### DO name packages, directories, and source files using `lowercase_with_underscores` {:#do-name-packages-and-file-system-entities-using-lowercase-with-underscores}
 
 {% render 'linter-rule-mention.md', rules:'file_names, package_names' %}
@@ -135,20 +136,20 @@ mypackage
 
 {% render 'linter-rule-mention.md', rules:'library_prefixes' %}
 
-<?code-excerpt "style_lib_good.dart (import-as)" replace="/(package):examples\/effective_dart\/foo.dart[^']*/$1:angular_components\/angular_components.dart/g; /(package):examples\/effective_dart\/bar.dart[^']*/$1:js\/js.dart/g"?>
+<?code-excerpt "style_lib_good.dart (import-as)" replace="/(package):examples\/effective_dart\/foo.dart[^']*/$1:angular_components\/angular_components.dart/g; /(package):examples\/effective_dart\/bar.dart[^']*/$1:web\/web.dart/g; /as js/as web/g"?>
 ```dart tag=good
 import 'dart:math' as math;
 
 import 'package:angular_components/angular_components.dart' as angular_components;
-import 'package:js/js.dart' as js;
+import 'package:web/web.dart' as web;
 ```
 
-<?code-excerpt "style_lib_good.dart (import-as)" replace="/(package):examples\/effective_dart\/foo.dart[^']*/$1:angular_components\/angular_components.dart/g; /as angular_components/as angularComponents/g; /(package):examples\/effective_dart\/bar.dart[^']*/$1:js\/js.dart/g; / math/ Math/g;/as js/as JS/g"?>
+<?code-excerpt "style_lib_good.dart (import-as)" replace="/(package):examples\/effective_dart\/foo.dart[^']*/$1:angular_components\/angular_components.dart/g; /as angular_components/as angularComponents/g; /(package):examples\/effective_dart\/bar.dart[^']*/$1:web\/web.dart/g; / math/ Math/g;/as js/as Web/g"?>
 ```dart tag=bad
 import 'dart:math' as Math;
 
 import 'package:angular_components/angular_components.dart' as angularComponents;
-import 'package:js/js.dart' as JS;
+import 'package:web/web.dart' as Web;
 ```
 
 
@@ -282,7 +283,7 @@ var tvSet = Television();
 var mrRogers = 'hello, neighbor';
 ```
 
-<a id="prefer-using-_-__-etc-for-unused-callback-parameters" aria-hidden="true"></a>
+<FragmentTarget id="prefer-using-_-__-etc-for-unused-callback-parameters" />
 
 ### PREFER using wildcards for unused callback parameters
 
@@ -499,7 +500,8 @@ formatting the code by hand and trying to make it more readable. Think of
 `dart format` as a partnership where you work together, sometimes iteratively, 
 to produce beautiful code.
 
-<a id="avoid-lines-longer-than-80-characters"></a>
+<FragmentTarget id="avoid-lines-longer-than-80-characters" />
+
 ### PREFER lines 80 characters or fewer
 
 {% render 'linter-rule-mention.md', rules:'lines_longer_than_80_chars' %}
@@ -529,7 +531,8 @@ shorter ones can alter the program.
 
 [configure]: /tools/dart-format#page-width
 
-<a id="do-use-curly-braces-for-all-flow-control-structures"></a>
+<FragmentTarget id="do-use-curly-braces-for-all-flow-control-structures" />
+
 ### DO use curly braces for all flow control statements
 
 {% render 'linter-rule-mention.md', rules:'curly_braces_in_flow_control_structures' %}

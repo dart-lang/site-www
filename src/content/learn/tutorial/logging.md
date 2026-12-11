@@ -51,7 +51,7 @@ and the `logging` package to your CLI project's dependencies.
 
 1.  Add the `wikipedia` and `logging` packages to your dependencies:
 
-    ```yaml
+    ```yaml title="cli/pubspec.yaml"
     dependencies:
       http: ^1.3.0
       command_runner:
@@ -79,7 +79,7 @@ creating a new file for the logger and setting up the necessary imports.
     import 'package:logging/logging.dart';
 
     Logger initFileLogger(String name) {
-      // Enables logging from child loggers.
+      // Allow named loggers to configure their own levels and listeners.
       hierarchicalLoggingEnabled = true;
 
       // Create a logger instance with the provided name.
@@ -97,7 +97,7 @@ creating a new file for the logger and setting up the necessary imports.
     create a `logs` directory if one doesn't exist, and
     create a unique log file.
 
-    ```dart
+    ```dart title="cli/lib/src/logger.dart"
     Logger initFileLogger(String name) {
       hierarchicalLoggingEnabled = true;
       final logger = Logger(name);
@@ -127,7 +127,7 @@ creating a new file for the logger and setting up the necessary imports.
 1.  Configure the logger's level and set up a listener to
     write log messages to the file.
 
-    ```dart
+    ```dart title="cli/lib/src/logger.dart"
     Logger initFileLogger(String name) {
       hierarchicalLoggingEnabled = true;
       final logger = Logger(name);
@@ -160,13 +160,18 @@ creating a new file for the logger and setting up the necessary imports.
     The `initFileLogger` function returns a configured `Logger` instance
     that appends timestamped records to a file in the `logs/` directory:
 
+    - **`hierarchicalLoggingEnabled = true`**:
+      By default, `package:logging` routes all configuration through a single
+      root logger. Enabling hierarchical logging allows a named logger like
+      `Logger('errors')` to configure its own `level` and listeners.
     - **`logger.level = Level.ALL`**:
       Captures all messages regardless of severity during development.
       Production apps typically use higher thresholds like
       `Level.INFO` or `Level.WARNING`.
     - **`logger.onRecord.listen(...)`**:
-      Subscribes to the stream of log events, formatting each entry with
-      its timestamp, logger name, and severity level before writing to disk.
+      Subscribes to the stream of `LogRecord` events, formatting each entry
+      with its timestamp, logger name, and severity level before writing to
+      disk.
 
 ### Task 3: Create the SearchCommand command
 
@@ -230,7 +235,7 @@ add the necessary code, including logging and error handling.
 
 1.  Implement the command logic to search Wikipedia and format the results.
 
-    ```dart
+    ```dart title="cli/lib/src/commands/search.dart"
     // ...
       @override
       FutureOr<String> run(ArgResults args) async {
@@ -447,6 +452,13 @@ create the complete CLI application.
     exporting `initFileLogger`, `SearchCommand`, and `GetArticleCommand`
     so that `cli/bin/cli.dart` can import them from `package:cli/cli.dart`.
 
+1.  Remove the generated `cli/test/cli_test.dart` file by running
+    `rm cli/test/cli_test.dart` (on macOS or Linux) or
+    `del cli\test\cli_test.dart` (on Windows) from the root `/dartpedia`
+    directory (or `rm test/cli_test.dart` from `/dartpedia/cli`).
+    `dart create` generated this file to test the placeholder code you just
+    replaced in `cli/lib/cli.dart`.
+
 1.  Open the `cli/bin/cli.dart` file.
 
 1.  Add the imports for `cli` and `command_runner`:
@@ -516,6 +528,12 @@ Make sure you run these commands from your `cli` directory
 
     ```bash
     dart run bin/cli.dart search "Dart" --im-feeling-lucky
+    ```
+
+1.  Fetch an article summary extract using the `article` command:
+
+    ```bash
+    dart run bin/cli.dart article "Dart_(programming_language)"
     ```
 
 1.  Run the application without the required search argument to test
@@ -608,8 +626,8 @@ items:
   - title: Configured log levels and file output
     icon: tune
     details: >-
-      You created `initFileLogger()` to set up hierarchical logging
-      to timestamped files in the `logs/` directory.
+      You created `initFileLogger()` to configure log levels and listen to
+      `logger.onRecord`, writing timestamped entries to files in `logs/`.
       This enables you to review application behavior after the fact.
   - title: Integrated logging into your CLI commands
     icon: terminal

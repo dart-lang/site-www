@@ -25,15 +25,11 @@ final class BuildSiteCommand extends Command<int> {
 
   @override
   Future<int> run() async {
-    installJasprCliIfNecessary();
-
     final productionRelease = argResults.get<bool>(_releaseFlag, false);
 
     final process = await Process.start(
       Platform.resolvedExecutable,
       [
-        'pub',
-        'global',
         'run',
         'jaspr_cli:jaspr',
         'build',
@@ -41,8 +37,8 @@ final class BuildSiteCommand extends Command<int> {
         // those specified by jaspr_cli.
         '--no-managed-build-options',
         '--sitemap-domain=https://dart.dev',
-        // Exclude secondary Markdown output files from sitemap.
-        r'--sitemap-exclude=\.html\.md$',
+        // Exclude secondary Markdown, plain-text, XML, and JSON outputs.
+        r'--sitemap-exclude=\.(md|txt|xml|json)$',
         '--dart-define=PRODUCTION=$productionRelease',
       ],
       workingDirectory: 'site',

@@ -40,6 +40,7 @@ might look like:
   - integration_test/
     - app_test.dart
   - lib/
+    - fix_data.yaml
     - enchilada.dart
     - tortilla.dart
     - guacamole.css
@@ -52,6 +53,9 @@ might look like:
   - test/
     - enchilada_test.dart
     - tortilla_test.dart
+  - test_fixes/
+    - enchilada_fix.dart
+    - enchilada_fix.dart.expect
   - tool/
     - generate_docs.dart
   - web/
@@ -143,7 +147,7 @@ This is the perfect place to introduce people to your code.
 For guidance on how to write a great README, see
 [Writing package pages](/tools/pub/writing-package-pages).
 
-<a id="changelogmd" aria-hidden="true"></a>
+<FragmentTarget id="changelogmd" />
 
 ## CHANGELOG.md {:#changelog}
 
@@ -274,18 +278,35 @@ Also, avoid imports of <code>package:<em>package_name</em>/src/...</code>.
 For more information on packages, see
 [Creating packages](/tools/pub/create-packages).
 
+### Data-driven fixes
+
+<FileTree>
+
+- enchilada/
+  - lib/
+    - fix_data.yaml
+
+</FileTree>
+
+If you update or deprecate APIs in your package,
+you can provide automated migrations for your users
+by placing a `fix_data.yaml` file in the `lib` directory.
+When users run [`dart fix`](/tools/dart-fix) or use IDE quick fixes,
+the Dart analyzer uses this file to automatically upgrade their code.
+
+For details on writing and testing fixes, see
+[Data-driven fixes](/tools/pub/data-driven-fixes).
+
 ### Public tools
 
-Dart scripts placed inside of the `bin` directory are public. If you're
-inside the directory of a package, you can use
-[`dart run`](/tools/dart-run) to run scripts from the `bin`
-directories of any other package the package depends on. From _any_
-directory, you can [run scripts][]
-from packages that you have activated using
-[`dart pub global activate`][activate].
-
-[run scripts]: /tools/pub/cmd/pub-global#running-a-script
-[activate]: /tools/pub/cmd/pub-global#activating-a-package
+Dart scripts placed inside the `bin` directory are public.
+If you're inside the directory of a package,
+you can use [`dart run`][] to run scripts from the `bin`
+directories of any other package the package depends on.
+From _any_ directory, you can run executables declared in the
+[`executables`][] section of a package's `pubspec.yaml` file directly with
+[`dart run <package>@`][remote-run]
+or install them globally with [`dart install`][].
 
 If you intend for your package to be depended on,
 and you want your scripts to be private to your package, place them
@@ -401,10 +422,12 @@ Some packages define programs that can be run directly from the command
 line. These can be shell scripts or any other scripting language,
 including Dart.
 
-If your package defines code like this, put it in a directory named `bin`.
-You can run that script from anywhere on the command line, if you set it up
-using
-[`dart pub global`](/tools/pub/cmd/pub-global#running-a-script-from-your-path).
+If your package defines Dart executables like this,
+put them in a directory named `bin` and declare them in the
+[`executables`][] section of the `pubspec.yaml` file.
+Users can then install them globally with [`dart install`][]
+or run them directly with [`dart run <package>@`][remote-run].
+For details, refer to [Packaging and distributing Dart CLI tools][].
 
 ## Tests and benchmarks
 
@@ -451,6 +474,26 @@ will not run these tests. You will have to explicitly run them with
 Packages that have performance-critical code might also include *benchmarks*.
 These test the API not for correctness but for speed (or memory use, or maybe
 other empirical metrics).
+
+<FileTree>
+
+- enchilada/
+  - test_fixes/
+    - enchilada_fix.dart
+    - enchilada_fix.dart.expect
+
+</FileTree>
+
+If your package provides [data-driven fixes][],
+test them using paired Dart files and golden files
+in a `test_fixes` directory.
+Golden files contain the expected code after applying fixes.
+To verify these tests,
+run `dart fix --compare-to-golden`.
+To learn how to configure and run the tests, see [Test your fixes][].
+
+[data-driven fixes]: #data-driven-fixes
+[Test your fixes]: /tools/pub/data-driven-fixes#test-your-fixes
 
 ## Documentation
 
@@ -642,3 +685,8 @@ ensure the following:
 
 
 [Markdown]: {{site.pub-pkg}}/markdown
+[`dart run`]: /tools/dart-run
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[`executables`]: /tools/pub/pubspec#executables
+[`dart install`]: /tools/dart-install
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution

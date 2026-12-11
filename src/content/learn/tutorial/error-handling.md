@@ -141,7 +141,7 @@ throwing your new `ArgumentException` when the user provides bad input.
     add imports for `dart:async` (to use `FutureOr`) and
     your new `exceptions.dart` file.
 
-    ```dart
+    ```dart title="command_runner/lib/src/command_runner_base.dart"
     import 'dart:async'; // Add this line
     import 'dart:collection';
     import 'dart:io';
@@ -157,7 +157,7 @@ throwing your new `ArgumentException` when the user provides bad input.
     This allows users of your package to
     define their own error-handling logic.
 
-    ```dart
+    ```dart title="command_runner/lib/src/command_runner_base.dart"
     class CommandRunner {
       // Add a constructor that accepts the optional callback.
       CommandRunner({this.onError});
@@ -185,7 +185,7 @@ throwing your new `ArgumentException` when the user provides bad input.
     passes it to the `onError` callback or rethrows it if no callback is provided.
     `rethrow` preserves the original error and stack trace.
 
-    ```dart
+    ```dart title="command_runner/lib/src/command_runner_base.dart"
     Future<void> run(List<String> input) async {
       // [Step 6 update] try/catch added
       try {
@@ -204,12 +204,20 @@ throwing your new `ArgumentException` when the user provides bad input.
     }
     ```
 
-    Notice the use of `on Exception catch (exception)`.
-    In Dart, a bare `catch (e)` intercepts all thrown objects,
-    including `Error` instances.
-    Specifying `on Exception` ensures that your code catches only
-    recoverable exceptions,
-    allowing bugs to propagate uncaught so you can fix them.
+    Notice two key details in this error-handling block:
+
+    - **`on Exception catch (exception)`:**
+      In Dart, a bare `catch (e)` intercepts all thrown objects,
+      including `Error` instances.
+      Adding an `on` clause filters by type—for example, `on Exception`
+      catches only `Exception` subtypes while letting `Error` instances
+      propagate uncaught (and a narrower filter like `on FormatException`
+      lets unrelated exceptions like `HttpException` propagate up as well).
+    - **`rethrow` versus `throw`:**
+      Using `rethrow` propagates the caught exception while keeping its
+      original stack trace intact for debugging, whereas calling
+      `throw exception;` inside a `catch` block creates a new stack trace
+      starting from that line.
 
 1.  Add validation to the `parse` method.
 
@@ -218,7 +226,7 @@ throwing your new `ArgumentException` when the user provides bad input.
     It includes checks that throw your custom `ArgumentException`
     whenever it detects invalid user input.
 
-    ```dart
+    ```dart title="command_runner/lib/src/command_runner_base.dart"
     // [Step 6 update] This method is replaced entirely.
     ArgResults parse(List<String> input) {
       ArgResults results = ArgResults();

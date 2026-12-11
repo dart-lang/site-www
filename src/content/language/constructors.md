@@ -1,11 +1,11 @@
 ---
 title: Constructors
 description: Everything about using constructors in Dart.
-prevpage:
-  url: /language/classes
+prev:
+  path: /language/classes
   title: Classes
-nextpage:
-  url: /language/primary-constructors
+next:
+  path: /language/primary-constructors
   title: Primary constructors
 ---
 

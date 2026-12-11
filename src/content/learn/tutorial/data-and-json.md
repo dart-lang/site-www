@@ -115,6 +115,13 @@ First, create a new Dart package to house the data models.
     You should now see a new folder `wikipedia` in your project root,
     alongside `cli` and `command_runner`.
 
+1.  Remove the generated `wikipedia/bin` directory by running
+    `rm -r wikipedia/bin` (on macOS or Linux) or
+    `Remove-Item -Recurse wikipedia\bin` (on Windows).
+    Because `cli` serves as your application's executable entry point,
+    `wikipedia` is used strictly as a library package and doesn't need its own
+    `bin/` folder.
+
 ### Task 2: Configure a Dart workspace
 
 Dart workspaces allow you to
@@ -128,7 +135,7 @@ it's a good time to configure your project to use a Dart workspace.
     Navigate to the root directory of your project (`/dartpedia`) and
     create a new file named `pubspec.yaml` with the following content:
 
-    ```yaml
+    ```yaml title="pubspec.yaml"
     name: _
     publish_to: none
 
@@ -149,7 +156,7 @@ it's a good time to configure your project to use a Dart workspace.
 
     -   For `cli/pubspec.yaml`:
 
-        ```yaml highlightLines=5
+        ```yaml title="cli/pubspec.yaml" highlightLines=5
         # ... (existing content) ...
         name: cli
         description: A sample command-line application.
@@ -160,7 +167,7 @@ it's a good time to configure your project to use a Dart workspace.
 
     -   For `command_runner/pubspec.yaml`:
 
-        ```yaml highlightLines=5
+        ```yaml title="command_runner/pubspec.yaml" highlightLines=5
         # ... (existing content) ...
         name: command_runner
         description: A starting point for Dart libraries or applications.
@@ -171,7 +178,7 @@ it's a good time to configure your project to use a Dart workspace.
 
     -   For `wikipedia/pubspec.yaml`:
 
-        ```yaml highlightLines=5
+        ```yaml title="wikipedia/pubspec.yaml" highlightLines=5
         # ... (existing content) ...
         name: wikipedia
         description: A sample command-line application.

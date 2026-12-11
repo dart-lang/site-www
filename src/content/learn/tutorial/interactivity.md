@@ -20,7 +20,7 @@ items:
   - title: Work with lists and variables
     icon: data_array
   - title: Account for nullability in your code
-    icon: help_outline
+    icon: help
   - title: Define and call functions
     icon: function
   - title: Read and handle user input
@@ -52,13 +52,13 @@ then explore the Dart syntax for it.
     declare a `const` variable for the version.
     The value of a `const` variable can never be changed after it's been set:
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     const version = '0.0.1'; // Add this line
     ```
 
     Next, modify your `main` function to check for the `version` argument:
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     void main(List<String> arguments) {
       if (arguments.isEmpty) {
         print('Hello, Dart!');
@@ -91,7 +91,7 @@ then explore the Dart syntax for it.
     create a separate function to display usage information.
     Place this function outside and below your `main` function.
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     void printUsage() { // Add this new function
       print(
         "The following commands are valid: 'help', 'version', 'search <ARTICLE-TITLE>'"
@@ -107,7 +107,7 @@ then explore the Dart syntax for it.
 
     Modify your `main` function to look like this:
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     void main(List<String> arguments) {
       if (arguments.isEmpty || arguments.first == 'help') {
         printUsage(); // Change this from 'Hello, Dart!'
@@ -160,7 +160,7 @@ As you build this functionality, you'll work with
     include an `else if` branch that handles the `search` command.
     For now, just print a placeholder message.
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     void main(List<String> arguments) {
       if (arguments.isEmpty || arguments.first == 'help') {
         printUsage();
@@ -195,7 +195,7 @@ As you build this functionality, you'll work with
     arguments passed into it with the `search` command.
     Place this new function below `main`.
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     // ... (your existing main function)
 
     void searchWikipedia(List<String>? arguments) { // Add this new function and add ? to arguments type
@@ -234,7 +234,7 @@ As you build this functionality, you'll work with
     starting from the second one. If no arguments are provided after `search`,
     pass `null` to `searchWikipedia`.
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     void main(List<String> arguments) {
       if (arguments.isEmpty || arguments.first == 'help') {
         printUsage();
@@ -253,7 +253,9 @@ As you build this functionality, you'll work with
     Highlights from the preceding code:
 
     - `final` variables can only be set once and are used when
-      you never intend to change the variable again in the code.
+      you never intend to reassign the variable—even when its value is
+      determined at runtime (such as command-line input), unlike `const`
+      which requires a compile-time constant.
     - `arguments.sublist(1)` creates a new list containing all elements of
       the `arguments` list _after_ the first element (which was `search`).
     - `arguments.length > 1 ? ... : null;` is a conditional (ternary) operator.
@@ -294,7 +296,7 @@ As you build this functionality, you'll work with
 
     First, add the necessary import at the top of your `cli/bin/cli.dart` file:
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     import 'dart:io'; // Add this line at the top
     ```
 
@@ -304,7 +306,7 @@ As you build this functionality, you'll work with
 
     Now, update your `searchWikipedia` function below `main`.
 
-    ```dart
+    ```dart title="cli/bin/cli.dart"
     // ... (your existing main function)
 
     void searchWikipedia(List<String>? arguments) {
@@ -471,7 +473,7 @@ items:
       You also used string interpolation (`$variable`) to
       embed values in string literals.
   - title: Accounted for nullability in your code
-    icon: help_outline
+    icon: help
     details: >-
       You embraced Dart's sound null safety by using nullable types (`?`),
       null checks, and the null-coalescing operator (`??`) to

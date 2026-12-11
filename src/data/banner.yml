@@ -1,4 +1,4 @@
 text: >-
-  Dart 3.13 is here!<br>
-  Clean and lightweight code across every layer of Dart.
-  Read the [announcement](/blog/announcing-dart-3-13){:target="_blank"}.
+  Dart 3.14 brings your workflow full circle with automated SDK migrations
+  (dart migrate), a re-engineered DartPad, and faster WebAssembly.
+  [Learn more](https://dart.dev/blog/announcing-dart-3-14)

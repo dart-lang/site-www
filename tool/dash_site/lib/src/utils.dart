@@ -41,28 +41,6 @@ void groupEnd() {
   }
 }
 
-int installJasprCliIfNecessary() {
-  final activateOutput = Process.runSync(Platform.executable, const [
-    'pub',
-    'global',
-    'activate',
-    'jaspr_cli',
-    '^0.23.4',
-  ]);
-
-  if (activateOutput.exitCode != 0) {
-    final normalOutput = activateOutput.stdout.toString();
-    final errorOutput = activateOutput.stderr.toString();
-
-    stderr.write(normalOutput);
-    stderr.write(errorOutput);
-    stderr.writeln('Error: Installing jaspr_cli failed.');
-    return 1;
-  }
-
-  return 0;
-}
-
 int runPubGetIfNecessary(String directory) {
   final pubGetOutput = Process.runSync(Platform.executable, const [
     'pub',

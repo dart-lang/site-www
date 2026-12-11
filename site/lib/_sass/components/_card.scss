@@ -29,8 +29,6 @@
   background-color: var(--card-container-color, var(--site-filledCard-bgColor, rgb(242, 245, 255)));
   height: auto;
 
-  scroll-margin-top: calc(var(--site-header-height) + var(--site-subheader-height) + 1.25rem);
-
   &.hidden {
     display: none;
   }
@@ -57,6 +55,10 @@
       overflow: hidden;
       font-family: var(--site-ui-fontFamily);
       color: var(--card-title-color, var(--site-base-fgColor));
+
+      a {
+        font-weight: inherit;
+      }
     }
   }
 
@@ -84,10 +86,6 @@
   &.display-card .card-content {
     flex-direction: column;
     align-items: start;
-  }
-
-  span.material-symbols {
-    user-select: none;
   }
 }
 

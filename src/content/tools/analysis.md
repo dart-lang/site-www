@@ -492,12 +492,15 @@ that you want to suppress.
 You have a few ways to exclude code from analysis:
 
 * Exclude entire files from analysis.
-* Stop specific non-error rules from being applied to individual files.
-* Stop specific non-error rules from being applied to individual lines of code.
+* Stop specific rules from being applied to individual files.
+* Stop specific rules from being applied to individual lines of code.
 
 You can also [disable specific rules][disable individual rules]
 for all files or
 [change the severity of rules][].
+
+To stop comments from suppressing certain diagnostics,
+use the [`cannot-ignore` option][`cannot-ignore`].
 
 
 ### Excluding files
@@ -517,10 +520,11 @@ analyzer:
     - test/_data/**
 ```
 
-<a id="suppressing-rules-for-a-file"></a>
+<FragmentTarget id="suppressing-rules-for-a-file" />
+
 ### Suppressing diagnostics for a file
 
-To ignore a specific non-error diagnostic for a specific file,
+To ignore a specific diagnostic for a specific file,
 add an `ignore_for_file` comment to the file:
 
 <?code-excerpt "analysis/lib/assignment.dart (ignore_for_file)" replace="/, \w+//g"?>
@@ -530,6 +534,8 @@ add an `ignore_for_file` comment to the file:
 
 This acts for the whole file, before or after the comment, and is
 particularly useful for generated code.
+An `ignore_for_file` comment can suppress any diagnostic
+that isn't listed under [`cannot-ignore`][].
 
 To suppress more than one diagnostic, use a comma-separated list:
 
@@ -549,12 +555,15 @@ To suppress all linter rules, add a `type=lint` specifier:
 Support for the `type=lint` specifier was added in Dart 2.15.
 :::
 
-<a id="suppressing-rules-for-a-line-of-code"></a>
+<FragmentTarget id="suppressing-rules-for-a-line-of-code" />
+
 ### Suppressing diagnostics for a line of code
 
-To suppress a specific non-error diagnostic on a specific line of Dart code,
-put an `ignore` comment above the line of code. 
-Here's an example of ignoring code that causes a runtime error, 
+To suppress a specific diagnostic on a specific line of Dart code,
+put an `ignore` comment above the line of code.
+An `ignore` comment works for any diagnostic unless it's
+listed under [`cannot-ignore`][].
+Here's an example of ignoring code that causes a compile-time error,
 as you might do in a language test:
 
 <?code-excerpt "analysis/lib/assignment.dart (invalid_assignment)"?>
@@ -580,7 +589,7 @@ int x = ''; // ignore: invalid_assignment
 
 ### Suppressing diagnostics in a pubspec file
 
-If you need to suppress a non-error diagnostic from the analyzer
+If you need to suppress a diagnostic from the analyzer
 in a `pubspec.yaml` file, add an `ignore` comment above the affected line.
 
 The following example ignores the [`sort_pub_dependencies`][] lint
@@ -602,6 +611,38 @@ the ignored diagnostic will still be triggered.
 :::
 
 [`sort_pub_dependencies`]: /tools/linter-rules/sort_pub_dependencies
+
+### Preventing diagnostics from being suppressed
+
+To stop `ignore` and `ignore_for_file` comments in Dart files from
+suppressing specific diagnostics,
+list them under the `cannot-ignore:` analyzer option.
+For example, the following options file doesn't allow comments to
+suppress any error or the `unused_local_variable` warning:
+
+<?code-excerpt "analysis_alt/analysis_options.yaml (cannot-ignore)" plaster="none"?>
+```yaml
+analyzer:
+  cannot-ignore:
+    - error
+    - unused_local_variable
+```
+
+Each entry can be the name of an
+[analyzer diagnostic][analyzer diagnostics] or [linter rule][linter rules],
+or a [severity level](#customizing-analysis-rules)
+(`error`, `warning`, or `info`).
+A severity entry applies to every analyzer diagnostic
+reported at that severity,
+including diagnostics whose severity you changed in the
+[`errors:` field][change the severity of rules].
+Severity entries don't apply to linter rules
+or to diagnostics from analyzer plugins.
+To cover a linter rule, list it by name.
+
+If an ignore comment names a diagnostic listed in `cannot-ignore`,
+the analyzer doesn't suppress that diagnostic and reports an
+`unignorable_ignore` warning on the comment.
 
 ## Customizing analysis rules
 
@@ -702,15 +743,16 @@ Use the following resources to learn more about static analysis in Dart:
 * [analyzer package]({{site.pub-pkg}}/analyzer)
 * [Troubleshoot analyzer performance][]
 
-[invalid_null_aware_operator]: /tools/diagnostic-messages#invalid_null_aware_operator
-[analyzer diagnostics]: /tools/diagnostic-messages
+[invalid_null_aware_operator]: /tools/diagnostics/invalid_null_aware_operator
+[analyzer diagnostics]: /tools/diagnostics
+[`cannot-ignore`]: #preventing-diagnostics-from-being-suppressed
 [change the severity of rules]: #changing-the-severity-of-rules
-[diagnostics]: /tools/diagnostic-messages
-[invalid_assignment]: /tools/diagnostic-messages#invalid_assignment
+[diagnostics]: /tools/diagnostics
+[invalid_assignment]: /tools/diagnostics/invalid_assignment
 [language version]: /language/versioning
 [linter rules]: /tools/linter-rules
 [type-system]: /language/type-system
-[dead_code]: /tools/diagnostic-messages#dead_code
+[dead_code]: /tools/diagnostics/dead_code
 [disable individual rules]: #disabling-individual-rules
 [Effective Dart]: /effective-dart
 [`dart format`]: /tools/dart-format

@@ -4,11 +4,11 @@ description: >-
   Use isolates to enable parallel code execution on multiple processor cores.
 shortTitle: Concurrency
 lastVerified: 2023-12-14
-prevpage:
-  url: /language/modifier-reference
+prev:
+  path: /language/modifier-reference
   title: Class modifiers reference
-nextpage:
-  url: /language/async
+next:
+  path: /language/async
   title: Async
 ---
 
@@ -443,7 +443,8 @@ Read about [`Dart_EnterIsolate`] and [`Dart_ExitIsolate`] to learn more.
 [`Dart_EnterIsolate`]: {{site.repo.dart.sdk}}/blob/c9a8bbd8d6024e419b5e5f26b5131285eb19cc93/runtime/include/dart_api.h#L1254
 [`Dart_ExitIsolate`]: {{site.repo.dart.sdk}}/blob/c9a8bbd8d6024e419b5e5f26b5131285eb19cc93/runtime/include/dart_api.h#L1455
 
-<a id="web"></a>
+<FragmentTarget id="web" />
+
 ## Concurrency on the web
 
 All Dart apps can use `async-await`, `Future`, and `Stream`
