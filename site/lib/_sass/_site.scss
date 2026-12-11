@@ -20,10 +20,12 @@
 @use 'package:site_shared/_sass/components/cookie-notice';
 @use 'package:site_shared/_sass/components/dropdown';
 @use 'package:site_shared/_sass/components/icon';
+@use 'package:site_shared/_sass/components/next-prev-nav';
 @use 'package:site_shared/_sass/components/quiz';
 @use 'package:site_shared/_sass/components/summary-card';
 @use 'package:site_shared/_sass/components/tabs';
 @use 'package:site_shared/_sass/components/tooltip';
+@use 'package:site_shared/_sass/components/trailing';
 
 @use 'components/banner';
 @use 'components/buttons';
@@ -38,7 +40,6 @@
 @use 'components/glossary';
 @use 'components/header';
 @use 'components/misc';
-@use 'components/next-prev-nav';
 @use 'components/search';
 @use 'components/side-menu';
 @use 'components/sidenav';
@@ -46,7 +47,6 @@
 @use 'components/tags';
 @use 'components/theming';
 @use 'components/toc';
-@use 'components/trailing';
 
 @use 'pages/changelog-index';
 @use 'pages/dash';

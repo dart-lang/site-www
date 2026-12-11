@@ -5,12 +5,15 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:site_shared/components/common/breadcrumbs.dart';
+import 'package:site_shared/components/common/page_header.dart';
+import 'package:site_shared/components/layout/trailing_content.dart';
+import 'package:site_shared/navigation.dart';
+import 'package:site_shared/structured_data.dart';
 
-import '../components/common/page_header.dart';
-import '../components/common/prev_next.dart';
 import '../components/layout/toc.dart';
-import '../components/layout/trailing_content.dart';
 import '../models/on_this_page_model.dart';
+import '../pages/markdown.dart';
 import 'dash_layout.dart';
 
 /// The Jaspr Content layout to use for normal docs pages,
@@ -23,14 +26,53 @@ class DocLayout extends DashLayout {
 
   bool get showTocDefault => true;
 
+  /// Whether [page] should show breadcrumbs,
+  /// which it does unless its `showBreadcrumbs` metadata is `false`.
+  bool _showBreadcrumbs(Page page) =>
+      page.data.page['showBreadcrumbs'] as bool? ?? true;
+
+  /// Whether [page] only redirects to another page.
+  bool _isRedirect(Page page) => switch (page.data.page['redirectTo']) {
+    final String redirectTo => redirectTo.isNotEmpty,
+    _ => false,
+  };
+
   @override
   ({Set<String> prerender, Set<String> prefetch}) speculationUrls(Page page) {
     final pageData = page.data.page;
     return (
-      prerender: {?_urlFromPageInfo(pageData['next'])},
-      prefetch: {?_urlFromPageInfo(pageData['prev'])},
+      prerender: {?PageNavigationEntry.urlFromData(pageData['next'])},
+      prefetch: {?PageNavigationEntry.urlFromData(pageData['prev'])},
     );
   }
+
+  @override
+  Iterable<Component> buildHead(Page page) => [
+    ...super.buildHead(page),
+    // Redirect stubs aren't real pages, so don't describe them.
+    if (!_isRedirect(page))
+      Builder(
+        builder: (context) {
+          final siteData = page.data.site;
+          final pageData = page.data.page;
+          final structuredData = buildPageStructuredData(
+            siteUrl: siteData['url'] as String,
+            siteName: siteData['title'] as String,
+            siteDescription: siteData['description'] as String,
+            pageUrl: page.url,
+            title: pageData['title'] as String,
+            pageDescription: pageData['description'] as String?,
+            breadcrumbs: _showBreadcrumbs(page)
+                ? breadcrumbsForPage(context.pages, page)
+                : null,
+          );
+          return script(
+            attributes: const {'type': 'application/ld+json'},
+            content: encodeJsonLdForHtml(structuredData),
+          );
+        },
+      ),
+  ];
 
   @override
   Component buildBody(Page page, Component child) {
@@ -62,16 +104,22 @@ class DocLayout extends DashLayout {
                 PageHeader(
                   title: pageTitle,
                   description: pageDescription,
-                  showBreadcrumbs: pageData['showBreadcrumbs'] as bool? ?? true,
+                  showBreadcrumbs: _showBreadcrumbs(page),
                   splitTitleByUnderscores:
                       pageData['underscore_breaker_titles'] as bool? ?? false,
+                  markdownUrl: canonicalMarkdownOutput.routeForPage(page),
                 ),
                 child,
                 PrevNext(
-                  previousPage: _pageInfoFromObject(pageData['prev']),
-                  nextPage: _pageInfoFromObject(pageData['next']),
+                  previousPage: PageNavigationEntry.fromData(pageData['prev']),
+                  nextPage: PageNavigationEntry.fromData(pageData['next']),
                 ),
-                const TrailingContent(),
+                const TrailingContent(
+                  productName: 'Dart',
+                  versionKey: 'documentedDartVersion',
+                  versionConfigPath: 'src/data/site.yaml',
+                  versionExample: '3.14',
+                ),
               ]),
             ]),
           ]),
@@ -79,24 +127,4 @@ class DocLayout extends DashLayout {
       ),
     );
   }
-}
-
-({String url, String title})? _pageInfoFromObject(Object? data) {
-  if (data case {
-    'path': final String pageUrl,
-    'title': final String pageTitle,
-  }) {
-    return (url: pageUrl, title: pageTitle);
-  }
-
-  return null;
-}
-
-/// Extracts and returns the `path` value from a page info map,
-/// or `null` if [data] is not a map or has no `path` entry.
-String? _urlFromPageInfo(Object? data) {
-  if (data case {'path': final String url}) {
-    return url;
-  }
-  return null;
 }

@@ -6,8 +6,6 @@
 
 import 'package:jaspr/server.dart';
 import 'package:dart_dev_site/src/archive/archive_table.dart' as _archive_table;
-import 'package:dart_dev_site/src/components/common/client/page_header_options.dart'
-    as _page_header_options;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters.dart'
     as _changelog_filters;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters_sidebar.dart'
@@ -30,6 +28,8 @@ import 'package:site_shared/components/common/client/glossary_search_section.dar
     as _glossary_search_section;
 import 'package:site_shared/components/common/client/on_this_page_button.dart'
     as _on_this_page_button;
+import 'package:site_shared/components/common/client/page_header_options.dart'
+    as _page_header_options;
 import 'package:site_shared/components/common/client/simple_tooltip.dart'
     as _simple_tooltip;
 import 'package:site_shared/components/common/client/tabs.dart' as _tabs;
@@ -68,11 +68,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
       'archive_table',
       params: __archive_tableArchiveTable,
     ),
-    _page_header_options.PageHeaderOptions:
-        ClientTarget<_page_header_options.PageHeaderOptions>(
-          'page_header_options',
-          params: __page_header_optionsPageHeaderOptions,
-        ),
     _changelog_filters.ChangelogFilters:
         ClientTarget<_changelog_filters.ChangelogFilters>('changelog_filters'),
     _changelog_filters_sidebar.ChangelogFiltersSidebar:
@@ -112,6 +107,11 @@ ServerOptions get defaultServerOptions => ServerOptions(
     _on_this_page_button.OnThisPageButton:
         ClientTarget<_on_this_page_button.OnThisPageButton>(
           'site_shared:on_this_page_button',
+        ),
+    _page_header_options.PageHeaderOptions:
+        ClientTarget<_page_header_options.PageHeaderOptions>(
+          'site_shared:page_header_options',
+          params: __page_header_optionsPageHeaderOptions,
         ),
     _simple_tooltip.SimpleTooltip: ClientTarget<_simple_tooltip.SimpleTooltip>(
       'site_shared:simple_tooltip',
@@ -158,14 +158,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
 Map<String, Object?> __archive_tableArchiveTable(
   _archive_table.ArchiveTable c,
 ) => {'channel': c.channel};
-Map<String, Object?> __page_header_optionsPageHeaderOptions(
-  _page_header_options.PageHeaderOptions c,
-) => {
-  'title': c.title,
-  'markdownUrl': c.markdownUrl,
-  'sourceUrl': c.sourceUrl,
-  'issueUrl': c.issueUrl,
-};
 Map<String, Object?> __blog_categoriesBlogCategories(
   _blog_categories.BlogCategories c,
 ) => {'categories': c.categories.map((i) => i.toMap()).toList()};
@@ -184,6 +176,14 @@ Map<String, Object?> __expandableExpandable(_expandable.Expandable c) => {
 Map<String, Object?> __feedbackFeedbackComponent(
   _feedback.FeedbackComponent c,
 ) => {'issueUrl': c.issueUrl};
+Map<String, Object?> __page_header_optionsPageHeaderOptions(
+  _page_header_options.PageHeaderOptions c,
+) => {
+  'title': c.title,
+  'markdownUrl': c.markdownUrl,
+  'sourceUrl': c.sourceUrl,
+  'issueUrl': c.issueUrl,
+};
 Map<String, Object?> __simple_tooltipSimpleTooltip(
   _simple_tooltip.SimpleTooltip c,
 ) => {'target': c.target, 'content': c.content};
