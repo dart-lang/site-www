@@ -387,6 +387,8 @@
       permalink: /resources/dart-cheatsheet
     - title: Language specification
       permalink: /resources/language/spec
+    - title: Prepare for Dart 4
+      permalink: /resources/dart-4-migration
     - title: Dart 3 migration guide
       permalink: /resources/dart-3-migration
     - divider
