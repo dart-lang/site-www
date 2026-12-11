@@ -33,7 +33,7 @@ dependencies:
     git:
       url: https://github.com/flutter/website
       path: packages/site_shared
-      ref: 1c4554760bfdcd86554c49e26a74c0a3f2c9eb7a
+      ref: 0a81940b79fd875949ceaee2c3dce47bf7cae2d0
   universal_web: ^1.1.1+2
   # Used to build the Atom feed for the blog.
   xml: ^7.1.0
