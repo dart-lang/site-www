@@ -5,9 +5,11 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:site_shared/components/common/breadcrumbs.dart';
 import 'package:site_shared/components/common/page_header.dart';
 import 'package:site_shared/components/layout/trailing_content.dart';
 import 'package:site_shared/navigation.dart';
+import 'package:site_shared/structured_data.dart';
 
 import '../components/layout/toc.dart';
 import '../models/on_this_page_model.dart';
@@ -24,6 +26,17 @@ class DocLayout extends DashLayout {
 
   bool get showTocDefault => true;
 
+  /// Whether [page] should show breadcrumbs,
+  /// which it does unless its `showBreadcrumbs` metadata is `false`.
+  bool _showBreadcrumbs(Page page) =>
+      page.data.page['showBreadcrumbs'] as bool? ?? true;
+
+  /// Whether [page] only redirects to another page.
+  bool _isRedirect(Page page) => switch (page.data.page['redirectTo']) {
+    final String redirectTo => redirectTo.isNotEmpty,
+    _ => false,
+  };
+
   @override
   ({Set<String> prerender, Set<String> prefetch}) speculationUrls(Page page) {
     final pageData = page.data.page;
@@ -32,6 +45,34 @@ class DocLayout extends DashLayout {
       prefetch: {?PageNavigationEntry.urlFromData(pageData['prev'])},
     );
   }
+
+  @override
+  Iterable<Component> buildHead(Page page) => [
+    ...super.buildHead(page),
+    // Redirect stubs aren't real pages, so don't describe them.
+    if (!_isRedirect(page))
+      Builder(
+        builder: (context) {
+          final siteData = page.data.site;
+          final pageData = page.data.page;
+          final structuredData = buildPageStructuredData(
+            siteUrl: siteData['url'] as String,
+            siteName: siteData['title'] as String,
+            siteDescription: siteData['description'] as String,
+            pageUrl: page.url,
+            title: pageData['title'] as String,
+            pageDescription: pageData['description'] as String?,
+            breadcrumbs: _showBreadcrumbs(page)
+                ? breadcrumbsForPage(context.pages, page)
+                : null,
+          );
+          return script(
+            attributes: const {'type': 'application/ld+json'},
+            content: encodeJsonLdForHtml(structuredData),
+          );
+        },
+      ),
+  ];
 
   @override
   Component buildBody(Page page, Component child) {
@@ -63,7 +104,7 @@ class DocLayout extends DashLayout {
                 PageHeader(
                   title: pageTitle,
                   description: pageDescription,
-                  showBreadcrumbs: pageData['showBreadcrumbs'] as bool? ?? true,
+                  showBreadcrumbs: _showBreadcrumbs(page),
                   splitTitleByUnderscores:
                       pageData['underscore_breaker_titles'] as bool? ?? false,
                   markdownUrl: canonicalMarkdownOutput.routeForPage(page),

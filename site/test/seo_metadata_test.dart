@@ -145,6 +145,73 @@ void main() {
     });
   });
 
+  group('DocLayout structured data', () {
+    final language = _page(
+      path: 'language/index.md',
+      url: '/language',
+      pageData: {'title': 'Introduction to Dart', 'breadcrumb': 'Language'},
+    );
+
+    testServer('lists the parent and current page in order', (tester) async {
+      final head = await _renderHead(
+        tester,
+        _page(
+          path: 'language/variables.md',
+          url: '/language/variables',
+          pageData: {'title': 'Variables'},
+        ),
+        parents: [language],
+      );
+
+      final graph = _structuredDataGraph(head);
+      final webPage = _nodeOfType(graph, 'WebPage');
+      final breadcrumbs = _nodeOfType(graph, 'BreadcrumbList');
+      expect(webPage['breadcrumb'], {'@id': breadcrumbs['@id']});
+      expect(breadcrumbs['itemListElement'], [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'name': 'Language',
+          'item': 'https://dart.dev/language',
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'name': 'Variables',
+          'item': 'https://dart.dev/language/variables',
+        },
+      ]);
+    });
+
+    testServer('keeps page data but omits hidden breadcrumbs', (tester) async {
+      final head = await _renderHead(
+        tester,
+        _page(
+          path: 'language/variables.md',
+          url: '/language/variables',
+          pageData: {'title': 'Variables', 'showBreadcrumbs': false},
+        ),
+        parents: [language],
+      );
+
+      _expectPageDataWithoutBreadcrumbs(
+        _structuredDataGraph(head),
+        url: 'https://dart.dev/language/variables',
+      );
+    });
+
+    testServer('keeps page data but omits a single breadcrumb', (
+      tester,
+    ) async {
+      final head = await _renderHead(tester, language);
+
+      _expectPageDataWithoutBreadcrumbs(
+        _structuredDataGraph(head),
+        url: 'https://dart.dev/language',
+      );
+    });
+  });
+
   group('Diagnostic and linter MemoryPage SEO invariants', () {
     late List<MemoryPage> memoryPages;
     late List<Object?> redirects;
@@ -416,7 +483,11 @@ Page _page({
     initialData: {
       ...data,
       'page': pageData,
-      'site': const {'url': 'https://dart.dev', 'title': 'Dart'},
+      'site': const {
+        'url': 'https://dart.dev',
+        'title': 'Dart',
+        'description': 'The Dart programming language.',
+      },
     },
     config: const PageConfig(),
     loader: _loader,
@@ -425,11 +496,19 @@ Page _page({
 
 /// Renders the `<head>` that [DocLayout] builds for [page]
 /// with [tester] and returns the parsed element.
-Future<html.Element> _renderHead(ServerTester tester, Page page) async {
+Future<html.Element> _renderHead(
+  ServerTester tester,
+  Page page, {
+  List<Page> parents = const [],
+}) async {
   tester.pumpComponent(
-    Document(
-      head: const DocLayout().buildHead(page).toList(),
-      body: const Component.empty(),
+    Page.wrap(
+      page,
+      [...parents, page],
+      Document(
+        head: const DocLayout().buildHead(page).toList(),
+        body: const Component.empty(),
+      ),
     ),
   );
   return (await tester.request('/')).document!.head!;
@@ -444,3 +523,30 @@ String? _canonicalHref(html.Element head) =>
 /// or `null` if it doesn't have one.
 String? _ogUrl(html.Element head) =>
     head.querySelector('meta[property="og:url"]')?.attributes['content'];
+
+/// Returns the nodes of the single JSON-LD `@graph` in [head].
+List<Map<String, Object?>> _structuredDataGraph(html.Element head) {
+  final scripts = head.querySelectorAll('script[type="application/ld+json"]');
+  expect(scripts, hasLength(1));
+  final data = jsonDecode(scripts.single.text) as Map<String, Object?>;
+  return (data['@graph'] as List<Object?>).cast<Map<String, Object?>>();
+}
+
+/// Returns the single node in [graph] with the specified Schema.org [type].
+Map<String, Object?> _nodeOfType(
+  List<Map<String, Object?>> graph,
+  String type,
+) => graph.singleWhere((node) => node['@type'] == type);
+
+/// Expects [graph] to describe the site and the page at [url],
+/// without any breadcrumb data.
+void _expectPageDataWithoutBreadcrumbs(
+  List<Map<String, Object?>> graph, {
+  required String url,
+}) {
+  expect(_nodeOfType(graph, 'WebSite')['url'], 'https://dart.dev/');
+  final webPage = _nodeOfType(graph, 'WebPage');
+  expect(webPage['url'], url);
+  expect(webPage, isNot(contains('breadcrumb')));
+  expect(graph.where((node) => node['@type'] == 'BreadcrumbList'), isEmpty);
+}
