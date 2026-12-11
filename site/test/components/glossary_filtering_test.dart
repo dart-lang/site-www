@@ -65,7 +65,9 @@ void main() {
     }
 
     testClient('shows all entries by default', (tester) {
-      tester.pumpComponent(GlossaryIndex(testGlossaryEntries));
+      tester.pumpComponent(
+        GlossaryIndex(Glossary.fromList(testGlossaryEntries)),
+      );
 
       final cards = web.document
           .getElementById('content-search-results')
@@ -76,7 +78,9 @@ void main() {
     });
 
     testClient('filters by partial term', (tester) async {
-      tester.pumpComponent(GlossaryIndex(testGlossaryEntries));
+      tester.pumpComponent(
+        GlossaryIndex(Glossary.fromList(testGlossaryEntries)),
+      );
 
       expectVisibleLength(3);
 
@@ -95,7 +99,9 @@ void main() {
     });
 
     testClient('no results on unknown query', (tester) async {
-      tester.pumpComponent(GlossaryIndex(testGlossaryEntries));
+      tester.pumpComponent(
+        GlossaryIndex(Glossary.fromList(testGlossaryEntries)),
+      );
 
       expectVisibleLength(3);
 
@@ -105,7 +111,9 @@ void main() {
     });
 
     testClient('filters by full alternate term', (tester) async {
-      tester.pumpComponent(GlossaryIndex(testGlossaryEntries));
+      tester.pumpComponent(
+        GlossaryIndex(Glossary.fromList(testGlossaryEntries)),
+      );
 
       expectVisibleLength(3);
 
