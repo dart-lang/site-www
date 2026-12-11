@@ -10,7 +10,7 @@ categories:
       Announcements about Dart tools, events, and project milestones.
     showFeatured: true
   - slug: deep-dive
-    label: Deep Dive
+    label: Deep dives
     description: >-
       Explanations of Dart architecture, implementation, and technical
       decisions.

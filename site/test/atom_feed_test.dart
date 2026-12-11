@@ -230,7 +230,7 @@ Page _page({
             },
             {
               'slug': 'deep-dive',
-              'label': 'Deep Dive',
+              'label': 'Deep dives',
               'description': 'Deep dives.',
               'showFeatured': false,
             },
