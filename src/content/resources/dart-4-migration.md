@@ -6,60 +6,51 @@ description: >-
   upcoming breaking changes and removals in Dart 4.
 ---
 
-Dart 4 is an upcoming major release focused on removing legacy APIs,
-unsupported architectures, and pre-3.0 language compatibility layers.
-Most preparation work happens today on Dart 3.14 and later,
-well before Dart 4 ships.
+Dart 4 removes legacy APIs, 32-bit IA32 support,
+and language versions earlier than 3.0.
+Use this guide on Dart 3.14 and later to audit your project
+and migrate affected code before Dart 4 ships.
 
-:::note
-**This is a living guide.**
-The Dart team updates this page as deprecations finalize in Dart 3.15
-and as Dart 4 beta becomes available.
+:::note Living guide
+The Dart team updates this page as deprecations finalize
+and implementation changes land.
 Bookmark [dart.dev/dart-4][] or
 check out the [Dart changelog][] for release-by-release updates.
+:::
 
-**Building with Flutter?**
+:::flutter-note
 This guide covers Dart language, core library, and SDK tool changes.
 For Flutter framework, engine, and platform breaking changes,
-review the [Flutter breaking changes documentation][flutter-breaking-changes].
+refer to the [Flutter breaking changes documentation][flutter-breaking-changes].
 :::
 
 [dart.dev/dart-4]: {{site.url}}/dart-4
-[Dart changelog]: /changelog
 [flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
 
-## Prepare your project today {:#how-to-prepare}
+## Prepare your project {:#how-to-prepare}
 
-Run through these checks on Dart 3.14 or later to
-audit your app or package for confirmed Dart 4 changes:
+To audit your app or package for confirmed Dart 4 changes,
+verify that you're on Dart 3.14 or later (`dart --version`)
+and run the checks that apply to your project:
 
-1.  **Check `environment.sdk` in `pubspec.yaml`:**
-    Raise any lower bound earlier than `3.0.0`,
-    and keep your upper bound at `<4.0.0` (the default for `^3.x.y`).
-    Refer to [Set SDK constraints for Dart 4][sdk-constraints]
-    and [Migrate off pre-3.0 language versions][language-version].
-1.  **Test web builds without legacy libraries:**
-    Build with `--no-deprecated-js-interop` to
-    catch `dart:html`, `dart:js`, `dart:js_util`, and `package:js` imports.
-    Refer to [Replace legacy web and JavaScript interop libraries][legacy-web].
-1.  **Analyze your code for deprecations:**
-    Run `dart analyze` to locate `dart:mirrors` imports
-    and deprecated language syntax in your package.
-    Refer to [Remove `dart:mirrors` dependencies][dart-mirrors]
-    and [Update deprecated language syntax][language-syntax].
-1.  **Audit dependencies for removed packages:**
-    Run `dart pub deps` to locate `package:dart_internal`
-    and dependencies that import `dart:mirrors`.
-    Refer to [Remove `package:dart_internal` dependencies][dart-internal]
-    and [Remove `dart:mirrors` dependencies][dart-mirrors].
-1.  **Update global CLI commands in scripts and CI:**
-    Replace `dart pub global` invocations
-    with `dart install` and `dart run <package>@`.
-    Refer to [Switch from `dart pub global`][pub-global].
-1.  **Check build and CI architectures:**
-    Move any 32-bit x86 (IA32) builds, CI runners,
-    or deployment environments to 64-bit architectures.
-    Refer to [Migrate off 32-bit IA32 targets][ia32].
+- Update your `pubspec.yaml` file to
+  [set SDK constraints][sdk-constraints] with a `3.0.0` or later
+  lower bound (keeping `<4.0.0` as the upper bound) and
+  migrate from [pre-3.0 language versions][language-version].
+- Run `dart analyze` with recommended lints enabled to find
+  [`dart:mirrors`][dart-mirrors] imports and
+  [deprecated language syntax][language-syntax].
+- If you build for the web,
+  test builds with `--no-deprecated-js-interop` to catch
+  [legacy web and JS interop libraries][legacy-web].
+- If you target the Dart VM or maintain packages,
+  run `dart pub deps` to locate
+  [`package:dart_internal`][dart-internal] and
+  dependencies that import [`dart:mirrors`][dart-mirrors].
+- If your scripts or CI pipelines invoke global CLI tools,
+  replace [`dart pub global`][pub-global] commands.
+- If you build or run on 32-bit x86 hosts,
+  move builds and CI runners off [32-bit IA32 targets][ia32].
 
 [sdk-constraints]: #sdk-constraints
 [legacy-web]: #legacy-web
@@ -71,7 +62,7 @@ audit your app or package for confirmed Dart 4 changes:
 
 ## Set SDK constraints for Dart 4 {:#sdk-constraints}
 
-Dart breaking changes fall into two categories,
+The breaking changes in Dart 4 fall into two categories,
 explained in [Language versioning][]:
 
 - **Unversioned changes** take effect as soon as
@@ -81,38 +72,27 @@ explained in [Language versioning][]:
   your package's [language version][] reaches that version.
   Pub derives your language version
   from the **lower bound** of `environment.sdk`
-  in [`pubspec.yaml`][sdk-constraints-doc].
+  in your [`pubspec.yaml` file][sdk-constraints-doc].
 
-[language version]: /language/versioning#language-version-numbers
+:::note
+In `environment.sdk`, [caret syntax][] such as `^3.12.0` is shorthand
+for `'>=3.12.0 <4.0.0'`, so it keeps your upper bound below `4.0.0`.
+Both `^2.19.0` (auto-upgraded on Dart 3) and `'>=2.19.0 <4.0.0'`
+stay on language version `2.19` and stop resolving in Dart 4.
+Unlike Dart 3, Dart 4 has no automatic `<4.0.0` upper-bound rewrite.
+:::
 
-### Understand caret (`^`) versus range (`>= ... <`) syntax {:#caret-vs-range-syntax}
-
-Since Dart 2.19, `environment.sdk` supports [caret syntax][]:
-`^3.14.0` is shorthand for `'>=3.14.0 <4.0.0'`.
-Many packages already use `^3.x.y` without
-realizing it sets an upper bound of `<4.0.0`,
-while older packages still write explicit ranges like `'>=2.19.0 <4.0.0'`.
-
-| `environment.sdk` in `pubspec.yaml` | Equivalent range | Dart 4 readiness |
-| :--- | :--- | :--- |
-| `sdk: ^3.x.y` (for example, `^3.14.0`) | `>=3.x.y <4.0.0` | **Ready today (recommended syntax).** Clears the 3.0 cutoff and safely keeps the upper bound at `<4.0.0`. |
-| `sdk: '>=3.0.0 <4.0.0'` | Same as `^3.0.0` | **Ready today.** You can simplify this to `^3.0.0`, or raise the lower bound to adopt newer Dart 3.x language features. |
-| `sdk: '>=2.19.0 <4.0.0'` | Lower bound `2.19` | **Breaks in Dart 4.** Resolving on Dart 3 doesn't opt into Dart 3 language semantics; [migrate to `^3.0.0` or later][language-version]. |
-| `sdk: '>=3.0.0 <5.0.0'` | Includes untested Dart 4 | **Don't publish yet.** Wait for Dart 4 beta guidance. |
-
-**Choosing a lower bound:**
-For apps, set the lower bound to the latest stable SDK (such as `^3.14.0`)
-so you get the latest Dart 3.x language features.
-For published packages, balance adopting newer language features against
-supporting users on older Dart 3.x releases,
-using `^3.0.0` as the floor.
-
+For apps, set your lower bound to the latest stable SDK (such as `^3.14.0`).
+For published packages, `^3.0.0` is the hard Dart 4 cutoff,
+but targeting a recent release such as `^3.12.0` gives you newer language
+features and formatting while continuing to support active users.
 For full version-constraint rules, refer to
 [SDK constraints][sdk-constraints-doc] and [Caret syntax][caret syntax].
 
+[language version]: /language/versioning#language-version-numbers
 [caret syntax]: /tools/pub/dependencies#caret-syntax
 
-### Don't set `<5.0.0` before Dart 4 beta {:#sdk-upper-bound}
+### Keep your SDK upper bound at `<4.0.0` {:#sdk-upper-bound}
 
 :::important
 **Keep your SDK upper bound at `<4.0.0` (which `^3.x.y` sets automatically).**
@@ -126,21 +106,21 @@ unversioned changes affect your package.
 The Dart team plans to
 publish official SDK upper-bound compatibility guidance ahead of Dart 4 beta.
 
-## Prepare for planned Dart 4 changes {:#planned-changes}
+## Dart 4 breaking changes {:#planned-changes}
 
-The following sections document confirmed removals and language changes
-with actionable steps you can take today.
+The following sections cover confirmed removals and language changes
+with steps you can take on Dart 3.14 and later.
 
-### Migrate off pre-3.0 language versions {:#language-version}
+### Migrate from pre-3.0 language versions {:#language-version}
 
 Dart 4 removes support for [language versions][Language versioning]
 earlier than `3.0` across pub, the analyzer, and all compilers and runtimes.
 All Dart 3.x language versions (`3.0` and later) remain supported in Dart 4.
 
-- **Scope:** Unversioned removal in Dart 4.0.
-- **Timeline:** Migrate on Dart 3.x today;
-  deprecation warnings follow in upcoming Dart 3.x releases;
-  removed in Dart 4.0.
+- **Scope:** Unversioned removal in Dart 4.
+- **Timeline:** Migrate on Dart 3.x before upgrading.
+  Deprecation warnings follow in upcoming Dart 3.x releases,
+  and support is removed in Dart 4.
 - **Tracking issue:** [`dart-lang/sdk#65203`][sdk-65203].
 
 [sdk-65203]: {{site.repo.dart.sdk}}/issues/65203
@@ -149,7 +129,7 @@ All Dart 3.x language versions (`3.0` and later) remain supported in Dart 4.
 
 In Dart 4, `dart pub get` fails to
 resolve any package with an `environment.sdk` lower bound below `3.0.0`,
-including ranges like `'>=2.19.0 <4.0.0'`.
+including ranges like `'>=2.19.0 <4.0.0'` and `^2.19.0`.
 Any library with a per-library override below `3.0` (such as `// @dart=2.19`)
 fails analysis and compilation.
 Apps that depend on pre-3.0 packages can't upgrade to Dart 4
@@ -157,32 +137,34 @@ until those dependencies publish with a `>=3.0.0` lower bound.
 
 #### Migrate your code {:#language-version-migrate}
 
-1.  Inspect `environment.sdk` in `pubspec.yaml` and
+1.  Inspect `environment.sdk` in your `pubspec.yaml` file and
     search your codebase for [library override comments][] that
-    select a `2.x` language version, such as `// @dart=2.` or `// @dart = 2.`.
-    Because the spacing in these comments varies,
-    search with the following regular expression:
+    select a `2.x` language version (such as `// @dart=2.19`).
+    To catch spacing variations around `=`,
+    search using the following regular expression:
 
     ```plaintext
     ^\s*// *@dart *= *2\.\d+
     ```
 
-    Most editors support regular expression searches,
-    such as the **Use Regular Expression** option in VS Code's Search view.
 1.  Follow the path for your current lower bound:
 
     | Current lower bound | Required path |
     | :--- | :--- |
-    | **Below `3.0.0`** (for example, `'>=2.19.0 <4.0.0'`) | Update `environment.sdk` to at least `^3.0.0`, remove `// @dart=2.x` comments, and resolve Dart 3.0 changes (such as `mixin` class modifiers, `switch` patterns, and `:` default-value syntax) using the [Dart 3 migration guide][]. Verify with [`dart analyze`][] and [`dart test`][]. (`dart migrate` rejects packages below `3.0.0`.) |
-    | **`3.0.0` or later** (for example, `^3.0.0` or `^3.14.0`) | Your package already clears the Dart 4 cutoff. To adopt newer Dart 3.x language versions incrementally on Dart 3.14+, run [`dart migrate --dry-run`][`dart migrate`] to preview changes, then `dart migrate --apply`. |
+    | **Below `3.0.0`** (for example, `'>=2.19.0 <4.0.0'`) | Update `environment.sdk` to at least `^3.0.0` (or `^3.12.0` for newer features), remove `// @dart=2.x` comments, and follow the [Dart 3 migration guide][]. Verify with [`dart analyze`][] and [`dart test`][]. (`dart migrate` rejects packages below `3.0.0`.) |
+    | **`3.0.0` or later** (for example, `^3.0.0` or `^3.12.0`) | Your package clears the Dart 4 cutoff. To adopt newer Dart 3.x language versions on Dart 3.14 and later, preview changes with [`dart migrate --dry-run`][`dart migrate`], then run `dart migrate --apply`. |
 
     :::note
     `dart migrate` doesn't yet support [Pub workspaces][]
     (tracked in [`dart-lang/sdk#65176`][sdk-65176]).
-    In a workspace, update each member's `pubspec.yaml` and
+    In a workspace, update each member's `pubspec.yaml` file and
     run [`dart fix --apply`][`dart fix`] and [`dart analyze`][]
     across the workspace.
     :::
+
+1.  To check whether any of your dependencies still target pre-3.0 SDKs,
+    run [`dart pub outdated`][] and upgrade outdated packages,
+    or open an issue on unmaintained packages that block your upgrade.
 
 [library override comments]: /language/versioning#library-override
 [Dart 3 migration guide]: /resources/dart-3-migration
@@ -190,14 +172,25 @@ until those dependencies publish with a `>=3.0.0` lower bound.
 [`dart test`]: /tools/dart-test
 [`dart migrate`]: /tools/dart-migrate
 [Pub workspaces]: /tools/pub/workspaces
+[`dart pub outdated`]: /tools/pub/cmd/pub-outdated
 [sdk-65176]: {{site.repo.dart.sdk}}/issues/65176
 
 ### Replace legacy web and JavaScript interop libraries {:#legacy-web}
 
-Dart 4 removes the following legacy browser and JavaScript interop libraries:
+Dart 4 removes the legacy browser and JavaScript interop libraries.
+
+- **Scope:** Unversioned removal in Dart 4 (rejected by default in Dart 3.15).
+- **Timeline:**
+  - **Dart 3.14:** Check for legacy imports using `--no-deprecated-js-interop`.
+  - **Dart 3.15 and later:** Legacy imports fail by default.
+    Temporarily re-enable them using `--deprecated-js-interop`.
+  - **Dart 4:** Legacy libraries and the flag are removed.
+- **Tracking issues:** [`dart-lang/sdk#63919`][sdk-63919]
+  and [`dart-lang/sdk#64523`][sdk-64523].
+
+The removed libraries are:
 
 - `dart:html`
-- `dart:html_common`
 - `dart:indexed_db`
 - `dart:js`
 - `dart:js_util`
@@ -206,14 +199,6 @@ Dart 4 removes the following legacy browser and JavaScript interop libraries:
 - `dart:web_gl`
 - `package:js`
 
-- **Scope:** Unversioned removal in Dart 4.0; rejected by default in Dart 3.15.
-- **Timeline:** `--no-deprecated-js-interop` testing flag shipped in Dart 3.14;
-  rejected by default in Dart 3.15
-  (temporary opt-in with `--deprecated-js-interop`);
-  libraries and flag removed in Dart 4.0.
-- **Tracking issues:** [`dart-lang/sdk#63919`][sdk-63919]
-  and [`dart-lang/sdk#64523`][sdk-64523].
-
 [sdk-63919]: {{site.repo.dart.sdk}}/issues/63919
 [sdk-64523]: {{site.repo.dart.sdk}}/issues/64523
 
@@ -221,7 +206,7 @@ Dart 4 removes the following legacy browser and JavaScript interop libraries:
 
 Web builds fail with compile-time errors when
 your code or a transitive dependency imports a legacy web library
-(unless you pass the temporary `--deprecated-js-interop` opt-in on Dart 3.15).
+(unless you pass the temporary `--deprecated-js-interop` flag on Dart 3.15).
 These libraries also don't compile to [WebAssembly][].
 
 #### Migrate your code {:#legacy-web-migrate}
@@ -245,7 +230,11 @@ These libraries also don't compile to [WebAssembly][].
     and `dart:web_gl` imports with [`package:web`][].
 1.  Replace `dart:js`, `dart:js_util`, and `package:js` usages
     with static [`dart:js_interop`][].
-    Review [Past JS interop][] for migration mappings.
+    For migration mappings, refer to [Past JS interop][].
+1.  Update conditional imports that check `dart.library.html` or
+    `dart.library.js` to check `dart.library.js_interop` instead.
+    Under `--no-deprecated-js-interop` and WebAssembly,
+    legacy `dart.library.*` conditions evaluate to `false`.
 
 Migrating to `package:web` and `dart:js_interop` also
 enables [WebAssembly compilation][WebAssembly] for your web apps and packages.
@@ -261,26 +250,26 @@ Dart 4 removes the experimental `dart:mirrors` core library from the SDK.
 `dart:mirrors` is incompatible with ahead-of-time tree shaking and
 isn't supported on web, WebAssembly, or Flutter targets.
 
-- **Scope:** Unversioned removal in Dart 4.0.
-- **Timeline:** Annotated `@deprecated` in Dart 3.14; removed in Dart 4.0.
+- **Scope:** Unversioned removal in Dart 4.
+- **Timeline:** Annotated `@deprecated` in Dart 3.14.
+  Removed in Dart 4.
 - **Tracking issue:** [`dart-lang/sdk#44489`][sdk-44489].
 
 [sdk-44489]: {{site.repo.dart.sdk}}/issues/44489
 
 #### Symptom {:#dart-mirrors-symptom}
 
-Importing `dart:mirrors` emits `deprecated_member_use` warnings on Dart 3.14+
-and fails with a compile-time error in Dart 4.0.
+Importing `dart:mirrors` emits `deprecated_member_use` warnings
+on Dart 3.14 and later,
+and fails with a compile-time error in Dart 4.
 
 #### Migrate your code {:#dart-mirrors-migrate}
 
-1.  Run `dart analyze` and `dart pub deps` to
-    locate both direct imports and transitive dependencies
-    (including dev and test packages such as
-    `test_reflective_loader`, `grinder`, and `gcloud`)
-    that import `dart:mirrors`.
+1.  To locate direct imports and transitive dependencies
+    that use `dart:mirrors`,
+    run `dart analyze` and `dart pub deps`.
 1.  Remove or replace dependencies that import `dart:mirrors`:
-    - **Direct dependencies:**
+    - **Direct dependencies.**
       Upgrade to a mirror-free release, remove the package, or migrate to
       a replacement.
       For `test_reflective_loader`, switch to standard `package:test`
@@ -288,51 +277,45 @@ and fails with a compile-time error in Dart 4.0.
       For other packages (such as `grinder` or `gcloud`), check for an
       updated release or mirror-free alternative, or file an issue with
       the package maintainer.
-    - **Transitive dependencies:**
+    - **Transitive dependencies.**
       Use `dart pub deps` to identify which direct dependency pulls in the
       package, upgrade that direct dependency, or open an issue on its
       repository.
 1.  Replace your own runtime reflection with static or standard-library
     alternatives:
-    - **Package or script URI lookups:**
+    - **Package or script URI lookups.**
       Use `Isolate.resolvePackageUriSync` from `dart:isolate` or
       `Platform.script` from `dart:io`.
-    - **Static code inspection in tests and tools:** Use `package:analyzer`
-      to inspect ASTs and resolved elements at analysis time.
-    - **Enums, dispatch, and test registration:**
+    - **Static code inspection in tests and tools.**
+      Use `package:analyzer` to inspect abstract syntax trees
+      and resolved elements at analysis time.
+    - **Enums, dispatch, and test registration.**
       Use `Enum.values`, `Enum.byName`, exhaustive `switch` expressions,
       and standard `package:test` `group()` and `test()` calls.
-    - **Code generation:**
+    - **Code generation.**
       Use [`build_runner`][] and `package:source_gen` for
       JSON encoding, dependency injection, and boilerplate generation.
-    - **Pre-generated reflection:**
+    - **Pre-generated reflection.**
       If your workload requires reflection-like APIs,
       evaluate `package:reflectable`.
 
 [`build_runner`]: /tools/build_runner
 
-### Switch from `dart pub global` to `dart install` and `dart run` {:#pub-global}
+### Replace `dart pub global` commands {:#pub-global}
 
 Dart 4 discontinues the `dart pub global` commands
 (`activate`, `run`, `list`, and `deactivate`)
 in favor of top-level `dart` commands
 for installing and running CLI executables.
-
-- **Scope:** Unversioned CLI removal in Dart 4.0.
-- **Timeline:** Replacements shipped in Dart 3.x
-  (`dart install` in 3.10+, `dart run <package>@` in 3.12+);
-  deprecation warnings planned for Dart 3.15;
-  discontinued in Dart 4.0.
-- **Tracking issue:** [`dart-lang/sdk#64955`][sdk-64955].
-
-[sdk-64955]: {{site.repo.dart.sdk}}/issues/64955
-
-#### Symptom {:#pub-global-symptom}
-
-In Dart 4.0, `dart pub global` subcommands exit with an error
+In Dart 4, `dart pub global` subcommands exit with an error
 directing you to `dart install` or `dart run <package>@`.
 
-#### Migrate your workflow {:#pub-global-migrate}
+- **Scope:** Unversioned CLI removal in Dart 4.
+- **Timeline:** Replacements shipped in Dart 3.x
+  (`dart install` in 3.10 and later, `dart run <package>@` in 3.12 and later).
+  Deprecation warnings follow in an upcoming Dart 3.x release,
+  and the commands are discontinued in Dart 4.
+- **Tracking issue:** [`dart-lang/sdk#64955`][sdk-64955].
 
 Replace `dart pub global` invocations in
 developer docs, shell scripts, and CI pipelines
@@ -341,7 +324,7 @@ with their modern equivalents:
 | Legacy command | Modern replacement |
 | :--- | :--- |
 | `dart pub global activate <package>` | [`dart install <package>`][`dart install`] |
-| `dart pub global run <package>[:<exe>]` | [`dart run <package>[:<exe>]@`][dart-run] |
+| `dart pub global run <package>[:<executable>]` | [`dart run <package>[:<executable>]@`][dart-run] |
 | `dart pub global list` | [`dart installed`][] |
 | `dart pub global deactivate <package>` | [`dart uninstall <package>`][`dart uninstall`] |
 
@@ -355,44 +338,41 @@ Despite their names, `flutter install` and `flutter run` aren't replacements:
 they install and run a Flutter app on a connected device.
 :::
 
+[sdk-64955]: {{site.repo.dart.sdk}}/issues/64955
 [`dart install`]: /tools/dart-install
-[dart-run]: /tools/dart-run
+[dart-run]: /tools/dart-run#run-an-executable-from-a-remote-package
 [`dart installed`]: /tools/dart-install#dart-installed
 [`dart uninstall`]: /tools/dart-install#dart-uninstall
 [Add installed tools to your PATH]: /tools/dart-install#add-installed-tools-to-your-path
 
 ### Remove `package:dart_internal` dependencies {:#dart-internal}
 
-`package:dart_internal` is discontinued and won't support Dart 4.0.
-Remove any direct or transitive dependency before upgrading.
-
-- **Scope:** Unversioned removal in Dart 4.0.
-- **Timeline:** Discontinued during Dart 3.x; support removed in Dart 4.0.
-- **Tracking issue:** [`dart-lang/language#4744`][language-4744].
-
-[language-4744]: {{site.repo.dart.lang}}/issues/4744
-
-#### Symptom {:#dart-internal-symptom}
-
+`package:dart_internal` is discontinued and won't support Dart 4.
 Packages with direct or transitive dependencies on `package:dart_internal`
 (for example, through legacy `package:observable`)
-fail dependency resolution on Dart 4.0.
+fail dependency resolution on Dart 4.
 
-#### Migrate your code {:#dart-internal-migrate}
+- **Scope:** Unversioned removal in Dart 4.
+- **Timeline:** Discontinued during Dart 3.x.
+  Support is removed in Dart 4.
+- **Tracking issue:** [`dart-lang/language#4744`][language-4744].
 
-1.  Run `dart pub deps` to
-    determine whether your project depends on `dart_internal`
-    directly or transitively.
+To remove `package:dart_internal`:
+
+1.  To check whether your project depends on `dart_internal`
+    directly or transitively, run `dart pub deps`.
 1.  Remove the dependency or migrate away from packages
     that still require `dart_internal`,
     then run `dart pub upgrade` and `dart test`.
 
+[language-4744]: {{site.repo.dart.lang}}/issues/4744
+
 ### Update deprecated language syntax {:#language-syntax}
 
 Two legacy syntax forms become compile-time errors
-in Dart 3.15 and Dart 4.0.
+in Dart 3.15 and Dart 4.
 Both changes are language-versioned,
-so you can clean them up today before bumping your language version.
+so you can clean them up before bumping your language version.
 
 #### Multiple `show` or `hide` combinators on one directive {:#show-hide-combinators}
 
@@ -422,10 +402,10 @@ import 'package:collection/collection.dart' show ListEquality;
 - **Tracking issues:** [`dart-lang/language#2901`][language-2901] and
   [`dart-lang/language#2517`][language-2517].
 
-Dart 4.0 removes legacy inline function-parameter syntax
+Dart 4 removes legacy inline function-parameter syntax
 (`void f(bool callback(int x))`) and
 old-style function `typedef` syntax (`typedef void Handler(int x);`).
-Migrate both forms to modern generic function type syntax today:
+Migrate both forms to modern generic function type syntax:
 
 ```dart
 // Before:
@@ -437,10 +417,13 @@ typedef Handler = void Function(int value);
 void register(bool Function(int value) predicate) {}
 ```
 
-You can detect and auto-fix both patterns on Dart 3.x today by
-enabling [`prefer_generic_function_type_aliases`][] and
-[`use_function_type_syntax_for_parameters`][] in `analysis_options.yaml`
-and running [`dart fix --apply`][`dart fix`]:
+To detect and auto-fix both patterns on Dart 3.x,
+enable [`prefer_generic_function_type_aliases`][] and
+[`use_function_type_syntax_for_parameters`][]
+in your `analysis_options.yaml` file
+(both are included in `package:lints/recommended.yaml`
+and `package:flutter_lints`),
+then run [`dart fix --apply`][`dart fix`]:
 
 ```console
 $ dart fix --apply --code=prefer_generic_function_type_aliases,use_function_type_syntax_for_parameters
@@ -451,29 +434,31 @@ $ dart fix --apply --code=prefer_generic_function_type_aliases,use_function_type
 [`prefer_generic_function_type_aliases`]: /tools/linter-rules/prefer_generic_function_type_aliases
 [`use_function_type_syntax_for_parameters`]: /tools/linter-rules/use_function_type_syntax_for_parameters
 
-### Migrate off 32-bit IA32 targets {:#ia32}
+### Migrate from 32-bit IA32 targets {:#ia32}
 
-Dart 4.0 removes all remaining support for 32-bit x86 (IA32) on the Dart VM.
-Prebuilt IA32 SDK downloads are already discontinued on `dart.dev`.
-
-- **Scope:** Unversioned VM removal in Dart 4.0.
-- **Timeline:** SDK downloads already discontinued on `dart.dev`;
-  remaining VM support removed in Dart 4.0.
-- **Tracking issue:** [`dart-lang/sdk#59698`][sdk-59698].
-
-[sdk-59698]: {{site.repo.dart.sdk}}/issues/59698
-
-#### Symptom {:#ia32-symptom}
-
-Building or running the Dart 4.0 VM on 32-bit x86 (IA32) hosts or toolchains
+Dart 4 removes all remaining support for 32-bit x86 (IA32) on the Dart VM.
+Prebuilt IA32 SDK downloads are already discontinued on `dart.dev`,
+and building or running the Dart 4 VM on 32-bit x86 hosts or toolchains
 isn't supported.
 
-#### Migrate your builds {:#ia32-migrate}
+- **Scope:** Unversioned VM removal in Dart 4.
+- **Timeline:** SDK downloads are already discontinued on `dart.dev`.
+  Remaining VM support is removed in Dart 4.
+- **Tracking issue:** [`dart-lang/sdk#59698`][sdk-59698].
 
 Move any remaining 32-bit x86 builds, CI runners, or deployment environments
 to 64-bit architectures (x64 or ARM64).
 
+[sdk-59698]: {{site.repo.dart.sdk}}/issues/59698
 
+## Stay up to date
+
+To follow upcoming Dart 4 changes or report migration blockers,
+check out the [Dart changelog][] or
+open an issue in the [Dart SDK repository][dart-sdk-issues].
+
+[Dart changelog]: /changelog
+[dart-sdk-issues]: {{site.repo.dart.sdk}}/issues
 [language-version]: #language-version
 [Language versioning]: /language/versioning
 [sdk-constraints-doc]: /tools/pub/pubspec#sdk-constraints
