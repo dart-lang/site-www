@@ -10,14 +10,10 @@ import 'package:dart_dev_site/src/archive/archive_table.dart'
     deferred as _archive_table;
 import 'package:dart_dev_site/src/components/common/client/page_header_options.dart'
     deferred as _page_header_options;
-import 'package:dart_dev_site/src/components/layout/site_switcher.dart'
-    deferred as _layout_site_switcher;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters.dart'
     deferred as _changelog_filters;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters_sidebar.dart'
     deferred as _changelog_filters_sidebar;
-import 'package:dart_dev_site/src/components/pages/glossary_search_section.dart'
-    deferred as _glossary_search_section;
 import 'package:dart_dev_site/src/components/pages/lint_filter_search_section.dart'
     deferred as _lint_filter_search_section;
 import 'package:site_shared/components/blog/client/blog_categories.dart'
@@ -30,6 +26,8 @@ import 'package:site_shared/components/common/client/expandable.dart'
     deferred as _expandable;
 import 'package:site_shared/components/common/client/feedback.dart'
     deferred as _feedback;
+import 'package:site_shared/components/common/client/glossary_search_section.dart'
+    deferred as _glossary_search_section;
 import 'package:site_shared/components/common/client/on_this_page_button.dart'
     deferred as _on_this_page_button;
 import 'package:site_shared/components/common/client/simple_tooltip.dart'
@@ -84,10 +82,6 @@ ClientOptions get defaultClientOptions => ClientOptions(
       ),
       loader: _page_header_options.loadLibrary,
     ),
-    'layout/site_switcher': ClientLoader(
-      (p) => _layout_site_switcher.SiteSwitcher(),
-      loader: _layout_site_switcher.loadLibrary,
-    ),
     'changelog_filters': ClientLoader(
       (p) => _changelog_filters.ChangelogFilters(),
       loader: _changelog_filters.loadLibrary,
@@ -95,10 +89,6 @@ ClientOptions get defaultClientOptions => ClientOptions(
     'changelog_filters_sidebar': ClientLoader(
       (p) => _changelog_filters_sidebar.ChangelogFiltersSidebar(),
       loader: _changelog_filters_sidebar.loadLibrary,
-    ),
-    'glossary_search_section': ClientLoader(
-      (p) => _glossary_search_section.GlossarySearchSection(),
-      loader: _glossary_search_section.loadLibrary,
     ),
     'lint_filter_search_section': ClientLoader(
       (p) => _lint_filter_search_section.LintFilterSearchSection(),
@@ -139,6 +129,10 @@ ClientOptions get defaultClientOptions => ClientOptions(
     'site_shared:feedback': ClientLoader(
       (p) => _feedback.FeedbackComponent(issueUrl: p.get<String>('issueUrl')),
       loader: _feedback.loadLibrary,
+    ),
+    'site_shared:glossary_search_section': ClientLoader(
+      (p) => _glossary_search_section.GlossarySearchSection(),
+      loader: _glossary_search_section.loadLibrary,
     ),
     'site_shared:on_this_page_button': ClientLoader(
       (p) => _on_this_page_button.OnThisPageButton(),

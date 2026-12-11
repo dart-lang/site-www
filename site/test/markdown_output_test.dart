@@ -78,10 +78,7 @@ void main() {
         content: 'Plain Markdown body.',
         loader: _filesystemLoader,
       );
-      expect(
-        canonicalMarkdownOutput.renderChangelogMarkdown(standardPage),
-        isNull,
-      );
+      expect(renderChangelogMarkdown(standardPage), isNull);
 
       final changelogPage = _page(
         path: 'changelog.md',
@@ -100,15 +97,14 @@ void main() {
           },
         ],
       );
-      final rendered = canonicalMarkdownOutput.renderChangelogMarkdown(
-        changelogPage,
-      );
+      final header = createMarkdownHeader(changelogPage);
+      final body = renderChangelogMarkdown(changelogPage);
 
-      expect(rendered, isNotNull);
-      expect(rendered, contains('# Changelog'));
-      expect(rendered, contains('> Recent changes in Dart.'));
-      expect(rendered, contains('Added `dart migrate`.'));
-      expect(rendered, isNot(contains('<ChangelogIndex')));
+      expect(body, isNotNull);
+      expect(header, contains('# Changelog'));
+      expect(header, contains('> Recent changes in Dart.'));
+      expect(body, contains('Added `dart migrate`.'));
+      expect(body, isNot(contains('<ChangelogIndex')));
     });
   });
 }

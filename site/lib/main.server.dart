@@ -19,16 +19,15 @@ import 'package:site_shared/components/tutorial/stepper.dart';
 import 'package:site_shared/components/tutorial/summary_card.dart';
 import 'package:site_shared/components/tutorial/tutorial_outline.dart';
 import 'package:site_shared/markdown.dart';
-import 'package:site_shared/page_extensions.dart' hide CodeBlockProcessor;
+import 'package:site_shared/page_extensions.dart';
+import 'package:site_shared/seo.dart';
+import 'package:site_shared/templating.dart';
 
 import 'main.server.options.dart'; // Generated. Do not remove or edit.
 import 'src/archive/archive_table.dart';
 import 'src/components/common/dash_image.dart';
 import 'src/components/common/github_embed.dart';
 import 'src/components/pages/changelog/changelog_index.dart';
-import 'src/extensions/code_block_processor.dart';
-import 'src/extensions/glossary_link_processor.dart';
-import 'src/extensions/tutorial_navigation.dart';
 import 'src/layouts/blog_layout.dart';
 import 'src/layouts/doc_layout.dart';
 import 'src/layouts/homepage_layout.dart';
@@ -39,8 +38,6 @@ import 'src/pages/custom_pages.dart';
 import 'src/pages/diagnostic_index.dart';
 import 'src/pages/lint_index.dart';
 import 'src/pages/markdown.dart';
-import 'src/pages/robots_txt.dart';
-import 'src/templating/dash_template_engine.dart';
 import 'src/util.dart';
 
 /// The root of the directory where site Markdown content is stored.
@@ -82,9 +79,14 @@ void main() {
       const HeaderExtractorExtension(),
       const HeaderWrapperExtension(),
       const TableWrapperExtension(),
-      const CodeBlockProcessor(),
+      const CodeBlockProcessor(defaultTitle: 'Runnable Dart example'),
       const GlossaryLinkProcessor(),
-      const TutorialNavigationExtension(),
+      const TutorialNavigationExtension(
+        pathPrefix: 'learn/tutorial/',
+        nextKey: 'nextpage',
+        prevKey: 'prevpage',
+        urlKey: 'url',
+      ),
       assetManager.pageExtension,
     ],
     components: [

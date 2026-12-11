@@ -12,13 +12,6 @@ body.glossary-page main {
     &:not(.expanded) {
       min-height: 8rem;
 
-      .initial-content {
-        // Only show the first paragraph if collapsed.
-        > :not(:first-child) {
-          display: none;
-        }
-      }
-
       .expandable-content {
         display: none;
       }

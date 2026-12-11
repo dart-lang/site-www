@@ -8,14 +8,10 @@ import 'package:jaspr/server.dart';
 import 'package:dart_dev_site/src/archive/archive_table.dart' as _archive_table;
 import 'package:dart_dev_site/src/components/common/client/page_header_options.dart'
     as _page_header_options;
-import 'package:dart_dev_site/src/components/layout/site_switcher.dart'
-    as _layout_site_switcher;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters.dart'
     as _changelog_filters;
 import 'package:dart_dev_site/src/components/pages/changelog/changelog_filters_sidebar.dart'
     as _changelog_filters_sidebar;
-import 'package:dart_dev_site/src/components/pages/glossary_search_section.dart'
-    as _glossary_search_section;
 import 'package:dart_dev_site/src/components/pages/lint_filter_search_section.dart'
     as _lint_filter_search_section;
 import 'package:jaspr_content/components/file_tree.dart' as _file_tree;
@@ -30,6 +26,8 @@ import 'package:site_shared/components/common/client/expandable.dart'
     as _expandable;
 import 'package:site_shared/components/common/client/feedback.dart'
     as _feedback;
+import 'package:site_shared/components/common/client/glossary_search_section.dart'
+    as _glossary_search_section;
 import 'package:site_shared/components/common/client/on_this_page_button.dart'
     as _on_this_page_button;
 import 'package:site_shared/components/common/client/simple_tooltip.dart'
@@ -75,19 +73,11 @@ ServerOptions get defaultServerOptions => ServerOptions(
           'page_header_options',
           params: __page_header_optionsPageHeaderOptions,
         ),
-    _layout_site_switcher.SiteSwitcher:
-        ClientTarget<_layout_site_switcher.SiteSwitcher>(
-          'layout/site_switcher',
-        ),
     _changelog_filters.ChangelogFilters:
         ClientTarget<_changelog_filters.ChangelogFilters>('changelog_filters'),
     _changelog_filters_sidebar.ChangelogFiltersSidebar:
         ClientTarget<_changelog_filters_sidebar.ChangelogFiltersSidebar>(
           'changelog_filters_sidebar',
-        ),
-    _glossary_search_section.GlossarySearchSection:
-        ClientTarget<_glossary_search_section.GlossarySearchSection>(
-          'glossary_search_section',
         ),
     _lint_filter_search_section.LintFilterSearchSection:
         ClientTarget<_lint_filter_search_section.LintFilterSearchSection>(
@@ -115,6 +105,10 @@ ServerOptions get defaultServerOptions => ServerOptions(
       'site_shared:feedback',
       params: __feedbackFeedbackComponent,
     ),
+    _glossary_search_section.GlossarySearchSection:
+        ClientTarget<_glossary_search_section.GlossarySearchSection>(
+          'site_shared:glossary_search_section',
+        ),
     _on_this_page_button.OnThisPageButton:
         ClientTarget<_on_this_page_button.OnThisPageButton>(
           'site_shared:on_this_page_button',
@@ -164,13 +158,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
 Map<String, Object?> __archive_tableArchiveTable(
   _archive_table.ArchiveTable c,
 ) => {'channel': c.channel};
-Map<String, Object?> __blog_categoriesBlogCategories(
-  _blog_categories.BlogCategories c,
-) => {'categories': c.categories.map((i) => i.toMap()).toList()};
-Map<String, Object?> __share_buttonShareButton(_share_button.ShareButton c) => {
-  'url': c.url,
-  'title': c.title,
-};
 Map<String, Object?> __page_header_optionsPageHeaderOptions(
   _page_header_options.PageHeaderOptions c,
 ) => {
@@ -178,6 +165,13 @@ Map<String, Object?> __page_header_optionsPageHeaderOptions(
   'markdownUrl': c.markdownUrl,
   'sourceUrl': c.sourceUrl,
   'issueUrl': c.issueUrl,
+};
+Map<String, Object?> __blog_categoriesBlogCategories(
+  _blog_categories.BlogCategories c,
+) => {'categories': c.categories.map((i) => i.toMap()).toList()};
+Map<String, Object?> __share_buttonShareButton(_share_button.ShareButton c) => {
+  'url': c.url,
+  'title': c.title,
 };
 Map<String, Object?> __collapse_buttonCollapseButton(
   _collapse_button.CollapseButton c,
