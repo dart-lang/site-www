@@ -50,7 +50,7 @@ and run the checks that apply to your project:
 - If your scripts or CI pipelines invoke global CLI tools,
   replace [`dart pub global`][pub-global] commands.
 - If you build or run on 32-bit x86 hosts,
-  move builds and CI runners off [32-bit IA32 targets][ia32].
+  migrate builds and CI runners from [32-bit IA32 targets][ia32].
 
 [sdk-constraints]: #sdk-constraints
 [legacy-web]: #legacy-web
@@ -67,11 +67,11 @@ explained in [Language versioning][]:
 
 - **Unversioned changes** take effect as soon as
   you run on the SDK version that introduces the change,
-  regardless of your `pubspec.yaml` constraint.
+  regardless of the constraint in your `pubspec.yaml` file.
 - **Language-versioned changes** take effect only when
   your package's [language version][] reaches that version.
   Pub derives your language version
-  from the **lower bound** of `environment.sdk`
+  from the lower bound of `environment.sdk`
   in your [`pubspec.yaml` file][sdk-constraints-doc].
 
 :::note
@@ -95,7 +95,7 @@ For full version-constraint rules, refer to
 ### Keep your SDK upper bound at `<4.0.0` {:#sdk-upper-bound}
 
 :::important
-**Keep your SDK upper bound at `<4.0.0` (which `^3.x.y` sets automatically).**
+Keep your SDK upper bound at `<4.0.0` (which `^3.x.y` sets automatically).
 Don't publish packages with `<5.0.0` ahead of Dart 4 beta.
 :::
 
@@ -188,7 +188,7 @@ Dart 4 removes the legacy browser and JavaScript interop libraries.
 - **Tracking issues:** [`dart-lang/sdk#63919`][sdk-63919]
   and [`dart-lang/sdk#64523`][sdk-64523].
 
-The removed libraries are:
+Dart 4 removes the following libraries:
 
 - `dart:html`
 - `dart:indexed_db`
@@ -211,7 +211,8 @@ These libraries also don't compile to [WebAssembly][].
 
 #### Migrate your code {:#legacy-web-migrate}
 
-1.  Run your web build on Dart 3.14 with legacy web libraries disabled:
+1.  To test your web build without legacy web libraries
+    on Dart 3.14 and later, run:
 
     ```console
     $ dart compile js --no-deprecated-js-interop web/main.dart
