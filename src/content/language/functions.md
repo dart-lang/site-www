@@ -1,11 +1,11 @@
 ---
 title: Functions
 description: Everything about functions in Dart.
-prevpage:
-  url: /language/error-handling
+prev:
+  path: /language/error-handling
   title: Error handling
-nextpage:
-  url: /language/metadata
+next:
+  path: /language/metadata
   title: Metadata
 ---
 

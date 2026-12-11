@@ -1,11 +1,11 @@
 ---
 title: dart:core
 description: Learn about the major features in Dart's dart:core library.
-prevpage:
-  url: /libraries
+prev:
+  path: /libraries
   title: Core libraries
-nextpage:
-  url: /libraries/dart-async
+next:
+  path: /libraries/dart-async
   title: dart:async
 ---
 

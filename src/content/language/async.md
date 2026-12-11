@@ -2,11 +2,11 @@
 title: Asynchronous programming
 description: Information on writing asynchronous code in Dart.
 shortTitle: Async programming
-prevpage:
-  url: /language/concurrency
+prev:
+  path: /language/concurrency
   title: Concurrency
-nextpage:
-  url: /language/isolates
+next:
+  path: /language/isolates
   title: Isolates
 ---
 

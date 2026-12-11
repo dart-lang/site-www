@@ -3,11 +3,11 @@ title: Class modifiers for API maintainers
 description: >-
  How to use the class modifiers added in Dart 3.0
  to make your package's API more robust and maintainable.
-prevpage:
-  url: /language/class-modifiers
+prev:
+  path: /language/class-modifiers
   title: Class modifiers
-nextpage:
-  url: /language/modifier-reference
+next:
+  path: /language/modifier-reference
   title: Class modifiers reference
 ---
 

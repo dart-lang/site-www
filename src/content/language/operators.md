@@ -1,11 +1,11 @@
 ---
 title: Operators
 description: Learn about the operators Dart supports.
-prevpage:
-  url: /language/variables
+prev:
+  path: /language/variables
   title: Variables
-nextpage:
-  url: /language/comments
+next:
+  path: /language/comments
   title: Comments
 ---
 

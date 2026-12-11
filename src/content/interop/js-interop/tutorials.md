@@ -2,11 +2,11 @@
 title: JS interop tutorials
 breadcrumb: Tutorials
 description: Tutorials for common JavaScript interop use cases in Dart.
-prevpage:
-  url: /interop/js-interop/js-types
+prev:
+  path: /interop/js-interop/js-types
   title: JS types
-nextpage:
-  url: /interop/js-interop/past-js-interop
+next:
+  path: /interop/js-interop/past-js-interop
   title: Past JS interop
 ---
 

@@ -2,8 +2,8 @@
 title: "Effective Dart: Design"
 breadcrumb: Design
 description: Design consistent, usable libraries.
-prevpage:
-  url: /effective-dart/usage
+prev:
+  path: /effective-dart/usage
   title: Usage
 ---
 <?code-excerpt replace="/([A-Z]\w*)\d\b/$1/g"?>

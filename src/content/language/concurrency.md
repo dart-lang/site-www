@@ -4,11 +4,11 @@ description: >-
   Use isolates to enable parallel code execution on multiple processor cores.
 shortTitle: Concurrency
 lastVerified: 2023-12-14
-prevpage:
-  url: /language/modifier-reference
+prev:
+  path: /language/modifier-reference
   title: Class modifiers reference
-nextpage:
-  url: /language/async
+next:
+  path: /language/async
   title: Async
 ---
 

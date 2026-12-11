@@ -2,11 +2,11 @@
 title: "Effective Dart: Usage"
 breadcrumb: Usage
 description: Guidelines for using language features to write maintainable code.
-nextpage:
-  url: /effective-dart/design
+next:
+  path: /effective-dart/design
   title: Design
-prevpage:
-  url: /effective-dart/documentation
+prev:
+  path: /effective-dart/documentation
   title: Documentation
 ---
 <?code-excerpt plaster="none"?>

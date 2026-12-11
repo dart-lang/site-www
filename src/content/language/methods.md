@@ -1,11 +1,11 @@
 ---
 title: Methods
 description: Learn about methods in Dart.
-prevpage:
-  url: /language/primary-constructors
+prev:
+  path: /language/primary-constructors
   title: Primary constructors
-nextpage:
-  url: /language/extend
+next:
+  path: /language/extend
   title: Extend a class
 ---
 

@@ -2,8 +2,8 @@
 title: JavaScript interoperability
 shortTitle: JS interop
 description: Integrate JavaScript code into your Dart web app.
-nextpage:
-  url: /interop/js-interop/usage
+next:
+  path: /interop/js-interop/usage
   title: Usage
 ---
 

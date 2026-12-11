@@ -2,11 +2,11 @@
 title: The Dart type system
 shortTitle: Type system
 description: Why and how to write sound Dart code.
-prevpage:
-  url: /language/typedefs
+prev:
+  path: /language/typedefs
   title: Typedefs
-nextpage:
-  url: /language/patterns
+next:
+  path: /language/patterns
   title: Patterns
 ---
 <?code-excerpt replace="/ *\/\/\s+ignore_for_file:[^\n]+\n//g; /([A-Z]\w*)\d\b/$1/g; /\b(main)\d\b/$1/g; /(^|\n) *\/\/\s+ignore:[^\n]+\n/$1/g; /(\n[^\n]+) *\/\/\s+ignore:[^\n]+\n/$1\n/g"?>

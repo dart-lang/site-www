@@ -1,11 +1,11 @@
 ---
 title: Branches 
 description: Learn how to use branches to control the flow of your Dart code.
-prevpage:
-  url: /language/loops
+prev:
+  path: /language/loops
   title: Loops
-nextpage:
-  url: /language/error-handling
+next:
+  path: /language/error-handling
   title: Error handling
 ---
 

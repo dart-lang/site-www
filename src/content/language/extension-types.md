@@ -1,11 +1,11 @@
 ---
 title: Extension types
 description: Learn how to write a static-only interface for an existing type.
-prevpage:
-  url: /language/extension-methods
+prev:
+  path: /language/extension-methods
   title: Extension methods
-nextpage:
-  url: /language/callable-objects
+next:
+  path: /language/callable-objects
   title: Callable objects
 ---
 

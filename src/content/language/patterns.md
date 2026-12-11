@@ -1,11 +1,11 @@
 ---
 title: Patterns
 description: Summary of patterns in Dart.
-prevpage:
-  url: /language/type-system
+prev:
+  path: /language/type-system
   title: Type system
-nextpage:
-  url: /language/pattern-types
+next:
+  path: /language/pattern-types
   title: Pattern types
 ---
 
