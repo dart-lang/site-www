@@ -12,8 +12,8 @@ categories:
   - slug: deep-dive
     label: Deep dives
     description: >-
-      Explanations of Dart architecture, implementation, and technical
-      decisions.
+      Explanations of Dart architecture, implementation, and
+      technical decisions.
     showFeatured: false
   - slug: other
     label: Other
