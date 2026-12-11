@@ -66,8 +66,8 @@ Beyond these conventions, you must follow these requirements:
   can be found and accessed in the future.
 
 * Choose a version number that adheres to [Semantic Versioning (SemVer)][semver].
-  To understand what API changes require a major, minor, or patch bump,
-  consult the [SemVer compatibility rules][semver-rules] guide.
+  To learn which API changes require a major, minor, or patch bump,
+  refer to [SemVer compatibility and breaking changes][semver-rules].
 
 * Own a [Google Account][]. Pub uses a Google account to manage package
   upload permissions. Your Google Account can be associated with
