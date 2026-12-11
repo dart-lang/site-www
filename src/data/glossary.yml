@@ -2537,14 +2537,14 @@
   short_description: |-
     How changing a type argument of a type affects the relationship
     between the original type and the resulting one.
-
+  long_description: |-
     In Dart, changing the type argument of a
     type declaration (like a class) or function return type, changes the
     overall type relationship in the same direction (covariant).
 
     However, changing the type of a function's parameter types, changes the
     overall type relationship in the opposite direction (contravariant).
-  long_description: |-
+
     A type parameter of a class (or other type declaration, like a mixin) is
     said to be _covariant_ when the type as a whole
     "co-varies" with the actual type argument.

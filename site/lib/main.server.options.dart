@@ -165,14 +165,6 @@ Map<String, Object?> __share_buttonShareButton(_share_button.ShareButton c) => {
   'url': c.url,
   'title': c.title,
 };
-Map<String, Object?> __page_header_optionsPageHeaderOptions(
-  _page_header_options.PageHeaderOptions c,
-) => {
-  'title': c.title,
-  'markdownUrl': c.markdownUrl,
-  'sourceUrl': c.sourceUrl,
-  'issueUrl': c.issueUrl,
-};
 Map<String, Object?> __collapse_buttonCollapseButton(
   _collapse_button.CollapseButton c,
 ) => {'classes': c.classes, 'title': c.title};
@@ -184,6 +176,14 @@ Map<String, Object?> __expandableExpandable(_expandable.Expandable c) => {
 Map<String, Object?> __feedbackFeedbackComponent(
   _feedback.FeedbackComponent c,
 ) => {'issueUrl': c.issueUrl};
+Map<String, Object?> __page_header_optionsPageHeaderOptions(
+  _page_header_options.PageHeaderOptions c,
+) => {
+  'title': c.title,
+  'markdownUrl': c.markdownUrl,
+  'sourceUrl': c.sourceUrl,
+  'issueUrl': c.issueUrl,
+};
 Map<String, Object?> __simple_tooltipSimpleTooltip(
   _simple_tooltip.SimpleTooltip c,
 ) => {'target': c.target, 'content': c.content};
