@@ -1,29 +1,5 @@
+@forward 'package:site_shared/_sass/base/mixins';
+
 @mixin transition($duration: 0.3s, $property: all, $effect: ease-in-out) {
   transition: $property $duration $effect;
-}
-
-@mixin animation($effect: fadeIn,  $duration: 0.5s, $delay: 0s) {
-  animation-name: $effect;
-  animation-duration: $duration;
-  animation-fill-mode: both;
-  animation-delay: ($delay);
-}
-
-@mixin interaction-style($percentage: 4%) {
-  background-image: linear-gradient(rgb(var(--site-interaction-base-values) / $percentage) 0 0);
-}
-
-// Hide an element visually while
-// keeping it available to assistive technologies,
-// such as for a live region that announces status updates.
-@mixin visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
