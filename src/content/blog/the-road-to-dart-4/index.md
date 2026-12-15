@@ -114,7 +114,7 @@ if you hit a blocker on Dart 3.15, you can temporarily pass
 - **[`dart pub global` commands][pub-global].**
   `dart pub global` (`activate`, `run`, `list`, and `deactivate`)
   is discontinued in Dart 4 ([`dart-lang/sdk#64955`][sdk-64955])
-  in favor of [`dart install`][], `dart installed`, `dart uninstall`,
+  in favor of [`dart install`][], [`dart installed`][], [`dart uninstall`][],
   and [`dart run <package>@`][dart-run].
 - **[`package:dart_internal`][dart-internal].**
   Discontinued and unsupported in Dart 4
@@ -144,6 +144,8 @@ if you hit a blocker on Dart 3.15, you can temporarily pass
 [pub-global]: /resources/dart-4-migration#pub-global
 [sdk-64955]: {{site.repo.dart.sdk}}/issues/64955
 [`dart install`]: /tools/dart-install
+[`dart installed`]: /tools/dart-install#dart-installed
+[`dart uninstall`]: /tools/dart-install#dart-uninstall
 [dart-run]: /tools/dart-run#run-an-executable-from-a-remote-package
 [dart-internal]: /resources/dart-4-migration#dart-internal
 [language-4744]: {{site.repo.dart.lang}}/issues/4744
