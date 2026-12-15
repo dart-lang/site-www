@@ -115,12 +115,21 @@ class DocLayout extends DashLayout {
               },
               [
                 div(classes: 'content', [
-                  if (shouldIndex)
+                  if (shouldIndex) ...[
                     span(
                       classes: 'site-search-sr-only',
                       attributes: const {'data-pagefind-meta': 'title'},
                       [.text(pageTitle)],
                     ),
+                    span(
+                      classes: 'site-search-sr-only',
+                      attributes: {
+                        'data-pagefind-filter':
+                            'site:${_pagefindSiteCategory(page.url)}',
+                      },
+                      const [],
+                    ),
+                  ],
                   PageHeader(
                     title: pageTitle,
                     description: pageDescription,
@@ -160,25 +169,38 @@ class DocLayout extends DashLayout {
 }
 
 String _pagefindSection(String pageUrl) => switch (activeNavEntry(pageUrl)) {
-  ActiveNavEntry.overview => 'Overview',
-  ActiveNavEntry.community => 'Community',
-  ActiveNavEntry.getDart => 'Get Dart',
   ActiveNavEntry.learn => 'Learn',
   ActiveNavEntry.blog => 'Blog',
-  ActiveNavEntry.docs || null => 'Docs',
+  ActiveNavEntry.overview ||
+  ActiveNavEntry.community ||
+  ActiveNavEntry.getDart ||
+  ActiveNavEntry.docs ||
+  null => 'Docs',
 };
+
+String _pagefindSiteCategory(String pageUrl) =>
+    activeNavEntry(pageUrl) == ActiveNavEntry.blog ? 'Dart Blog' : 'Dart Docs';
 
 /// Returns a custom `data-pagefind-weight` value for pages that should rank
 /// lower than core documentation.
 String? _pagefindWeight(Page page) {
-  if (page.data.page['obsolete'] == true) return '0.2';
+  if (page.data.page['obsolete'] == true) return '0.1';
   final url = page.url;
-  if (url.startsWith('/release/breaking-changes')) {
-    return '0.25';
+  if (url == '/tools/linter-rules/all' || url == '/tools/linter-rules/all/') {
+    return '0.15';
   }
   if (url.startsWith('/tools/diagnostics/') ||
       url.startsWith('/tools/linter-rules/')) {
-    return '0.7';
+    return '0.2';
   }
+  if (url.startsWith('/release/breaking-changes') ||
+      url == '/changelog' ||
+      url.startsWith('/changelog/')) {
+    return '0.25';
+  }
+  if (url == '/resources/glossary' || url == '/resources/glossary/') {
+    return '0.35';
+  }
+  if (activeNavEntry(url) == ActiveNavEntry.learn) return '0.8';
   return null;
 }

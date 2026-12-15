@@ -83,6 +83,7 @@ String? _nonEmptyEnv(String name) {
 /// Additional `--dart-define` arguments forwarded from process environment
 /// variables for non-production site builds and local dev servers.
 List<String> nonProductionDartDefines() {
+  final dartBaseUrl = _nonEmptyEnv('DART_BASE_URL');
   final flutterDocsBaseUrl = _nonEmptyEnv('FLUTTER_DOCS_BASE_URL');
   final flutterDocsPagefindUrl =
       _nonEmptyEnv('FLUTTER_DOCS_PAGEFIND_URL') ??
@@ -93,6 +94,7 @@ List<String> nonProductionDartDefines() {
       (flutterWwwBaseUrl != null ? '$flutterWwwBaseUrl/pagefind/' : null);
 
   return [
+    if (dartBaseUrl != null) '--dart-define=DART_BASE_URL=$dartBaseUrl',
     if (flutterDocsBaseUrl != null)
       '--dart-define=FLUTTER_DOCS_BASE_URL=$flutterDocsBaseUrl',
     if (flutterDocsPagefindUrl != null)

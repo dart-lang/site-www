@@ -50,17 +50,23 @@ class HomepageLayout extends DashLayout {
           attributes: {
             if (shouldIndex) ...{
               'data-pagefind-body': '',
-              'data-pagefind-filter': 'section:Overview',
+              'data-pagefind-filter': 'section:Docs',
             } else
               'data-pagefind-ignore': 'all',
           },
           [
-            if (shouldIndex)
+            if (shouldIndex) ...[
               span(
                 classes: 'site-search-sr-only',
                 attributes: const {'data-pagefind-meta': 'title'},
                 [.text(pageTitle)],
               ),
+              const span(
+                classes: 'site-search-sr-only',
+                attributes: {'data-pagefind-filter': 'site:Dart Docs'},
+                [],
+              ),
+            ],
             child,
           ],
         ),

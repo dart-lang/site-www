@@ -84,18 +84,24 @@ class BlogLayout extends DashLayout {
               if (shouldIndex) ...{
                 'data-pagefind-body': '',
                 'data-pagefind-filter': 'section:Blog',
-                'data-pagefind-weight': isPost ? '0.8' : '0.25',
+                'data-pagefind-weight': isPost ? '0.7' : '0.25',
               } else
                 'data-pagefind-ignore': 'all',
             },
             [
               div(classes: 'content ${isPost ? 'post-content' : ''}', [
-                if (shouldIndex)
+                if (shouldIndex) ...[
                   span(
                     classes: 'site-search-sr-only',
                     attributes: const {'data-pagefind-meta': 'title'},
                     [.text(pageTitle)],
                   ),
+                  const span(
+                    classes: 'site-search-sr-only',
+                    attributes: {'data-pagefind-filter': 'site:Dart Blog'},
+                    [],
+                  ),
+                ],
                 div(id: 'site-content-title', [
                   if (isPost)
                     PageBreadcrumbs(

@@ -149,6 +149,7 @@ Future<String> ensurePagefindInstalled() async {
 Future<int> buildPagefindIndex(String buildOutputDirectoryPath) async {
   groupStart('Building Pagefind search index for dart.dev');
   try {
+    _applyHeadingPagefindWeightsToDirectory(buildOutputDirectoryPath);
     final pagefindPath = await ensurePagefindInstalled();
     final process = await Process.start(pagefindPath, [
       '--site',
@@ -160,4 +161,101 @@ Future<int> buildPagefindIndex(String buildOutputDirectoryPath) async {
   } finally {
     groupEnd();
   }
+}
+
+final RegExp _pagefindBodyTagPattern = RegExp(
+  r'<[^>]*\bdata-pagefind-body\b[^>]*>',
+  caseSensitive: false,
+);
+final RegExp _pagefindWeightAttrPattern = RegExp(
+  r'\bdata-pagefind-weight="([\d.]+)"',
+  caseSensitive: false,
+);
+final RegExp _ignoredHtmlBlockPattern = RegExp(
+  r'<(pre|script|style|textarea)\b[^>]*>[\s\S]*?</\1>',
+  caseSensitive: false,
+);
+final RegExp _headingOpenTagPattern = RegExp(
+  r'<h([1-6])(?![^>]*\bdata-pagefind-(?:weight|ignore)\b)([^>]*)>',
+  caseSensitive: false,
+);
+final RegExp _titleMetaSpanPattern = RegExp(
+  r'<span(?![^>]*\bdata-pagefind-weight\b)([^>]*\bdata-pagefind-meta="title"[^>]*)>',
+  caseSensitive: false,
+);
+
+const List<double> _headingWeightMultipliers = [
+  10.0, // h1
+  7.0, // h2
+  5.5, // h3
+  4.0, // h4
+  3.0, // h5
+  2.0, // h6
+];
+
+/// Scales heading (`<h1>`–`<h6>`) and title weights proportionally to each
+/// page's `data-pagefind-weight` so Pagefind preserves heading hierarchy on
+/// down-weighted sections and ranks title/heading matches above body text.
+void _applyHeadingPagefindWeightsToDirectory(String outputDirectoryPath) {
+  final dir = Directory(outputDirectoryPath);
+  if (!dir.existsSync()) return;
+
+  for (final entity in dir.listSync(recursive: true)) {
+    if (entity is! File || !entity.path.endsWith('.html')) continue;
+    final html = entity.readAsStringSync();
+    final updated = _applyHeadingPagefindWeights(html);
+    if (updated != null) {
+      entity.writeAsStringSync(updated);
+    }
+  }
+}
+
+String? _applyHeadingPagefindWeights(String html) {
+  final bodyTagMatch = _pagefindBodyTagPattern.firstMatch(html);
+  if (bodyTagMatch == null) return null;
+
+  final weightMatch = _pagefindWeightAttrPattern.firstMatch(
+    bodyTagMatch.group(0)!,
+  );
+  final pageWeight = weightMatch != null
+      ? (double.tryParse(weightMatch.group(1)!) ?? 1.0)
+      : 1.0;
+
+  String formatWeight(double value) {
+    final clamped = value.clamp(0.05, 10.0);
+    return clamped.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+  }
+
+  String transformSegment(String segment) {
+    var result = segment.replaceAllMapped(_headingOpenTagPattern, (match) {
+      final level = int.parse(match.group(1)!);
+      final attrs = match.group(2)!;
+      final weight = formatWeight(
+        _headingWeightMultipliers[level - 1] * pageWeight,
+      );
+      return '<h$level$attrs data-pagefind-weight="$weight">';
+    });
+    result = result.replaceAllMapped(_titleMetaSpanPattern, (match) {
+      final attrs = match.group(1)!;
+      final weight = formatWeight(10.0 * pageWeight);
+      return '<span$attrs data-pagefind-weight="$weight">';
+    });
+    return result;
+  }
+
+  final buffer = StringBuffer();
+  var cursor = 0;
+  for (final ignored in _ignoredHtmlBlockPattern.allMatches(html)) {
+    if (ignored.start > cursor) {
+      buffer.write(transformSegment(html.substring(cursor, ignored.start)));
+    }
+    buffer.write(ignored.group(0));
+    cursor = ignored.end;
+  }
+  if (cursor < html.length) {
+    buffer.write(transformSegment(html.substring(cursor)));
+  }
+
+  final updated = buffer.toString();
+  return updated == html ? null : updated;
 }
