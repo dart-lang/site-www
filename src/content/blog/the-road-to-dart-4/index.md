@@ -6,6 +6,7 @@ description: >-
   deprecations.
 publishDate: 2026-12-14
 author: kevmoo
+image: images/road-to-dart-4.webp
 category: announcements
 layout: blog
 ---
@@ -14,6 +15,8 @@ Dart 4 is on the horizon, and we're starting the preparation work early.
 This upcoming major release focuses on removing long-standing legacy APIs,
 unsupported architectures, and pre-3.0 language compatibility layers
 so the SDK stays fast, and the API surface stays compact and understandable.
+
+<DashImage src="images/road-to-dart-4.webp" alt="Illustrated winding road over green hills leading toward a glowing Dart logo on the horizon, with traffic cones, a small barricade, and a green highway sign pointing ahead to Dart 4." />
 
 To give you a single place to track what's changing and what you can do now,
 we published a new living preparation guide at [dart.dev/dart-4][dart-4-short]
