@@ -9,17 +9,15 @@ environment:
 dependencies:
   args: ^2.7.0
   collection: ^1.19.1
-  excerpter:
+  dash_site_core:
     git:
       url: https://github.com/flutter/website
-      path: packages/excerpter
-      ref: ce41dd2af885611b522d2f166904c1c42e9258d0
+      path: packages/dash_site
+      ref: 99dd29bb73027fec00cdb989b241c692d0cef33c # flutter/website#14235
   fbh_front_matter: ^0.0.1
   html_unescape: ^2.0.0
   http: ^1.6.0
   intl: ^0.20.3
-  io: ^1.1.0
-  linkcheck: ^3.1.0
   markdown: ^7.3.1
   path: ^1.9.1
   pub_semver: ^2.2.1
@@ -31,5 +29,5 @@ dev_dependencies:
     git:
       url: https://github.com/flutter/website
       path: packages/analysis_defaults
-      ref: ce41dd2af885611b522d2f166904c1c42e9258d0
+      ref: f3debb3b2826d8b0126fd2d2dbde4c408d7c925a
   test: ^1.33.0
