@@ -11,6 +11,11 @@ targets:
           # in package:site_shared) are enabled. Passing
           # --no-managed-build-options to jaspr build prevents it from
           # forwarding --dart-define=PRODUCTION=true to build_web_compilers.
+          #
+          # These options apply to every build that uses the release
+          # compilers, including staging previews and
+          # `dash_site serve --release`, so productionBuild is true in
+          # client code for those builds even though it's false on the server.
           compilers:
             dart2js:
               args:
