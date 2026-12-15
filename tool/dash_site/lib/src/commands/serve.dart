@@ -1,6 +1,10 @@
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
+import 'package:io/io.dart' show copyPathSync;
+import 'package:path/path.dart' as path;
+
+import '../utils.dart';
 
 final class ServeSiteCommand extends Command<int> {
   @override
@@ -21,6 +25,8 @@ final class ServeSiteCommand extends Command<int> {
   Future<int> run() async {
     final release = argResults!.flag('release');
 
+    _syncDevPagefindBundle();
+
     final process = await Process.start(
       Platform.resolvedExecutable,
       [
@@ -31,6 +37,7 @@ final class ServeSiteCommand extends Command<int> {
         // those specified by jaspr_cli.
         '--no-managed-build-options',
         '--dart-define=PRODUCTION=false',
+        ...nonProductionDartDefines(),
         if (release) '--release',
       ],
       workingDirectory: 'site',
@@ -40,5 +47,22 @@ final class ServeSiteCommand extends Command<int> {
 
     final processExitCode = await process.exitCode;
     return processExitCode;
+  }
+
+  /// Copies a previously built Pagefind bundle into `site/web/pagefind` so
+  /// local `jaspr serve` sessions can exercise live search.
+  void _syncDevPagefindBundle() {
+    final builtBundle = Directory(
+      path.join(siteOutputDirectoryPath, 'pagefind'),
+    );
+    if (!builtBundle.existsSync()) return;
+
+    final devBundle = Directory(
+      path.join(repositoryRoot, 'site', 'web', 'pagefind'),
+    );
+    if (devBundle.existsSync()) {
+      devBundle.deleteSync(recursive: true);
+    }
+    copyPathSync(builtBundle.path, devBundle.path);
   }
 }

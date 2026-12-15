@@ -9,11 +9,13 @@ import 'package:site_shared/components/common/breadcrumbs.dart';
 import 'package:site_shared/components/common/page_header.dart';
 import 'package:site_shared/components/layout/trailing_content.dart';
 import 'package:site_shared/navigation.dart';
+import 'package:site_shared/seo.dart';
 import 'package:site_shared/structured_data.dart';
 
 import '../components/layout/toc.dart';
 import '../models/on_this_page_model.dart';
 import '../pages/markdown.dart';
+import '../utils/active_nav.dart';
 import 'dash_layout.dart';
 
 /// The Jaspr Content layout to use for normal docs pages,
@@ -81,6 +83,8 @@ class DocLayout extends DashLayout {
     final pageTitle = pageData['title'] as String;
     final pageDescription = (pageData['description'] as String?)?.trim();
     final tocData = showTocDefault ? OnThisPageData.fromPage(page) : null;
+    final shouldIndex =
+        !isNoIndexFlag(pageData['noindex']) && pageData['sitemap'] != false;
 
     return super.buildBody(
       page,
@@ -99,32 +103,82 @@ class DocLayout extends DashLayout {
               aside(id: 'side-menu', [
                 WideTableOfContents(tocData),
               ]),
-            article([
-              div(classes: 'content', [
-                PageHeader(
-                  title: pageTitle,
-                  description: pageDescription,
-                  showBreadcrumbs: _showBreadcrumbs(page),
-                  splitTitleByUnderscores:
-                      pageData['underscore_breaker_titles'] as bool? ?? false,
-                  markdownUrl: canonicalMarkdownOutput.routeForPage(page),
-                ),
-                child,
-                PrevNext(
-                  previousPage: PageNavigationEntry.fromData(pageData['prev']),
-                  nextPage: PageNavigationEntry.fromData(pageData['next']),
-                ),
-                const TrailingContent(
-                  productName: 'Dart',
-                  versionKey: 'documentedDartVersion',
-                  versionConfigPath: 'src/data/site.yaml',
-                  versionExample: '3.14',
-                ),
-              ]),
-            ]),
+            article(
+              attributes: {
+                if (shouldIndex) ...{
+                  'data-pagefind-body': '',
+                  'data-pagefind-weight': ?_pagefindWeight(page),
+                  'data-pagefind-filter':
+                      'section:${_pagefindSection(page.url)}',
+                } else
+                  'data-pagefind-ignore': 'all',
+              },
+              [
+                div(classes: 'content', [
+                  if (shouldIndex)
+                    span(
+                      classes: 'site-search-sr-only',
+                      attributes: const {'data-pagefind-meta': 'title'},
+                      [.text(pageTitle)],
+                    ),
+                  PageHeader(
+                    title: pageTitle,
+                    description: pageDescription,
+                    showBreadcrumbs: _showBreadcrumbs(page),
+                    splitTitleByUnderscores:
+                        pageData['underscore_breaker_titles'] as bool? ?? false,
+                    markdownUrl: canonicalMarkdownOutput.routeForPage(page),
+                  ),
+                  child,
+                  div(
+                    attributes: const {'data-pagefind-ignore': 'all'},
+                    [
+                      PrevNext(
+                        previousPage: PageNavigationEntry.fromData(
+                          pageData['prev'],
+                        ),
+                        nextPage: PageNavigationEntry.fromData(
+                          pageData['next'],
+                        ),
+                      ),
+                      const TrailingContent(
+                        productName: 'Dart',
+                        versionKey: 'documentedDartVersion',
+                        versionConfigPath: 'src/data/site.yaml',
+                        versionExample: '3.14',
+                      ),
+                    ],
+                  ),
+                ]),
+              ],
+            ),
           ]),
         ],
       ),
     );
   }
+}
+
+String _pagefindSection(String pageUrl) => switch (activeNavEntry(pageUrl)) {
+  ActiveNavEntry.overview => 'Overview',
+  ActiveNavEntry.community => 'Community',
+  ActiveNavEntry.getDart => 'Get Dart',
+  ActiveNavEntry.learn => 'Learn',
+  ActiveNavEntry.blog => 'Blog',
+  ActiveNavEntry.docs || null => 'Docs',
+};
+
+/// Returns a custom `data-pagefind-weight` value for pages that should rank
+/// lower than core documentation.
+String? _pagefindWeight(Page page) {
+  if (page.data.page['obsolete'] == true) return '0.2';
+  final url = page.url;
+  if (url.startsWith('/release/breaking-changes')) {
+    return '0.25';
+  }
+  if (url.startsWith('/tools/diagnostics/') ||
+      url.startsWith('/tools/linter-rules/')) {
+    return '0.7';
+  }
+  return null;
 }

@@ -75,6 +75,35 @@ extension ArgResultExtensions on ArgResults? {
   }
 }
 
+String? _nonEmptyEnv(String name) {
+  final value = Platform.environment[name]?.trim();
+  return value == null || value.isEmpty ? null : value;
+}
+
+/// Additional `--dart-define` arguments forwarded from process environment
+/// variables for non-production site builds and local dev servers.
+List<String> nonProductionDartDefines() {
+  final flutterDocsBaseUrl = _nonEmptyEnv('FLUTTER_DOCS_BASE_URL');
+  final flutterDocsPagefindUrl =
+      _nonEmptyEnv('FLUTTER_DOCS_PAGEFIND_URL') ??
+      (flutterDocsBaseUrl != null ? '$flutterDocsBaseUrl/pagefind/' : null);
+  final flutterWwwBaseUrl = _nonEmptyEnv('FLUTTER_WWW_BASE_URL');
+  final flutterWwwPagefindUrl =
+      _nonEmptyEnv('FLUTTER_WWW_PAGEFIND_URL') ??
+      (flutterWwwBaseUrl != null ? '$flutterWwwBaseUrl/pagefind/' : null);
+
+  return [
+    if (flutterDocsBaseUrl != null)
+      '--dart-define=FLUTTER_DOCS_BASE_URL=$flutterDocsBaseUrl',
+    if (flutterDocsPagefindUrl != null)
+      '--dart-define=FLUTTER_DOCS_PAGEFIND_URL=$flutterDocsPagefindUrl',
+    if (flutterWwwBaseUrl != null)
+      '--dart-define=FLUTTER_WWW_BASE_URL=$flutterWwwBaseUrl',
+    if (flutterWwwPagefindUrl != null)
+      '--dart-define=FLUTTER_WWW_PAGEFIND_URL=$flutterWwwPagefindUrl',
+  ];
+}
+
 /// A collection of the paths of all Dart projects with
 /// a pubspec.yaml file in the `/examples` directory,
 /// excluding ones in hidden directories or codelabs.
