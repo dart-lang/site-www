@@ -1,29 +1,31 @@
-@media print {
-  // Don't display navigation aids when printing.
-  #site-header, #sidenav, #prev-next, #page-footer, .banner,
-  .site-toc, #trailing-content, .glue-cookie-notification-bar {
-    display: none !important;
-  }
-
-  #page-content {
-    > article {
-      width: auto;
-      margin: 0;
+@layer overrides {
+  @media print {
+    // Don't display navigation aids when printing.
+    #site-header, #sidenav, #prev-next, #page-footer, .banner,
+    .site-toc, #trailing-content, .glue-cookie-notification-bar {
+      display: none !important;
     }
-  }
 
-  // Display underlines under links.
-  a {
-    text-decoration: underline;
-  }
+    #page-content {
+      > article {
+        width: auto;
+        margin: 0;
+      }
+    }
 
-  // Remove external link icon and link path.
-  a:after {
-    content: none !important;
-  }
+    // Display underlines under links.
+    a {
+      text-decoration: underline;
+    }
 
-  // Show borders around notes and code blocks.
-  .alert, pre {
-    border: 1px solid var(--site-base-fgColor-lighter);
+    // Remove external link icon and link path.
+    a:after {
+      content: none !important;
+    }
+
+    // Show borders around notes and code blocks.
+    .alert, pre {
+      border: 1px solid var(--site-base-fgColor-lighter);
+    }
   }
 }
