@@ -89,10 +89,19 @@ For full migration steps, refer to
 Each of the following confirmed changes links directly to its full migration
 section on [Prepare for Dart 4][dart-4]:
 
+:::important Legacy web libraries fail by default in Dart 3.15
+Dart 3.15—the next stable release, expected in February 2027—flips
+`--deprecated-js-interop` to `false`, making `--no-deprecated-js-interop`
+the default behavior for web builds ([`dart-lang/sdk#64523`][sdk-64523]).
+Test your web apps and packages on Dart 3.14 now;
+if you hit a blocker on Dart 3.15, you can temporarily pass
+`--deprecated-js-interop` until Dart 4 removes both the libraries and the flag.
+:::
+
 - **[Legacy web and JavaScript interop libraries][legacy-web].**
   `dart:html`, `dart:indexed_db`, `dart:js`, `dart:js_util`, `dart:svg`,
-  `dart:web_audio`, `dart:web_gl`, and `package:js` fail by default in Dart 3.15
-  ([`dart-lang/sdk#64523`][sdk-64523]) and are removed in Dart 4.
+  `dart:web_audio`, `dart:web_gl`, and `package:js` are disabled by default
+  in Dart 3.15 and removed in Dart 4.
   Test builds on Dart 3.14 with `--no-deprecated-js-interop`
   ([`dart-lang/sdk#63919`][sdk-63919]), migrate to [`package:web`][] and
   [`dart:js_interop`][], and update legacy `dart.library.html` or
@@ -164,7 +173,8 @@ using Dart 3.14 or later:
     and keep your upper bound at `<4.0.0`.
 1.  **Verify web builds without legacy interop.**
     Run `dart compile js --no-deprecated-js-interop`
-    or `flutter build web --no-deprecated-js-interop`.
+    or `flutter build web --no-deprecated-js-interop`
+    before `--no-deprecated-js-interop` becomes the default in Dart 3.15.
 1.  **Clear deprecation warnings and legacy dependencies.**
     Run `dart analyze` (with recommended lints enabled), `dart pub deps`,
     and `dart fix --apply`.
@@ -184,9 +194,11 @@ We'll roll out migration checks and updates across the upcoming releases:
 - **Dart 3.14:** Opt-in `--no-deprecated-js-interop` checks,
   `dart:mirrors` deprecation warnings, `dart migrate` for `>=3.0.0` packages,
   and the living [Prepare for Dart 4][dart-4] guide.
-- **Dart 3.15:** Legacy web libraries rejected by default,
-  multiple `show` or `hide` combinators disallowed in language version `3.15`,
-  and finalized deprecation details published on [Prepare for Dart 4][dart-4].
+- **Dart 3.15 (expected in February 2027):** `--no-deprecated-js-interop`
+  becomes the default (with `--deprecated-js-interop` as a temporary opt-in),
+  multiple `show` or `hide` combinators become an error in language
+  version `3.15`, and finalized deprecation details are published on
+  [Prepare for Dart 4][dart-4].
 - **Dart 4 beta:** Official SDK upper-bound compatibility guidance
   published at [Set SDK constraints for Dart 4][sdk-constraints],
   alongside pre-release SDK builds for end-to-end testing.
