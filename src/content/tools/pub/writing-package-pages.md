@@ -4,21 +4,24 @@ description: Learn how to write a good package page.
 ---
 
 <style>
-  .screenshot, .screenshot-narrow {
-    border-style: solid;
-    border-width: 1px;
-    border-color: var(--site-outline);
-    margin: 0 20px;
-    padding: 10px;
-    width: 90%;
-  }
+  @layer pages {
+    .screenshot, .screenshot-narrow {
+      border-style: solid;
+      border-width: 1px;
+      border-color: var(--site-outline);
+      margin: 0 20px;
+      padding: 10px;
+      width: 90%;
+    }
 
-  .screenshot.diagram-wrap {
-    box-sizing: border-box;
-  }
+    .screenshot.diagram-wrap {
+      box-sizing: border-box;
+      padding: 1rem;
+    }
 
-  .screenshot-narrow {
-    max-width: 400px;
+    .screenshot-narrow {
+      max-width: 400px;
+    }
   }
 </style>
 

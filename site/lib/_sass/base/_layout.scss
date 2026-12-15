@@ -1,84 +1,80 @@
-:root {
-  // Keep fragment targets below the sticky header and table of contents.
-  scroll-padding-top: calc(
-    var(--site-header-height) + var(--site-subheader-height) + 1.25rem
-  );
+@layer layout {
+  :root {
+    // Keep fragment targets below the sticky header and table of contents.
+    scroll-padding-top: calc(
+      var(--site-header-height) + var(--site-subheader-height) + 1.25rem
+    );
 
-  // The top TOC is hidden on wide screens.
-  @media (min-width: 1200px) {
-    --site-subheader-height: 0rem;
+    // The top TOC is hidden on wide screens.
+    @media (min-width: 1200px) {
+      --site-subheader-height: 0rem;
+    }
+
+    &:has(> body[data-toc="false"], > body.no-toc) {
+      --site-subheader-height: 0rem;
+    }
   }
 
-  &:has(> body[data-toc="false"], > body.no-toc) {
-    --site-subheader-height: 0rem;
-  }
-}
-
-#page-content {
-  display: flex;
-  min-width: 0;
-  width: 100%;
-  flex-direction: column;
-  justify-content: center;
-
-  min-height: calc(100vh - var(--site-header-height));
-
-  &.focused {
-    flex-direction: column;
-  }
-
-  body.obsolete & {
-    border: 0.5rem solid #fcf8e3;
-    border-top: none;
-  }
-
-  .after-leading-content {
+  #page-content {
     display: flex;
-    flex-direction: row;
+    min-width: 0;
+    width: 100%;
+    flex-direction: column;
     justify-content: center;
-    flex-grow: 1;
-  }
 
-  article {
-    width: 60rem;
-    min-width: 8rem;
-    max-width: 100%;
+    min-height: calc(100vh - var(--site-header-height));
 
-    min-height: calc(100vh - var(--site-header-height) - var(--site-subheader-height));
+    &.focused {
+      flex-direction: column;
+    }
 
-    > .content {
+    body.obsolete & {
+      border: 0.5rem solid #fcf8e3;
+      border-top: none;
+    }
+
+    .after-leading-content {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      flex-grow: 1;
+    }
+
+    article {
+      width: 60rem;
       min-width: 8rem;
-      padding: 1.5rem;
+      max-width: 100%;
 
-      @media (min-width: 576px) {
-        padding: 2rem;
+      min-height: calc(100vh - var(--site-header-height) - var(--site-subheader-height));
+
+      > .content {
+        min-width: 8rem;
+        padding: 1.5rem;
+
+        @media (min-width: 576px) {
+          padding: 2rem;
+        }
       }
     }
   }
-}
 
-#site-below-header {
-  display: flex;
-  flex-direction: column;
-}
+  #site-below-header {
+    display: flex;
+    flex-direction: column;
+  }
 
-#site-main-row {
-  display: flex;
-  flex-direction: row;
-  flex-grow: 1;
-  align-items: flex-start;
-  justify-content: space-between;
-}
+  #site-main-row {
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
 
-// If configured to, hide the sidenav in the wide layout
-// unless specifically opened.
-body.sidenav-hidden:not(.open_menu) #sidenav {
-  display: none;
-}
-
-.container {
-  position: relative;
-  max-width: 100%;
-  width: 1280px;
-  margin: 0 auto;
+  .container {
+    position: relative;
+    max-width: 100%;
+    width: 1280px;
+    margin: 0 auto;
+  }
 }
