@@ -74,7 +74,7 @@ Before running this example, try to spot the issue --
 what do you think the output will be?
 
 <?code-excerpt "async_await/bin/get_order_sync_bad.dart" remove="Fetching"?>
-```dartpad
+```dartpad dependencies="{}"
 // This example shows how *not* to write asynchronous Dart code.
 
 String createOrderMessage() {
@@ -171,7 +171,7 @@ try to predict which will print first:
 "Large Latte" or "Fetching user order...".
 
 <?code-excerpt "async_await/bin/futures_intro.dart (no-error)"?>
-```dartpad
+```dartpad dependencies="{}"
 Future<void> fetchUserOrder() {
   // Imagine that this function is fetching user info from another service or database.
   return Future.delayed(const Duration(seconds: 2), () => print('Large Latte'));
@@ -199,7 +199,7 @@ Later in this tutorial, you'll learn how to handle errors using `try-catch`
 with `async` and `await`.
 
 <?code-excerpt "async_await/bin/futures_intro.dart (error)" replace="/fetchUserOrderError/fetchUserOrder/g; /mainError/main/g"?>
-```dartpad
+```dartpad dependencies="{}"
 Future<void> fetchUserOrder() {
   // Imagine that this function is fetching user info but encounters a bug.
   return Future.delayed(
@@ -370,7 +370,7 @@ within an `async` function body.
 What do you think the output will be?
 
 <?code-excerpt "async_await/bin/async_example.dart" remove="/\/\/ print/"?>
-```dartpad
+```dartpad dependencies="{}"
 Future<void> printOrderMessage() async {
   print('Awaiting user order...');
   var order = await fetchUserOrder();
@@ -444,7 +444,7 @@ Implement an `async` function `reportLogins()` so that it does the following:
   * Example return value from `reportLogins()`: `"Total number of logins: 57"`
 * Gets the number of logins by calling the provided function `fetchLoginAmount()`.
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 // Part 1
 // Call the provided async function fetchRole()
 // to return the user role.
@@ -627,7 +627,7 @@ from an asynchronous function.
 What do you think the output will be?
 
 <?code-excerpt "async_await/bin/try_catch.dart"?>
-```dartpad
+```dartpad dependencies="{}"
 Future<void> printOrderMessage() async {
   try {
     print('Awaiting user order...');
@@ -678,7 +678,7 @@ that does the following:
     and
     [Errors.]({{site.dart-api}}/dart-core/Error-class.html)
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 // TODO: Implement changeUsername here.
 changeUsername() {}
 
@@ -843,7 +843,7 @@ Write the following:
   `'<result> Thanks, see you next time'`, where `<result>` is
   the string value returned by calling `logoutUser()`.
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 // Part 1
 addHello(String user) {}
 

@@ -75,7 +75,7 @@ To learn more about the language,
 check out the [Dart language tour](/language).
 
 <?code-excerpt "misc/lib/overview_pi.dart"?>
-```dartpad
+```dartpad dependencies="{}"
 import 'dart:math' show Random;
 
 void main() async {
