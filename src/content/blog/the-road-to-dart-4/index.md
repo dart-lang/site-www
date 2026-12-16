@@ -12,7 +12,8 @@ layout: blog
 ---
 
 Dart 4 is on the horizon, and we're starting the preparation work early.
-This upcoming major release focuses on removing long-standing legacy APIs,
+This upcoming major release—tentatively scheduled for Q2 2027—focuses on
+removing long-standing legacy APIs,
 unsupported architectures, and pre-3.0 language compatibility layers
 so the SDK stays fast, and the API surface stays compact and understandable.
 
@@ -54,13 +55,16 @@ and implementation changes land.
 Dart 4 removes support for [language versions][] earlier than `3.0`
 across pub, the analyzer, and all compilers and runtimes
 ([`dart-lang/sdk#65203`][sdk-65203]).
-All Dart 3.x language versions (`3.0` and later) remain supported in Dart 4.
+All Dart 3.x language versions (`3.0` and later, covering roughly four years
+of releases since May 2023) remain supported in Dart 4.
 
-One common trap is assuming a constraint like `sdk: '>=2.19.0 <4.0.0'`
-(or `sdk: ^2.19.0`, which Dart 3 automatically upgraded for resolution)
-means a package fully uses Dart 3.
-Resolving on Dart 3 doesn't opt your package into Dart 3 language semantics:
-it still compiles as language version `2.19` and will fail to resolve in Dart 4.
+A package's language version is derived from the lower bound of its
+`environment.sdk` constraint in `pubspec.yaml`.
+A constraint like `sdk: '>=2.19.0 <4.0.0'` lets a package resolve on a
+Dart 3 SDK, but one common trap is assuming it also opts the package into
+a Dart 3 language version.
+Instead, it still compiles as language version `2.19` and will fail to
+resolve in Dart 4.
 Libraries with per-library overrides earlier than `3.0`
 (such as `// @dart=2.19`) will also fail analysis and compilation.
 
@@ -117,12 +121,6 @@ tracking issues on [Prepare for Dart 4][dart-4].
 - **[Remove `package:dart_internal`][dart-internal].**
   This package is discontinued and won't support Dart 4.
   Remove any direct or transitive dependencies.
-- **[Update deprecated language syntax][language-syntax].**
-  Multiple `show` or `hide` combinators become an error in language version
-  `3.15`, and legacy function-parameter and `typedef` syntax are removed in
-  language version `4.0`.
-  Use `dart fix` on Dart 3.x to migrate the legacy parameter and
-  `typedef` syntax.
 - **[Move off 32-bit IA32 builds][ia32].**
   Remaining 32-bit x86 VM support is removed in Dart 4.
   Migrate any remaining 32-bit builds or CI runners to x64 or ARM64.
@@ -131,7 +129,6 @@ tracking issues on [Prepare for Dart 4][dart-4].
 [dart-mirrors]: /resources/dart-4-migration#dart-mirrors
 [pub-global]: /resources/dart-4-migration#pub-global
 [dart-internal]: /resources/dart-4-migration#dart-internal
-[language-syntax]: /resources/dart-4-migration#language-syntax
 [ia32]: /resources/dart-4-migration#ia32
 
 ## Start preparing on Dart 3.14
@@ -157,8 +154,7 @@ We'll roll out migration checks and updates across the upcoming releases:
   and the living [Prepare for Dart 4][dart-4] guide.
 - **Dart 3.15 (expected in February 2027):** `--no-deprecated-js-interop`
   becomes the default (with `--deprecated-js-interop` as a temporary opt-in),
-  multiple `show` or `hide` combinators become an error in language
-  version `3.15`, and finalized deprecation details are published on
+  and finalized deprecation details are published on
   [Prepare for Dart 4][dart-4].
 - **Dart 4 beta:** Official SDK upper-bound compatibility guidance
   published at [Set SDK constraints for Dart 4][sdk-constraints],
