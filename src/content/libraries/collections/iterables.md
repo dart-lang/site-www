@@ -143,7 +143,7 @@ using a `for-in` loop.
 The following example shows you how to read elements using  a `for-in` loop.
 
 <?code-excerpt "iterables/test/iterables_test.dart (for-in)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   const iterable = ['Salad', 'Popcorn', 'Toast'];
   for (final element in iterable) {
@@ -190,7 +190,7 @@ results in a [StateError.][StateError class]
 :::
 
 <?code-excerpt "iterables/test/iterables_test.dart (first-last)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   Iterable<String> iterable = const ['Salad', 'Popcorn', 'Toast'];
   print('The first element is ${iterable.first}');
@@ -228,7 +228,7 @@ Run the following example to see how `firstWhere()` works.
 Do you think all the functions will give the same result?
 
 <?code-excerpt "iterables/test/iterables_test.dart (first-where-long)"?>
-```dartpad
+```dartpad dependencies="{}"
 bool predicate(String item) {
   return item.length > 5;
 }
@@ -330,7 +330,7 @@ satisfies the following conditions:
 All the elements in the test data are [strings][String class];
 you can check the class documentation for help.
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 // Implement the predicate of singleWhere
 // with the following conditions
 // * The element contains the character `'a'`
@@ -438,7 +438,7 @@ you can use to verify conditions:
 Run this exercise to see them in action.
 
 <?code-excerpt "iterables/test/iterables_test.dart (any-every)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   const items = ['Salad', 'Popcorn', 'Toast'];
 
@@ -487,7 +487,7 @@ Use `any()` and `every()` to implement two functions:
 * Part 2: Implement `everyUserOver13()`.
   * Return `true` if all users are 14 or older.
 
-```dartpad
+```dartpad dependencies="{}"
 bool anyUserUnder18(Iterable<User> users) {
   // TODO: Implement the anyUserUnder18 function.
 }
@@ -677,7 +677,7 @@ Run this example to see how `where()` can be used together with other
 methods like `any()`.
 
 <?code-excerpt "iterables/test/iterables_test.dart (numbers-where)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   var evenNumbers = const [1, -2, 3, 42].where((number) => number.isEven);
 
@@ -720,7 +720,7 @@ Run this example to see how `takeWhile()` and `skipWhile()` can
 split an `Iterable` containing numbers.
 
 <?code-excerpt "iterables/test/iterables_test.dart (take-while-long)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   const numbers = [1, 3, -2, 0, 4, 5];
 
@@ -765,7 +765,7 @@ Use `where()` to implement two functions:
   * Return an `Iterable` containing all users with
     names of length 3 or less.
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 Iterable<User> filterOutUnder21(Iterable<User> users) {
   // TODO: Implement the filterOutUnder21 function.
 }
@@ -911,7 +911,7 @@ multiply all the elements of an `Iterable` by 2.
 What do you think the output will be?
 
 <?code-excerpt "iterables/test/iterables_test.dart (numbers-by-two)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   var numbersByTwo = const [1, -2, 3, 42].map((number) => number * 2);
   print('Numbers: $numbersByTwo');
@@ -931,7 +931,7 @@ contains strings containing each user's name and age.
 Each string in the `Iterable` must follow this format:
 `'{name} is {age}'`—for example `'Alice is 21'`.
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 Iterable<String> getNameAndAges(Iterable<User> users) {
   // TODO: Implement the getNameAndAges function.
 }
@@ -1058,7 +1058,7 @@ Part 3: Implement `validEmailAddresses()`.
 - Use the provided function `isValidEmailAddress()` to evaluate whether
   an `EmailAddress` is valid.
 
-```dartpad theme="dark"
+```dartpad theme="dark" dependencies="{}"
 Iterable<EmailAddress> parseEmailAddresses(Iterable<String> strings) {
   // TODO: Implement the parseEmailAddresses function.
 }
