@@ -1,256 +1,258 @@
-*:not(pre) > code {
-  font-family: var(--site-code-fontFamily);
-  font-size: 0.9em;
-  line-height: 1.25em;
-  padding: 0.1rem 0.25rem;
-  background-color: var(--site-inset-bgColor-translucent);
-  border: 1px solid var(--site-inset-borderColor);
-  border-radius: 0.25rem;
-  word-wrap: break-word;
-  white-space: nowrap;
-}
-
-main kbd {
-  font-family: var(--site-code-fontFamily);
-  font-size: 0.875em;
-  font-weight: 500;
-  line-height: 1.25em;
-  padding: 0 0.25rem;
-  background-color: var(--site-inset-bgColor-translucent);
-  border: 1.5px solid var(--site-inset-borderColor);
-  border-bottom-width: 2.5px;
-  border-radius: 0.35rem;
-  box-shadow: inset 0 1px 1px rgb(var(--site-interaction-base-values) / 5%);
-
-  white-space: normal;
-  word-wrap: break-word;
-  word-break: normal;
-  word-spacing: -0.25em;
-}
-
-pre {
-  margin: 0 0 1rem;
-  font-size: 0.9375rem;
-  font-weight: var(--site-fontWeight-normal);
-  padding: 1.25rem;
-
-  code {
-    white-space: pre;
+@layer components {
+  *:not(pre) > code {
     font-family: var(--site-code-fontFamily);
-    color: var(--site-base-fgColor);
-    --opal-dark-color: var(--site-base-fgColor);
+    font-size: 0.9em;
+    line-height: 1.25em;
+    padding: 0.1rem 0.25rem;
+    background-color: var(--site-inset-bgColor-translucent);
+    border: 1px solid var(--site-inset-borderColor);
+    border-radius: 0.25rem;
+    word-wrap: break-word;
+    white-space: nowrap;
   }
 
-  a {
-    font-family: inherit;
-    font-weight: inherit;
-  }
-
-  .highlight {
-    background: var(--site-code-highlight-bgColor);
-    padding: 0.1em;
-  }
-
-  .highlight-diagnostics & {
-    .highlight {
-      border-bottom: 2px #F44336 dashed;
-      background: inherit;
-      padding: 0;
-    }
-  }
-
-  &:focus {
-    outline: none;
-  }
-
-  span.line {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-    width: 100%;
-    display: block;
-    min-width: 100%;
-    border-left: 2px solid rgba(0, 0, 0, 0);
-
-    &.highlighted-line {
-      background: var(--site-primary-color-highlight);
-      border-left-color: var(--site-primary-color);
-      min-width: 100%;
-    }
-  }
-
-  &.show-line-numbers code {
-    span.line {
-      padding-left: 0.5rem;
-
-      &[data-line]::before {
-        display: inline-block;
-        content: attr(data-line) "";
-        width: 2em;
-        margin-right: 0.5rem;
-        text-align: right;
-        color: var(--site-base-fgColor-alt);
-      }
-    }
-  }
-}
-
-.code-block-language {
-  font-family: var(--site-code-fontFamily);
-  user-select: none;
-  font-size: 0.8125rem;
-  color: var(--site-base-fgColor-alt);
-  opacity: 1;
-  transition: opacity 0.25s;
-
-  position: absolute;
-  top: 3px;
-  right: 6px;
-  z-index: 5;
-
-  .highlight-languages .language-dart & {
-    color: var(--site-primary-color);
-  }
-
-  .highlight-languages .language-js & {
-    color: #f1a85a;
-  }
-
-  .highlight-languages .language-swift & {
-    color: #f05137;
-  }
-
-  .highlight-languages :not(.has-tag) & {
-    font-size: 0.875rem;
-    left: 6px;
-    right: unset;
-  }
-}
-
-.code-block-tag {
-  font-family: var(--site-code-fontFamily);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  position: absolute;
-  top: 3px;
-  left: 6px;
-
-  .tag-good &, .tag-passes-sa &, .tag-runtime-success & {
-    color: var(--site-alert-tip-color);
-  }
-
-  .tag-bad &, .tag-fails-sa &, .tag-runtime-fail & {
-    color: var(--site-alert-error-color);
-  }
-}
-
-.code-block-wrapper {
-  margin-block-start: 1rem;
-  margin-block-end: 1rem;
-  border: 1px solid var(--site-inset-borderColor);
-  background-color: var(--site-inset-bgColor);
-
-  .code-block-header {
-    background-color: var(--site-raised-bgColor);
-    border-bottom: 1px solid var(--site-inset-borderColor);
-    font-size: 0.9375rem;
+  main kbd {
+    font-family: var(--site-code-fontFamily);
+    font-size: 0.875em;
     font-weight: 500;
-    padding: 0.75rem 0.5rem 0.67rem 1rem;
-  }
+    line-height: 1.25em;
+    padding: 0 0.25rem;
+    background-color: var(--site-inset-bgColor-translucent);
+    border: 1.5px solid var(--site-inset-borderColor);
+    border-bottom-width: 2.5px;
+    border-radius: 0.35rem;
+    box-shadow: inset 0 1px 1px rgb(var(--site-interaction-base-values) / 5%);
 
-  .code-block-body {
-    position: relative;
-    background: none;
-
-    .copy-button {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      z-index: 10;
-
-      opacity: 0;
-      transition: opacity 0.4s;
-
-      &:hover, &:focus, &:active {
-        opacity: 1;
-      }
-    }
-
-    &:hover, &:focus-within {
-      .code-block-language {
-        opacity: 0;
-      }
-
-      .copy-button {
-        opacity: 1;
-      }
-    }
-
-    // TODO(parlough): Consider bringing some background highlighting back.
-    //&.tag-good, &.tag-passes-sa, &.tag-runtime-success {
-    //  background-color: #f1fbf9;
-    //}
-    //
-    //&.tag-bad, &.tag-fails-sa, &.tag-runtime-fail {
-    //  background-color: #fef3f6;
-    //}
-  }
-
-  &:has(:focus-visible) {
-    border-color: var(--site-primary-color);
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: normal;
+    word-spacing: -0.25em;
   }
 
   pre {
-    margin-bottom: 0;
-    padding-right: 0;
-    padding-left: 0;
-    overflow-x: auto;
-
-    &:not([lang="console"]) {
-      line-height: 1.8;
-    }
+    margin: 0 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: var(--site-fontWeight-normal);
+    padding: 1.25rem;
 
     code {
-      display: block;
-      min-width: fit-content;
+      white-space: pre;
+      font-family: var(--site-code-fontFamily);
+      color: var(--site-base-fgColor);
+      --opal-dark-color: var(--site-base-fgColor);
+    }
+
+    a {
+      font-family: inherit;
+      font-weight: inherit;
+    }
+
+    .highlight {
+      background: var(--site-code-highlight-bgColor);
+      padding: 0.1em;
+    }
+
+    .highlight-diagnostics & {
+      .highlight {
+        border-bottom: 2px #F44336 dashed;
+        background: inherit;
+        padding: 0;
+      }
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    span.line {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
       width: 100%;
+      display: block;
+      min-width: 100%;
+      border-left: 2px solid rgba(0, 0, 0, 0);
+
+      &.highlighted-line {
+        background: var(--site-primary-color-highlight);
+        border-left-color: var(--site-primary-color);
+        min-width: 100%;
+      }
+    }
+
+    &.show-line-numbers code {
+      span.line {
+        padding-left: 0.5rem;
+
+        &[data-line]::before {
+          display: inline-block;
+          content: attr(data-line) "";
+          width: 2em;
+          margin-right: 0.5rem;
+          text-align: right;
+          color: var(--site-base-fgColor-alt);
+        }
+      }
     }
   }
-}
 
-// Reserve the same space before and after DartPad hydration.
-.embedded-dartpad {
-  display: block;
-  border: 1px solid var(--site-inset-borderColor);
-  margin: 0 0 1rem;
-}
+  .code-block-language {
+    font-family: var(--site-code-fontFamily);
+    user-select: none;
+    font-size: 0.8125rem;
+    color: var(--site-base-fgColor-alt);
+    opacity: 1;
+    transition: opacity 0.25s;
 
-iframe.embedded-dartpad {
-  resize: vertical;
-  width: 100%;
-}
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    z-index: 5;
 
-pre.embedded-dartpad {
-  overflow: auto;
-}
+    .highlight-languages .language-dart & {
+      color: var(--site-primary-color);
+    }
 
-.file-tree {
-  --file-tree-bg: var(--site-inset-bgColor);
-  --file-tree-text: var(--site-base-fgColor);
-  --file-tree-icon: var(--site-base-fgColor-alt);
-  --file-tree-highlight: var(--site-link-fgColor);
+    .highlight-languages .language-js & {
+      color: #f1a85a;
+    }
 
-  font-family: var(--site-code-fontFamily); 
+    .highlight-languages .language-swift & {
+      color: #f05137;
+    }
 
-  border: 1px solid var(--site-inset-borderColor);
-  margin-block-start: 1rem;
-  margin-block-end: 1rem;
+    .highlight-languages :not(.has-tag) & {
+      font-size: 0.875rem;
+      left: 6px;
+      right: unset;
+    }
+  }
 
-  details {
-    margin: unset;
+  .code-block-tag {
+    font-family: var(--site-code-fontFamily);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    position: absolute;
+    top: 3px;
+    left: 6px;
 
-    summary {
-      font-weight: unset;
-      user-select: unset;
+    .tag-good &, .tag-passes-sa &, .tag-runtime-success & {
+      color: var(--site-alert-tip-color);
+    }
+
+    .tag-bad &, .tag-fails-sa &, .tag-runtime-fail & {
+      color: var(--site-alert-error-color);
+    }
+  }
+
+  .code-block-wrapper {
+    margin-block-start: 1rem;
+    margin-block-end: 1rem;
+    border: 1px solid var(--site-inset-borderColor);
+    background-color: var(--site-inset-bgColor);
+
+    .code-block-header {
+      background-color: var(--site-raised-bgColor);
+      border-bottom: 1px solid var(--site-inset-borderColor);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: 0.75rem 0.5rem 0.67rem 1rem;
+    }
+
+    .code-block-body {
+      position: relative;
+      background: none;
+
+      .copy-button {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        z-index: 10;
+
+        opacity: 0;
+        transition: opacity 0.4s;
+
+        &:hover, &:focus, &:active {
+          opacity: 1;
+        }
+      }
+
+      &:hover, &:focus-within {
+        .code-block-language {
+          opacity: 0;
+        }
+
+        .copy-button {
+          opacity: 1;
+        }
+      }
+
+      // TODO(parlough): Consider bringing some background highlighting back.
+      //&.tag-good, &.tag-passes-sa, &.tag-runtime-success {
+      //  background-color: #f1fbf9;
+      //}
+      //
+      //&.tag-bad, &.tag-fails-sa, &.tag-runtime-fail {
+      //  background-color: #fef3f6;
+      //}
+    }
+
+    &:has(:focus-visible) {
+      border-color: var(--site-primary-color);
+    }
+
+    pre {
+      margin-bottom: 0;
+      padding-right: 0;
+      padding-left: 0;
+      overflow-x: auto;
+
+      &:not([lang="console"]) {
+        line-height: 1.8;
+      }
+
+      code {
+        display: block;
+        min-width: fit-content;
+        width: 100%;
+      }
+    }
+  }
+
+  // Reserve the same space before and after DartPad hydration.
+  .embedded-dartpad {
+    display: block;
+    border: 1px solid var(--site-inset-borderColor);
+    margin: 0 0 1rem;
+  }
+
+  iframe.embedded-dartpad {
+    resize: vertical;
+    width: 100%;
+  }
+
+  pre.embedded-dartpad {
+    overflow: auto;
+  }
+
+  .file-tree {
+    --file-tree-bg: var(--site-inset-bgColor);
+    --file-tree-text: var(--site-base-fgColor);
+    --file-tree-icon: var(--site-base-fgColor-alt);
+    --file-tree-highlight: var(--site-link-fgColor);
+
+    font-family: var(--site-code-fontFamily); 
+
+    border: 1px solid var(--site-inset-borderColor);
+    margin-block-start: 1rem;
+    margin-block-end: 1rem;
+
+    details {
+      margin: unset;
+
+      summary {
+        font-weight: unset;
+        user-select: unset;
+      }
     }
   }
 }
