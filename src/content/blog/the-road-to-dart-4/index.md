@@ -4,26 +4,27 @@ description: >-
   Prepare your Dart apps and packages for Dart 4 by moving past pre-3.0
   language versions, removing legacy dependencies, and tracking upcoming
   deprecations.
-publishDate: 2026-12-14
+publishDate: 2026-12-16
 author: kevmoo
 image: images/road-to-dart-4.webp
 category: announcements
 layout: blog
 ---
 
-Dart 4 is on the horizon, and we're starting the preparation work early.
-This upcoming major release—tentatively scheduled for Q2 2027—focuses on
-removing long-standing legacy APIs,
-unsupported architectures, and pre-3.0 language compatibility layers
-so the SDK stays fast, and the API surface stays compact and understandable.
+It's been nearly four years since Dart 3 brought sound null safety to the
+ecosystem.
+Now Dart 4 is on the horizon (tentatively scheduled for Q2 2027),
+and we're starting the preparation work early.
+This major release focuses on clearing out long-standing legacy APIs,
+unsupported architectures, and pre-3.0 language versions
+so the SDK stays fast and the API surface remains compact and understandable.
 
 <DashImage src="images/road-to-dart-4.webp" alt="Illustrated winding road over green hills leading toward a glowing Dart logo on the horizon, with traffic cones, a small barricade, and a green highway sign pointing ahead to Dart 4." />
 
-To give you a single place to track what's changing and what you can do now,
-we published a new living preparation guide at [dart.dev/dart-4][dart-4-short]
-([Prepare for Dart 4][dart-4]).
+To give you a single place to track what's changing and what you can do today,
+we published the living [Prepare for Dart 4][dart-4] guide.
 Bookmark it for confirmed removals, SDK constraint guidance,
-and copy-paste migration commands as Dart 4 develops.
+and step-by-step migration instructions as Dart 4 develops.
 
 :::flutter-note
 This post and [Prepare for Dart 4][dart-4] cover Dart language,
@@ -34,96 +35,102 @@ refer to the [Flutter breaking changes documentation][flutter-breaking-changes].
 
 [flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
 
-## Why Dart 4 drops legacy weight
+## Why we're cleaning up the SDK
 
-Maintaining legacy browser libraries, runtime reflection,
-32-bit x86 builds, and pre-3.0 language modes adds ongoing cost
-across pub, the analyzer, the Dart VM, and the web compilers.
-Clearing out deprecated surfaces simplifies the toolchain and leaves
-a smaller, tighter API surface that is easier for both developers and
-coding agents to work with.
-It also aligns Dart web code with modern JavaScript interop and WebAssembly
-so the language can keep moving forward.
+We know breaking changes take real effort, so we're sharing these updates
+well ahead of time.
+Clearing out old browser libraries, runtime reflection, and pre-3.0 language
+modes simplifies the toolchain and lets us ship new Dart features faster.
+It also leaves a smaller, cleaner API surface that's easier for both
+developers and AI coding agents to work with, while aligning Dart web apps
+with modern JavaScript interop and WebAssembly.
 
-Dart 4 is still in development.
-This post highlights confirmed changes you can act on using Dart 3.14 and later,
-and we'll update [Prepare for Dart 4][dart-4] as deprecations finalize
-and implementation changes land.
+Unlike Dart 3's null safety transition, Dart 4 keeps support for every
+Dart 3.x language version.
+If your project already targets Dart 3.0 or later and avoids legacy web
+libraries and `dart:mirrors`, you're already in good shape.
+This post highlights confirmed removals you can prepare for on Dart 3.14 and
+later, and we'll keep [Prepare for Dart 4][dart-4] updated as we get closer
+to beta.
 
-## Move past pre-3.0 language versions
+## Dart 4 requires language version 3.0 or later
 
-Dart 4 removes support for [language versions][] earlier than `3.0`
-across pub, the analyzer, and all compilers and runtimes
-([`dart-lang/sdk#65203`][sdk-65203]).
-All Dart 3.x language versions (`3.0` and later, covering roughly four years
-of releases since May 2023) remain supported in Dart 4.
+The biggest shift in Dart 4 is raising the minimum supported
+[language version][language versions] to `3.0` across Pub, the analyzer,
+and all Dart compilers and runtimes.
+Every Dart 3.x language version remains supported, covering roughly four
+years of releases since May 2023.
 
-A package's language version is derived from the lower bound of its
+A package's language version comes from the lower bound of its
 `environment.sdk` constraint in `pubspec.yaml`.
 A constraint like `sdk: '>=2.19.0 <4.0.0'` lets a package resolve on a
 Dart 3 SDK, but one common trap is assuming it also opts the package into
 a Dart 3 language version.
-Instead, it still compiles as language version `2.19` and will fail to
+Instead, the package still compiles as language version `2.19` and won't
 resolve in Dart 4.
-Libraries with per-library overrides earlier than `3.0`
-(such as `// @dart=2.19`) will also fail analysis and compilation.
 
-```yaml
-# Still language version 2.19 (won't resolve in Dart 4):
-environment:
-  sdk: '>=2.19.0 <4.0.0'
+For example, updating a `2.19` constraint to Dart 3 in `pubspec.yaml`
+looks like this:
 
-# Opts into Dart 3 language semantics (ready for the 3.0 cutoff):
-environment:
-  sdk: ^3.12.0
+```diff title="pubspec.yaml"
+ environment:
+-  sdk: '>=2.19.0 <4.0.0'
++  sdk: ^3.12.0
 ```
 
-Raise your lower bound to at least `^3.0.0`—and consider targeting
-a recent release such as `^3.12.0` for published packages (or `^3.14.0` for apps)
-to pick up newer language features and formatting.
-At the same time, keep your upper bound at `<4.0.0`
-(which `^3.x.y` sets automatically).
-Don't publish packages with `<5.0.0` ahead of Dart 4 beta;
-we'll publish official SDK upper-bound compatibility guidance at
-[Set SDK constraints for Dart 4][sdk-constraints] before beta.
+Libraries with per-library overrides earlier than `3.0`
+(such as `// @dart=2.19`) also fail analysis and compilation in Dart 4.
+
+Set your SDK constraint to at least `^3.0.0`, and consider targeting a recent
+release such as `^3.12.0` for published packages (or `^3.14.0` for apps) to
+pick up newer language features and formatting.
+Keep your upper bound at `<4.0.0`, which `^3.x.y` sets automatically.
+Don't publish packages with `<5.0.0` before Dart 4 beta, because unversioned
+changes in untested builds can break downstream users.
+We'll publish official upper-bound guidance at
+[Set SDK constraints for Dart 4][sdk-constraints] ahead of beta.
+
+If you maintain an app, run `dart pub outdated` to spot dependencies still
+pinned below `3.0.0`.
 For full migration steps, refer to
 [Migrate from pre-3.0 language versions][language-version].
 
 [language versions]: /language/versioning
-[sdk-65203]: {{site.repo.dart.sdk}}/issues/65203
 [language-version]: /resources/dart-4-migration#language-version
 
-## Key removals you can prepare for now
+## What else is leaving the SDK
 
-Each of the following changes links to full migration steps and
-tracking issues on [Prepare for Dart 4][dart-4].
+Beyond language versions, a handful of long-deprecated libraries and tools
+are also leaving the SDK.
+Each linked item points to full migration steps and tracking issues on
+[Prepare for Dart 4][dart-4].
 
-### Preparing for Dart 3.15
+### Dart 3.15 (expected February 2027)
 
-- **[Stop using legacy web and JavaScript interop libraries][legacy-web].**
-  Dart 3.15—the next stable release, expected in February 2027—disables
-  legacy web and JS libraries (such as `dart:html`, `dart:js`, and
-  `package:js`) by default, before Dart 4 removes them completely.
-  Test your web builds on Dart 3.14 now and migrate to the modern web and JS
-  packages (if you hit a blocker on Dart 3.15, you can temporarily opt back in
-  with `--deprecated-js-interop`).
+Dart 3.15 disables
+[legacy web and JavaScript interop libraries][legacy-web] (such as `dart:html`,
+`dart:js`, and `package:js`) by default before Dart 4 removes them completely.
+Test your web builds on Dart 3.14 now and migrate to `package:web` and
+`dart:js_interop`, which also unlocks WebAssembly support.
 
-### Preparing for Dart 4
+### Dart 4 (tentatively Q2 2027)
 
 - **[Move off `dart:mirrors`][dart-mirrors].**
-  Runtime reflection is deprecated in Dart 3.14 and removed in Dart 4.
-  Audit direct and transitive dependencies and switch to static alternatives
-  or code generation.
+  Dart 3.14 deprecates runtime reflection, and Dart 4 removes it.
+  If you build Dart VM apps or packages, check direct and transitive
+  dependencies and switch to static alternatives or code generation.
 - **[Switch from `dart pub global` to `dart install`][pub-global].**
-  The `dart pub global` commands are discontinued in Dart 4 in favor of
-  `dart install` and `dart run <package>@`.
+  Dart 4 discontinues `dart pub global` commands in favor of `dart install`
+  and one-off execution with `dart run <package>@`.
   Update your local workflows and CI scripts.
 - **[Remove `package:dart_internal`][dart-internal].**
   This package is discontinued and won't support Dart 4.
-  Remove any direct or transitive dependencies.
-- **[Move off 32-bit IA32 builds][ia32].**
-  Remaining 32-bit x86 VM support is removed in Dart 4.
-  Migrate any remaining 32-bit builds or CI runners to x64 or ARM64.
+  It's often pulled in transitively by older packages, so audit your dependency
+  tree and remove any remaining references.
+- **[Move off 32-bit x86 (IA32) VM builds][ia32].**
+  Dart 4 removes remaining 32-bit x86 VM support (32-bit ARM targets aren't
+  affected).
+  Migrate any 32-bit x86 builds or CI runners to x64 or ARM64.
 
 [legacy-web]: /resources/dart-4-migration#legacy-web
 [dart-mirrors]: /resources/dart-4-migration#dart-mirrors
@@ -131,43 +138,48 @@ tracking issues on [Prepare for Dart 4][dart-4].
 [dart-internal]: /resources/dart-4-migration#dart-internal
 [ia32]: /resources/dart-4-migration#ia32
 
-## Start preparing on Dart 3.14
+## Get a head start on Dart 3.14
 
-Work through the copy-paste checklist on
-[Prepare your project][how-to-prepare] using Dart 3.14 or later.
-If your package already specifies a `3.0.0` or later SDK lower bound,
-run [`dart migrate`][] to step forward across Dart 3.x releases
-(Pub workspaces aren't yet supported), and use [`dart analyze`][] and
-[`dart fix`][] to clear warnings early.
+You don't need to wait for Dart 4 beta to see where your project stands.
+Start with the audit checklist in [Prepare your project][how-to-prepare]
+using Dart 3.14 or later, and run [`dart analyze`][] and [`dart fix`][] to
+catch and clear deprecation warnings early.
+If your package already has a `3.0.0` or later SDK lower bound, you can also
+run [`dart migrate`][] to step smoothly across Dart 3.x releases
+(note that Pub workspaces aren't supported yet).
 
 [how-to-prepare]: /resources/dart-4-migration#how-to-prepare
 [`dart migrate`]: /tools/dart-migrate
 [`dart analyze`]: /tools/dart-analyze
 [`dart fix`]: /tools/dart-fix
 
-## What's ahead
+## The road ahead
 
-We'll roll out migration checks and updates across the upcoming releases:
+Here's how migration checks and updates roll out across Dart 3.14 and
+upcoming releases:
 
-- **Dart 3.14:** Opt-in `--no-deprecated-js-interop` checks,
-  `dart:mirrors` deprecation warnings, `dart migrate` for `>=3.0.0` packages,
-  and the living [Prepare for Dart 4][dart-4] guide.
-- **Dart 3.15 (expected in February 2027):** `--no-deprecated-js-interop`
-  becomes the default (with `--deprecated-js-interop` as a temporary opt-in),
-  and finalized deprecation details are published on
-  [Prepare for Dart 4][dart-4].
-- **Dart 4 beta:** Official SDK upper-bound compatibility guidance
-  published at [Set SDK constraints for Dart 4][sdk-constraints],
-  alongside pre-release SDK builds for end-to-end testing.
-- **Dart 4 stable:** Removals take effect and
-  [Prepare for Dart 4][dart-4] becomes the Dart 4 migration guide.
+- **Dart 3.14 (available now).** Adds opt-in `--no-deprecated-js-interop`
+  checks, `dart:mirrors` deprecation warnings, `dart migrate` for `>=3.0.0`
+  packages, and the living [Prepare for Dart 4][dart-4] guide.
+- **Dart 3.15 (expected in February 2027).** Makes `--no-deprecated-js-interop`
+  the default (with `--deprecated-js-interop` as a temporary opt-in) and
+  publishes finalized deprecation details on [Prepare for Dart 4][dart-4].
+- **Dart 4 beta.** Publishes official SDK upper-bound guidance at
+  [Set SDK constraints for Dart 4][sdk-constraints] alongside pre-release
+  SDK builds for end-to-end testing.
+- **Dart 4 stable (tentatively Q2 2027).** Completes these removals and
+  transitions [Prepare for Dart 4][dart-4] into the Dart 4 migration guide.
 
-Bookmark [dart.dev/dart-4][dart-4-short], [update to Dart 3.14][get-dart],
-and report any migration blockers on the
-[Dart SDK issue tracker][sdk-issues].
+Preparing the ecosystem for a major release is a shared effort, and we
+appreciate everyone who maintains packages and tests early.
+Bookmark [dart.dev/dart-4][dart-4-short], [update to Dart 3.14][get-dart]
+(or run [`flutter upgrade`][flutter-upgrade]), and report any migration
+blockers on the [Dart SDK issue tracker][sdk-issues] so we can smooth out
+bumps on the road to Dart 4 together.
 
 [dart-4]: /resources/dart-4-migration
 [dart-4-short]: {{site.url}}/dart-4
 [sdk-constraints]: /resources/dart-4-migration#sdk-constraints
 [get-dart]: /get-dart
 [sdk-issues]: {{site.repo.dart.sdk}}/issues
+[flutter-upgrade]: {{site.flutter-docs}}/install/upgrade
