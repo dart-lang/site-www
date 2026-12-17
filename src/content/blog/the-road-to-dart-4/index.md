@@ -35,10 +35,11 @@ refer to the [Flutter breaking changes documentation][flutter-breaking-changes].
 
 [flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
 
-## Why we're cleaning up the SDK
+## Why evolving the SDK matters
 
-We know breaking changes take real effort, so we're sharing these updates
-well ahead of time.
+We know breaking changes take real effort, so we make them intentionally
+when they deliver real value to developers and the ecosystem,
+and we're sharing these updates well ahead of time.
 Clearing out old browser libraries, runtime reflection, and pre-3.0 language
 modes simplifies the toolchain and lets us ship new Dart features faster.
 It also leaves a smaller, cleaner API surface that's easier for both
