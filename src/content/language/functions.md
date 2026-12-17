@@ -356,7 +356,7 @@ for (var item in uppercaseList) {
 Click **Run** to execute the code.
 
 <?code-excerpt "misc/test/language_tour/functions_test.dart (anonymous-function-main)"?>
-```dartpad
+```dartpad dependencies="{}"
 void main() {
   const list = ['apples', 'bananas', 'oranges'];
 

@@ -8,6 +8,9 @@ description: >-
 
 Dart 4 removes legacy APIs, 32-bit IA32 support,
 and language versions earlier than 3.0.
+
+Dart 4 is tentatively scheduled for release in Q2'2027.
+
 Use this guide on Dart 3.14 and later to audit your project
 and migrate affected code before Dart 4 ships.
 
