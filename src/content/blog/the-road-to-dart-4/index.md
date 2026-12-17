@@ -4,7 +4,7 @@ description: >-
   Prepare your Dart apps and packages for Dart 4 by moving past pre-3.0
   language versions, removing legacy dependencies, and tracking upcoming
   deprecations.
-publishDate: 2026-12-16
+publishDate: 2026-12-17
 author: kevmoo
 image: images/road-to-dart-4.webp
 category: announcements
@@ -19,7 +19,7 @@ This major release focuses on clearing out long-standing legacy APIs,
 unsupported architectures, and pre-3.0 language versions
 so the SDK stays fast and the API surface remains compact and understandable.
 
-<DashImage src="images/road-to-dart-4.webp" alt="Illustrated winding road over green hills leading toward a glowing Dart logo on the horizon, with traffic cones, a small barricade, and a green highway sign pointing ahead to Dart 4." />
+<DashImage src="images/road-to-dart-4.webp" alt="3D illustration of Dash wearing a backpack walking along a winding blue road over rolling blue hills toward a white Dart 4 signpost topped with the Dart logo." />
 
 To give you a single place to track what's changing and what you can do today,
 we published the living [Prepare for Dart 4][dart-4] guide.
