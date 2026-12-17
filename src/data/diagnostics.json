@@ -863,6 +863,14 @@
     "previousNames": []
   },
   {
+    "id": "avoid_parentheses_in_comment_references",
+    "description": "_Comment references shouldn't have parentheses._",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a reference in a\ndocumentation comment has parentheses after the name, such as `()` in\n`[foo()]` or `(int max)` in `[nextInt(int max)]`.\n\nA comment reference names a declaration; it can't have an argument list\nor a formal parameter list. The text between the parentheses isn't\nchecked.\n\n## Example\n\nThe following code produces this diagnostic because the reference to\n`foo` has parentheses:\n\n```dart\n/// Calls [foo[!()!]].\nvoid f() {}\n\nvoid foo() {}\n```\n\n## Common fixes\n\nRemove the parentheses:\n\n```dart\n/// Calls [foo].\nvoid f() {}\n\nvoid foo() {}\n```\n\nIf the reference is to a class, and the intent is to reference its\nunnamed constructor, then use `.new`:\n\n```dart\n/// Creates a [C.new].\nC f() => C();\n\nclass C {}\n```\n",
+    "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
     "id": "avoid_positional_boolean_parameters",
     "description": "_'bool' parameters should be named parameters._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a non-overriding, public\nfunction has two or more positional parameters of type `bool`.\n\nA function with multiple positional Boolean parameters can be a source of\nambiguity at call sites because the purpose of the specified\nBoolean values might not be clear from the values alone.\nNamed parameters make their intent explicit.\n\n## Example\n\nThe following code produces this diagnostic because\nthe function `f` has two positional parameters with a type of `bool`:\n\n```dart\nvoid f(bool a, [!bool b!]) {}\n```\n\n## Common fixes\n\nConvert all of the positional parameters to be named parameters (possibly\nexcepting one):\n\n```dart\nvoid f(bool a, {bool b = false}) {}\n```\n",
@@ -2099,6 +2107,14 @@
     "previousNames": []
   },
   {
+    "id": "deprecated_language_version_override",
+    "description": "_The language version {0} is deprecated._",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a language version override\ncomment selects a language version before 3.0.\n\nSupport for language versions before 3.0 will be removed in Dart 4.0.\n\n## Example\n\nThe following code produces this diagnostic because the language version\noverride selects the language version 2.19:\n\n```dart\n[!// @dart = 2.19!]\nint x = 0;\n```\n\n## Common fixes\n\nMigrate the code of the library to Dart 3, as described in the\n[Dart 3 migration guide](https://dart.dev/resources/dart-3-migration),\nand remove the language version override:\n\n```dart\nint x = 0;\n```\n",
+    "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
     "id": "deprecated_lint",
     "description": "_The lint rule '{0}' is deprecated and shouldn't be enabled._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when an enabled lint rule is\ndeprecated.\n\n## Example\n\nThe following code produces this diagnostic because the rule\n`always_specify_types` is deprecated:\n\n```yaml\n// %uri=\"analysis_options.yaml\"\nlinter:\n  rules:\n    - [!always_specify_types!]\n    - annotate_overrides\n```\n\n## Common fixes\n\nIf a replacement rule exists, enable it:\n\n```yaml\n// %uri=\"analysis_options.yaml\"\nlinter:\n  rules:\n    - annotate_overrides\n    - specify_nonobvious_property_types\n```\n\nIf no replacement rule exists, remove the deprecated lint rule from the\nlist:\n\n```yaml\n// %uri=\"analysis_options.yaml\"\nlinter:\n  rules:\n    - annotate_overrides\n```\n",
@@ -2153,6 +2169,14 @@
     "previousNames": []
   },
   {
+    "id": "deprecated_package_language_version",
+    "description": "_The SDK constraint sets the package language version to {0}, which is deprecated._",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when the lower bound of the SDK\nconstraint in a `pubspec.yaml` file sets the language version of the\npackage to a version before 3.0. The language version of a package is\nthe major and minor version of the lower bound of its SDK constraint.\n\nSupport for language versions before 3.0 will be removed in Dart 4.0.\n\n## Example\n\nThe following code produces this diagnostic because the lower bound of\nthe SDK constraint is `2.19.0`, so the language version of the package is\n2.19:\n\n```yaml\nname: example\nenvironment:\n  sdk: [!^2.19.0!]\n```\n\n## Common fixes\n\nMigrate the code of the package to Dart 3, as described in the\n[Dart 3 migration guide](https://dart.dev/resources/dart-3-migration),\nand change the lower bound of the SDK constraint to `3.0.0` or later:\n\n```yaml\nname: example\nenvironment:\n  sdk: ^3.0.0\n```\n",
+    "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
     "id": "deprecated_subclass",
     "description": "_Subclassing '{0}' is deprecated._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a class annotated with\n`@Deprecated.subclass` is used in the `extends` clause of a class\ndeclaration, or the `implements` clause of a class or enum declaration.\n\nThis annotation indicates that extending or implementing the annotated\nclass is deprecated and will soon be removed. This change will likely be\nenforced by marking the class with `final` or `sealed`.\n\n## Example\n\nIf the library `p` defines a class annotated with `@Deprecated.subclass`:\n\n```dart\n@Deprecated.subclass()\nclass C {}\n```\n\nThen, in any library other than `p`, the following code produces this\ndiagnostic:\n\n```dart\nimport 'package:p/p.dart';\n\nclass D extends [!C!] {}\n```\n\n## Common fixes\n\nFollow any specific instructions provided in the `@Deprecated.subclass`\nannotation. Otherwise, remove the relevant `extends` clause or remove the\nclass name from the `implements` clause:\n\n```dart\nclass D {}\n```\n",
@@ -2171,7 +2195,7 @@
   {
     "id": "deprecated_web_configuration",
     "description": "_'dart:{0}' is deprecated and shouldn't be used as an import/export configuration._",
-    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a deprecated library is used in\nan import configuration. The following web libraries are deprecated:\n'dart:html', 'dart:indexed_db', 'dart:js', 'dart:js_util', 'dart:svg',\n'dart:web_audio', 'dart:web_gl'.\n\n## Example\n\nGiven a package containing a file named `a.dart`:\n\n```dart\nclass C {}\n```\n\na file named `a_io.dart`:\n\n```dart\nclass C {}\n```\n\nand a file named `a_web.dart`:\n\n```dart\nclass C {}\n```\n\nThe following code produces this diagnostic because the configuration uses\nthe dotted identifier `dart.library.html`:\n\n```dart\nimport 'src/a.dart'\n    if (dart.library.io) 'src/a_io.dart'\n    if ([!dart.library.html!]) 'src/a_web.dart';\n\nvar c = C();\n```\n\n## Common fixes\n\nThe typical fix is to use the `dart.library.js_interop` configuration:\n\n```dart\nimport 'src/a.dart'\n    if (dart.library.io) 'src/a_io.dart'\n    if (dart.library.js_interop) 'src/a_web.dart';\n\nvar c = C();\n```\n",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a deprecated library is used in\nan import or export configuration that is not preceded by a satisfied\n`dart.library.js_interop`, `dart.library.js_interop_unsafe`, or\n`dart.library.ui_web` configuration on the same directive. The following\nweb libraries are deprecated: 'dart:html', 'dart:indexed_db', 'dart:js',\n'dart:js_util', 'dart:svg', 'dart:web_audio', 'dart:web_gl'.\n\n## Example\n\nGiven a package containing a file named `a.dart`:\n\n```dart\nclass C {}\n```\n\na file named `a_io.dart`:\n\n```dart\nclass C {}\n```\n\nand a file named `a_web.dart`:\n\n```dart\nclass C {}\n```\n\nThe following code produces this diagnostic because the configuration uses\nthe dotted identifier `dart.library.html`:\n\n```dart\nimport 'src/a.dart'\n    if (dart.library.io) 'src/a_io.dart'\n    if ([!dart.library.html!]) 'src/a_web.dart';\n\nvar c = C();\n```\n\n## Common fixes\n\nThe typical fix is to use the `dart.library.js_interop` configuration:\n\n```dart\nimport 'src/a.dart'\n    if (dart.library.io) 'src/a_io.dart'\n    if (dart.library.js_interop) 'src/a_web.dart';\n\nvar c = C();\n```\n",
     "hasDocumentation": true,
     "fromLint": false,
     "previousNames": []
@@ -4042,7 +4066,7 @@
   {
     "id": "inconsistent_language_version_override",
     "description": "_Parts must have exactly the same language version override as the library._",
-    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a [part file][] has a language\nversion override comment that specifies a different language version than\nthe one being used for the library to which the part belongs.\n\n## Example\n\nGiven a [part file][] named `part.dart` that contains the following:\n\n```dart\n// @dart = 2.14\npart of 'test.dart';\n```\n\nThe following code produces this diagnostic because the parts of a library\nmust have the same language version as the defining compilation unit:\n\n```dart\n// @dart = 2.15\npart [!'part.dart'!];\n```\n\n## Common fixes\n\nRemove the language version override from the [part file][], so that it\nimplicitly uses the same version as the defining compilation unit:\n\n```dart\npart of 'test.dart';\n```\n\nIf necessary, either adjust the language version override in the defining\ncompilation unit to be appropriate for the code in the part, or migrate\nthe code in the [part file][] to be consistent with the new language\nversion.\n\n[part file]: /resources/glossary#part-file\n",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a [part file][] has a language\nversion override comment that specifies a different language version than\nthe one being used for the library to which the part belongs.\n\n## Example\n\nGiven a [part file][] named `part.dart` that contains the following:\n\n```dart\n// @dart = 3.0\npart of 'test.dart';\n```\n\nThe following code produces this diagnostic because the parts of a library\nmust have the same language version as the defining compilation unit:\n\n```dart\n// @dart = 3.1\npart [!'part.dart'!];\n```\n\n## Common fixes\n\nRemove the language version override from the [part file][], so that it\nimplicitly uses the same version as the defining compilation unit:\n\n```dart\npart of 'test.dart';\n```\n\nIf necessary, either adjust the language version override in the defining\ncompilation unit to be appropriate for the code in the part, or migrate\nthe code in the [part file][] to be consistent with the new language\nversion.\n\n[part file]: /resources/glossary#part-file\n",
     "hasDocumentation": true,
     "fromLint": false,
     "previousNames": []
@@ -4674,7 +4698,7 @@
   {
     "id": "invalid_language_version_override",
     "description": "_The Dart language version override comment can't be followed by any non-whitespace characters._\n\n_The Dart language version override comment must be specified with a version number, like '2.0', after the '=' character._\n\n_The Dart language version override comment must be specified with an '=' character._\n\n_The Dart language version override comment must be specified with exactly two slashes._\n\n_The Dart language version override comment must be specified with the word 'dart' in all lower case._\n\n_The Dart language version override number can't be prefixed with a letter._\n\n_The Dart language version override number must begin with '@dart'._\n\n_The language version override can't specify a version greater than the latest known language version: {0}.{1}._\n\n_The language version override must be specified before any declaration or directive._",
-    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a comment that appears to be an\nattempt to specify a language version override doesn't conform to the\nrequirements for such a comment. For more information, see\n[Per-library language version selection](https://dart.dev/resources/language/evolution#per-library-language-version-selection).\n\n## Example\n\nThe following code produces this diagnostic because the word `dart` must\nbe lowercase in such a comment and because there's no equal sign between\nthe word `dart` and the version number:\n\n```dart\n[!// @Dart 2.13!]\n```\n\n## Common fixes\n\nIf the comment is intended to be a language version override, then change\nthe comment to follow the correct format:\n\n```dart\n// @dart = 2.13\n```\n",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a comment that appears to be an\nattempt to specify a language version override doesn't conform to the\nrequirements for such a comment. For more information, see\n[Per-library language version selection](https://dart.dev/resources/language/evolution#per-library-language-version-selection).\n\n## Example\n\nThe following code produces this diagnostic because the word `dart` must\nbe lowercase in such a comment and because there's no equal sign between\nthe word `dart` and the version number:\n\n```dart\n[!// @Dart 3.0!]\n```\n\n## Common fixes\n\nIf the comment is intended to be a language version override, then change\nthe comment to follow the correct format:\n\n```dart\n// @dart = 3.0\n```\n",
     "hasDocumentation": true,
     "fromLint": false,
     "previousNames": []
@@ -4766,7 +4790,7 @@
   {
     "id": "invalid_override_of_non_virtual_member",
     "description": "_The member '{0}' is declared non-virtual in '{1}' and can't be overridden in subclasses._",
-    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a member of a class, mixin, or\nenum overrides a member that has the `@nonVirtual` annotation on it.\n\n## Example\n\nThe following code produces this diagnostic because the method `m` in `B`\noverrides the method `m` in `A`, and the method `m` in `A` is annotated\nwith the `@nonVirtual` annotation:\n\n```dart\nimport 'package:meta/meta.dart';\n\nclass A {\n  @nonVirtual\n  void m() {}\n}\n\nclass B extends A {\n  @override\n  void [!m!]() {}\n}\n```\n\n## Common fixes\n\nIf the annotation on the method in the superclass is correct (the method\nin the superclass is not intended to be overridden), then remove or rename\nthe overriding method:\n\n```dart\nimport 'package:meta/meta.dart';\n\nclass A {\n  @nonVirtual\n  void m() {}\n}\n\nclass B extends A {}\n```\n\nIf the method in the superclass is intended to be overridden, then remove\nthe `@nonVirtual` annotation:\n\n```dart\nclass A {\n  void m() {}\n}\n\nclass B extends A {\n  @override\n  void m() {}\n}\n```\n",
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when a concrete instance member of\na class or enum, or a concrete member of a mixin applied in a `with`\nclause, overrides a concrete member in the superclass chain that has the\n`@nonVirtual` annotation on it.\n\n## Example\n\nThe following code produces this diagnostic because the method `m` in `B`\noverrides the method `m` in `A`, and the method `m` in `A` is annotated\nwith the `@nonVirtual` annotation:\n\n```dart\nimport 'package:meta/meta.dart';\n\nclass A {\n  @nonVirtual\n  void m() {}\n}\n\nclass B extends A {\n  @override\n  void [!m!]() {}\n}\n```\n\n## Common fixes\n\nIf the annotation on the method in the superclass is correct (the method\nin the superclass is not intended to be overridden), then remove or rename\nthe overriding method:\n\n```dart\nimport 'package:meta/meta.dart';\n\nclass A {\n  @nonVirtual\n  void m() {}\n}\n\nclass B extends A {}\n```\n\nIf the method in the superclass is intended to be overridden, then remove\nthe `@nonVirtual` annotation:\n\n```dart\nclass A {\n  void m() {}\n}\n\nclass B extends A {\n  @override\n  void m() {}\n}\n```\n",
     "hasDocumentation": true,
     "fromLint": false,
     "previousNames": []
@@ -6319,7 +6343,8 @@
   {
     "id": "no_literal_bool_comparisons",
     "description": "_Unnecessary comparison to a boolean literal._",
-    "hasDocumentation": false,
+    "documentation": "## Description\n\nThe analyzer produces this diagnostic when\nan equality operator (`==` or `!=`) or\na logical operator (`&&`, `||`, `&`, `|`, or `^`)\ncompares or combines a boolean literal with an operand whose\nstatic type is the non-nullable type `bool`.\n\nThe analyzer doesn't report this diagnostic when\nthe static type of the other operand is `bool?`\nbecause the comparison produces a `bool` even when the operand is `null`.\n\n## Examples\n\nThe following code produces this diagnostic because\nit compares the parameter `b`, which has the type `bool`,\nto the literal `true`:\n\n```dart\nbool f(bool b) => b == [!true!];\n```\n\nThe following code produces this diagnostic because\nit compares the parameter `b`, which has the type `bool`,\nto the literal `false`:\n\n```dart\nbool f(bool b) => b == [!false!];\n```\n\nThe following code produces this diagnostic because\nit uses the `||` operator to combine the parameter `b`,\nwhich has the type `bool`, with the literal `true`:\n\n```dart\nbool f(bool b) => b || [!true!];\n```\n\n## Common fixes\n\nIf the comparison (`b == true` in the first example),\nor a logical operation such as `b && true`,\nalways has the same value as the non-literal operand (`b`),\nthen remove the operator and the literal:\n\n```dart\nbool f(bool b) => b;\n```\n\nIf the comparison (`b == false` in the second example) always\nhas the opposite value of the non-literal operand (`b`),\nthen remove the operator and the literal,\nand apply the negation operator (`!`) to that operand:\n\n```dart\nbool f(bool b) => !b;\n```\n\nIf the logical operation (`b || true` in the third example) always\nhas the same value as the literal (`true`),\nand it's safe to skip evaluating the non-literal operand (`b`),\nthen replace the operation with the literal:\n\n```dart\nbool f(bool b) => true;\n```\n",
+    "hasDocumentation": true,
     "fromLint": true,
     "previousNames": []
   },
@@ -7080,6 +7105,13 @@
     "previousNames": []
   },
   {
+    "id": "part_across_lib_directory",
+    "description": "_The included file and the file that includes it must both be inside 'lib', or both outside of it._",
+    "hasDocumentation": false,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
     "id": "part_in_different_package",
     "description": "_The included file must be in the same package as the file that includes it._",
     "hasDocumentation": false,
@@ -7091,6 +7123,13 @@
     "description": "_The part-of directive of the included file refers to '{0}', not '{1}'._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a library attempts to include a\nfile as a part of itself when the other file is a part of a different\nlibrary.\n\n## Example\n\nGiven a file `part.dart` containing\n\n```dart\npart of 'library.dart';\n```\n\nThe following code, in any file other than `library.dart`, produces this\ndiagnostic because it attempts to include `part.dart` as a part of itself\nwhen `part.dart` is a part of a different library:\n\n```dart\npart [!'package:a/part.dart'!];\n```\n\n## Common fixes\n\nIf the library should be using a different file as a part, then change the\nURI in the part directive to be the URI of the other file.\n\nIf the [part file][] should be a part of this library, then update the URI\n(or library name) in the part-of directive to be the URI (or name) of the\ncorrect library.\n\n[part file]: /resources/glossary#part-file\n",
     "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
+    "id": "part_of_directive_not_first",
+    "description": "_The part-of directive must appear before all other directives._",
+    "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
   },
@@ -7114,6 +7153,13 @@
     "description": "_The library is unnamed. A URI is expected, not a library name '{0}', in the part-of directive._",
     "documentation": "## Description\n\nThe analyzer produces this diagnostic when a library that doesn't have a\n`library` directive (and hence has no name) contains a `part` directive\nand the `part of` directive in the [part file][] uses a name to specify\nthe library that it's a part of.\n\n## Example\n\nGiven a [part file][] named `part_file.dart` containing the following\ncode:\n\n```dart\npart of lib;\n```\n\nThe following code produces this diagnostic because the library including\nthe [part file][] doesn't have a name even though the [part file][] uses a\nname to specify which library it's a part of:\n\n```dart\npart [!'part_file.dart'!];\n```\n\n## Common fixes\n\nChange the `part of` directive in the [part file][] to specify its library\nby URI:\n\n```dart\npart of 'test.dart';\n```\n\n[part file]: /resources/glossary#part-file\n",
     "hasDocumentation": true,
+    "fromLint": false,
+    "previousNames": []
+  },
+  {
+    "id": "part_with_library_directive",
+    "description": "_A part can't have a library directive._",
+    "hasDocumentation": false,
     "fromLint": false,
     "previousNames": []
   },
