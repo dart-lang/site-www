@@ -1,0 +1,39 @@
+{
+  "migrations": [
+    {
+      "name": "dart-sdk-upgrade",
+      "description": "Upgrade a Dart package or workspace to a newer Dart SDK version by bumping the pubspec.yaml sdk constraint and applying required and optional fixes with the dart migrate CLI tool.",
+      "minDartSdk": "3.13.0",
+      "metadata": {
+        "status": "prototype",
+        "category": "sdk"
+      }
+    },
+    {
+      "name": "dart-migrate-to-checks-package",
+      "description": "Replace expect and matcher calls from package:matcher with package:checks equivalents in Dart test suites.",
+      "metadata": {
+        "status": "prototype",
+        "category": "testing"
+      }
+    },
+    {
+      "name": "pub-workspaces",
+      "description": "Convert a multi-package Dart repository to a pub workspace using a shared root pubspec.yaml and resolution: workspace.",
+      "minDartSdk": "3.6.0",
+      "metadata": {
+        "status": "prototype",
+        "category": "pub"
+      }
+    },
+    {
+      "name": "dart-js-interop",
+      "description": "Migrate legacy Dart web and JavaScript interop code from dart:html, package:js, or dart:js_util to package:web and dart:js_interop.",
+      "minDartSdk": "3.3.0",
+      "metadata": {
+        "status": "prototype",
+        "category": "web"
+      }
+    }
+  ]
+}
