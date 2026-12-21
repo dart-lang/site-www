@@ -2,8 +2,8 @@
   "migrations": [
     {
       "name": "dart-sdk-upgrade",
-      "description": "Upgrade a Dart package or workspace to a newer Dart SDK version by bumping the pubspec.yaml sdk constraint and applying required and optional fixes with the dart migrate CLI tool.",
-      "minDartSdk": "3.13.0",
+      "description": "Upgrade a Dart package to a newer Dart SDK version by bumping the pubspec.yaml sdk constraint and applying required and optional fixes with the dart migrate CLI tool.",
+      "minDartSdk": "3.14.0",
       "metadata": {
         "status": "prototype",
         "category": "sdk"
