@@ -162,6 +162,15 @@ network requests are asynchronous operations.
     The `await` keyword pauses the execution of `getWikipediaArticle` until
     the `get` call completes and returns an `http.Response` object.
 
+    Wikipedia requires each request to include a `User-Agent` header that
+    identifies your app and provides a way to contact you,
+    so pass one using the `headers` argument.
+    Requests without a descriptive `User-Agent` header
+    might fail with a `403` status code.
+    In the following code, replace `your-email@example.com` with
+    your own email address or website.
+    To learn more, check out the Wikimedia Foundation's [User-Agent policy][].
+
     After the request completes, check the `response.statusCode` to
     ensure the request was successful (a status code of `200` means OK).
     If successful, return the `response.body`, which
@@ -176,7 +185,11 @@ network requests are asynchronous operations.
         'en.wikipedia.org',
         '/api/rest_v1/page/summary/$articleTitle',
       );
-      final response = await http.get(url); // Make the HTTP request
+      // Make the HTTP request
+      final response = await http.get(
+        url,
+        headers: {'User-Agent': 'Dartpedia/0.1 (your-email@example.com)'},
+      );
 
       if (response.statusCode == 200) {
         return response.body; // Return the response body if successful
@@ -186,6 +199,8 @@ network requests are asynchronous operations.
       return 'Error: Failed to fetch article "$articleTitle". Status code: ${response.statusCode}';
     }
     ```
+
+[User-Agent policy]: https://foundation.wikimedia.org/wiki/Policy:User-Agent_policy
 
 ### Task 4: Integrate the API call into searchWikipedia
 
