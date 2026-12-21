@@ -93,7 +93,10 @@ You'll create three files:
         'en.wikipedia.org',
         '/api/rest_v1/page/random/summary',
       );
-      final http.Response response = await http.get(url);
+      final http.Response response = await http.get(
+        url,
+        headers: {'User-Agent': 'Dartpedia/0.1 (your-email@example.com)'},
+      );
       if (response.statusCode == 200) {
         final Map<String, Object?> jsonData =
             jsonDecode(response.body) as Map<String, Object?>;
@@ -111,7 +114,10 @@ You'll create three files:
         'en.wikipedia.org',
         '/api/rest_v1/page/summary/$articleTitle',
       );
-      final http.Response response = await http.get(url);
+      final http.Response response = await http.get(
+        url,
+        headers: {'User-Agent': 'Dartpedia/0.1 (your-email@example.com)'},
+      );
       if (response.statusCode == 200) {
         final Map<String, Object?> jsonData =
             jsonDecode(response.body) as Map<String, Object?>;
@@ -132,6 +138,12 @@ You'll create three files:
     - **`getRandomArticleSummary` and `getArticleSummaryByTitle`:**
       Fetch a random article summary or a specific summary by interpolating
       `articleTitle` into the endpoint path.
+    - **`User-Agent` header:**
+      As in Chapter 3, each request includes the `User-Agent` header that
+      Wikipedia requires.
+      Replace `your-email@example.com` with
+      your own email address or website
+      in this file and in the API files that follow.
     - **Typed JSON parsing:**
       Instead of returning a raw JSON string, both functions decode
       `response.body` with `jsonDecode` and pass the map to
@@ -163,7 +175,10 @@ You'll create three files:
           'search': searchTerm,
         },
       );
-      final http.Response response = await http.get(url);
+      final http.Response response = await http.get(
+        url,
+        headers: {'User-Agent': 'Dartpedia/0.1 (your-email@example.com)'},
+      );
       if (response.statusCode == 200) {
         final List<Object?> jsonData =
             jsonDecode(response.body) as List<Object?>;
@@ -216,7 +231,10 @@ You'll create three files:
           'explaintext': '',
         },
       );
-      final http.Response response = await http.get(url);
+      final http.Response response = await http.get(
+        url,
+        headers: {'User-Agent': 'Dartpedia/0.1 (your-email@example.com)'},
+      );
       if (response.statusCode == 200) {
         final Map<String, Object?> jsonData =
             jsonDecode(response.body) as Map<String, Object?>;
