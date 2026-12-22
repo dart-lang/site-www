@@ -17,7 +17,8 @@ and migrate affected code before Dart 4 ships.
 :::note Living guide
 The Dart team updates this page as deprecations finalize
 and implementation changes land.
-Bookmark [dart.dev/dart-4][] or
+Bookmark [dart.dev/dart-4][], follow the
+[tracking issue for Dart 4 breaking changes][sdk-65305], or
 check out the [Dart changelog][] for release-by-release updates.
 :::
 
@@ -28,6 +29,7 @@ refer to the [Flutter breaking changes documentation][flutter-breaking-changes].
 :::
 
 [dart.dev/dart-4]: {{site.url}}/dart-4
+[sdk-65305]: {{site.repo.dart.sdk}}/issues/65305
 [flutter-breaking-changes]: {{site.flutter-docs}}/release/breaking-changes
 
 ## Prepare your project {:#how-to-prepare}
@@ -41,8 +43,8 @@ and run the checks that apply to your project:
   lower bound (keeping `<4.0.0` as the upper bound) and
   migrate from [pre-3.0 language versions][language-version].
 - Run `dart analyze` with recommended lints enabled to find
-  [`dart:mirrors`][dart-mirrors] imports and
-  [deprecated language syntax][language-syntax].
+  [`dart:mirrors`][dart-mirrors] and [`dart:cli`][dart-cli] imports,
+  as well as [deprecated language syntax][language-syntax].
 - If you build for the web,
   test builds with `--no-deprecated-js-interop` to catch
   [legacy web and JS interop libraries][legacy-web].
@@ -59,6 +61,7 @@ and run the checks that apply to your project:
 [legacy-web]: #legacy-web
 [dart-mirrors]: #dart-mirrors
 [dart-internal]: #dart-internal
+[dart-cli]: #dart-cli
 [language-syntax]: #language-syntax
 [pub-global]: #pub-global
 [ia32]: #ia32
@@ -188,8 +191,7 @@ Dart 4 removes the legacy browser and JavaScript interop libraries.
   - **Dart 3.15 and later:** Legacy imports fail by default.
     Temporarily re-enable them using `--deprecated-js-interop`.
   - **Dart 4:** Legacy libraries and the flag are removed.
-- **Tracking issues:** [`dart-lang/sdk#63919`][sdk-63919]
-  and [`dart-lang/sdk#64523`][sdk-64523].
+- **Tracking issue:** [`dart-lang/sdk#65222`][sdk-65222].
 
 Dart 4 removes the following libraries:
 
@@ -202,8 +204,7 @@ Dart 4 removes the following libraries:
 - `dart:web_gl`
 - `package:js`
 
-[sdk-63919]: {{site.repo.dart.sdk}}/issues/63919
-[sdk-64523]: {{site.repo.dart.sdk}}/issues/64523
+[sdk-65222]: {{site.repo.dart.sdk}}/issues/65222
 
 #### Symptom {:#legacy-web-symptom}
 
@@ -371,6 +372,29 @@ To remove `package:dart_internal`:
 
 [language-4744]: {{site.repo.dart.lang}}/issues/4744
 
+### Remove `dart:cli` imports and `waitFor` flags {:#dart-cli}
+
+Dart 4 removes the deprecated `dart:cli` library and
+the `--enable-deprecated-wait-for` VM flag.
+Dart 3.4 removed `waitFor` ([`dart-lang/sdk#52121`][sdk-52121]),
+leaving `dart:cli` with no exported APIs and
+the flag with no effect.
+
+- **Scope:** Unversioned library and VM flag removal in Dart 4.
+- **Timeline:** Dart 3.4 removed `waitFor`.
+  Dart 4 removes the library and VM flag.
+- **Tracking issue:** [`dart-lang/sdk#65304`][sdk-65304].
+
+To clean up remaining references:
+
+1.  Run `dart analyze` to find any `dart:cli` imports,
+    then remove them.
+1.  Remove `--enable-deprecated-wait-for` from any scripts,
+    launch configurations, or CI workflows.
+
+[sdk-52121]: {{site.repo.dart.sdk}}/issues/52121
+[sdk-65304]: {{site.repo.dart.sdk}}/issues/65304
+
 ### Update deprecated language syntax {:#language-syntax}
 
 Two legacy syntax forms become compile-time errors
@@ -446,20 +470,23 @@ and building or running the Dart 4 VM on 32-bit x86 hosts or toolchains
 isn't supported.
 
 - **Scope:** Unversioned VM removal in Dart 4.
-- **Timeline:** SDK downloads are already discontinued on `dart.dev`.
-  Remaining VM support is removed in Dart 4.
-- **Tracking issue:** [`dart-lang/sdk#59698`][sdk-59698].
+- **Timeline:** Dart 3.8 discontinued prebuilt IA32 SDK downloads
+  ([`dart-lang/sdk#59698`][sdk-59698]).
+  Dart 4 removes remaining VM and build support.
+- **Tracking issue:** [`dart-lang/sdk#65303`][sdk-65303].
 
 Move any remaining 32-bit x86 builds, CI runners, or deployment environments
 to 64-bit architectures (x64 or ARM64).
 
 [sdk-59698]: {{site.repo.dart.sdk}}/issues/59698
+[sdk-65303]: {{site.repo.dart.sdk}}/issues/65303
 
 ## Stay up to date
 
-To follow upcoming Dart 4 changes or report migration blockers,
-check out the [Dart changelog][] or
-open an issue in the [Dart SDK repository][dart-sdk-issues].
+To track confirmed Dart 4 breaking changes,
+follow [`dart-lang/sdk#65305`][sdk-65305].
+You can also check the [Dart changelog][] or
+report migration blockers in the [Dart SDK repository][dart-sdk-issues].
 
 [Dart changelog]: /changelog
 [dart-sdk-issues]: {{site.repo.dart.sdk}}/issues
