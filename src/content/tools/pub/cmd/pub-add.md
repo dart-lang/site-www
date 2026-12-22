@@ -6,7 +6,7 @@ description: Use dart pub add to add a dependency.
 _Add_ is one of the commands of the [pub tool](/tools/pub/cmd).
 
 ```plaintext
-$ dart pub add [{dev|override}:]<package>[:<descriptor>] [[{dev|override}:]<package>[:<descriptor>] ...] [options]
+$ dart pub add [{dev|override}:]<package>[@<descriptor>] [[{dev|override}:]<package>[@<descriptor>] ...] [options]
 ```
 
 This command adds the specified packages to the `pubspec.yaml` as dependencies,
@@ -32,9 +32,9 @@ under `dependencies` in your `pubspec.yaml`.
 You can also specify a constraint or constraint range:
 
 ```console
-$ dart pub add foo:2.0.0
-$ dart pub add foo:'^2.0.0'
-$ dart pub add foo:'>=2.0.0 <3.0.1'
+$ dart pub add foo@2.0.0
+$ dart pub add "foo@^2.0.0"
+$ dart pub add "foo@>=2.0.0 <3.0.1"
 ```
 
 If the specified package is an existing dependency in your `pubspec.yaml`,
@@ -50,7 +50,7 @@ instead of as a regular dependency.
 
 ```console
 $ dart pub add dev:foo           # adds newest compatible stable version of foo
-$ dart pub add dev:foo:^2.0.0    # adds specified constraint of foo
+$ dart pub add "dev:foo@^2.0.0"  # adds specified constraint of foo
 $ dart pub add foo dev:bar       # adds regular dependency foo and dev dependency bar simultaneously
 ```
 
@@ -73,7 +73,7 @@ to use version `1.0.0` of the package,
 run the following command:
 
 ```console
-$ dart pub add override:foo:1.0.0
+$ dart pub add override:foo@1.0.0
 ```
 
 This adds the override to your `pubspec.yaml` file:
@@ -83,18 +83,24 @@ dependency_overrides:
   foo: 1.0.0
 ```
 
-<a id="source-descriptor" aria-hidden="true"></a>
+<FragmentTarget id="source-descriptor" />
 
 ## Package descriptor
 
 To specify the version or [dependency source][] when adding a dependency,
-use the [package descriptor][] syntax after the package name and a colon.
+use the [package descriptor][] syntax after the package name and an `@` symbol.
 For example, the following command adds `package:foo` as a dev dependency
-using a git repository as the dependency source:
+using a Git repository as the dependency source:
 
 ```console
-$ dart pub add dev:foo:"{git: https://github.com/foo/foo}"
+$ dart pub add "dev:foo@{git: https://github.com/foo/foo}"
 ```
+
+:::version-note
+Dart 3.12 introduced `@` as the preferred descriptor separator
+for `dart pub add`.
+The legacy colon (`:`) separator remains supported for backward compatibility.
+:::
 
 The descriptor syntax allows you to
 add multiple packages from different sources as dependencies and

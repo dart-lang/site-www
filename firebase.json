@@ -16,9 +16,16 @@
         ]
       },
       {
-        "source": "**/*.@(md|txt)",
+        "source": "**/*.@(md|txt|json)",
         "headers": [
           { "key": "X-Robots-Tag", "value": "noindex" }
+        ]
+      },
+      {
+        "source": "/assets/dartpad/*.tar.gz",
+        "headers": [
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
         ]
       },
       {
@@ -137,6 +144,7 @@
       { "source": "/dart-2", "destination": "/resources/language/evolution#dart-2-0", "type": 301 },
       { "source": "/dart-2.0", "destination": "/resources/language/evolution#dart-2-0", "type": 301 },
       { "source": "/dart-3", "destination": "/resources/dart-3-migration", "type": 301 },
+      { "source": "/dart-4", "destination": "/resources/dart-4-migration", "type": 302 },
       { "source": "/dart-by-example", "destination": "/language", "type": 301 },
       { "source": "/dart-team-packages", "destination": "/resources/dart-team-packages", "type": 301 },
       { "source": "/dart-tips{,/**}", "destination": "/effective-dart", "type": 301 },
@@ -199,6 +207,7 @@
       { "source": "/go/json-codable", "destination": "/blog/an-update-on-dart-macros-data-serialization", "type": 301 },
       { "source": "/go/content-hashes", "destination": "/resources/glossary#pub-content-hash", "type": 301 },
       { "source": "/go/core-lints", "destination": "https://pub.dev/packages/lints", "type": 301 },
+      { "source": "/go/dart-4", "destination": "/resources/dart-4-migration", "type": 302 },
       { "source": "/go/dart-fix", "destination": "/tools/dart-fix", "type": 301 },
       { "source": "/go/dart2js-info", "destination": "https://github.com/dart-lang/sdk/blob/main/pkg/dart2js_info/README.md", "type": 301 },
       { "source": "/go/dartdoc-options-file", "destination": "https://github.com/dart-lang/dartdoc#dartdoc_optionsyaml", "type": 301 },
@@ -232,6 +241,7 @@
       { "source": "/go/package-web", "destination": "/interop/js-interop/package-web", "type": 301 },
       { "source": "/go/pub-cache", "destination": "/tools/pub/cmd/pub-cache", "type": 301 },
       { "source": "/go/pub-descriptors", "destination": "/tools/pub/dependencies#package-descriptors", "type": 301 },
+      { "source": "/go/pub-global-migration", "destination": "/tools/dart-install?utm_source=dartdev&utm_medium=redir&utm_campaign=pub-global-migration", "type": 302 },
       { "source": "/go/pubignore", "destination": "/tools/pub/publishing#what-files-are-published", "type": 301 },
       { "source": "/go/publishing-from-github", "destination": "/tools/pub/automated-publishing#publishing-packages-using-github-actions", "type": 301 },
       { "source": "/go/publishing-with-service-account", "destination": "/tools/pub/automated-publishing#publishing-from-google-cloud-build", "type": 301 },
@@ -377,6 +387,7 @@
       { "source": "/language/specification", "destination": "/resources/language/spec", "type": 301 },
       { "source": "/language/versions", "destination": "/language/versioning", "type": 301 },
       { "source": "/libraries/async", "destination": "/libraries/dart-async", "type": 301 },
+      { "source": "/libraries/dart-html", "destination": "/interop/js-interop/package-web", "type": 301 },
       { "source": "/libraries/serialization", "destination": "/libraries/serialization/json", "type": 301 },
       { "source": "/linter/lints/:lint*", "destination": "/tools/linter-rules/:lint", "type": 301 },
       { "source": "/lints", "destination": "/tools/linter-rules", "type": 301 },
@@ -419,6 +430,7 @@
       { "source": "/to/doc-comment-references", "destination": "/tools/doc-comments/references", "type": 301 },
       { "source": "/to/dot-shorthands", "destination": "/language/dot-shorthands", "type": 301 },
       { "source": "/to/downgrade-testing", "destination": "/tools/pub/dependencies#test-with-downgraded-dependencies", "type": 301 },
+      { "source": "/to/enhanced-enums", "destination": "/language/enums#declaring-enhanced-enums", "type": 301 },
       { "source": "/to/enforce-lockfile", "destination": "/tools/pub/packages#get-dependencies-for-production", "type": 301 },
       { "source": "/to/language-version", "destination": "/language/versioning", "type": 301 },
       { "source": "/to/language-version-override", "destination": "/language/versioning#library-override", "type": 301 },

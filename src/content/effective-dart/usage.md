@@ -2,11 +2,11 @@
 title: "Effective Dart: Usage"
 breadcrumb: Usage
 description: Guidelines for using language features to write maintainable code.
-nextpage:
-  url: /effective-dart/design
+next:
+  path: /effective-dart/design
   title: Design
-prevpage:
-  url: /effective-dart/documentation
+prev:
+  path: /effective-dart/documentation
   title: Documentation
 ---
 <?code-excerpt plaster="none"?>
@@ -240,7 +240,8 @@ void error([String? message = null]) {
 }
 ```
 
-<a id="prefer-using--to-convert-null-to-a-boolean-value"></a>
+<FragmentTarget id="prefer-using--to-convert-null-to-a-boolean-value" />
+
 ### DON'T use `true` or `false` in equality operations
 
 Using the equality operator to evaluate a *non-nullable* boolean expression 

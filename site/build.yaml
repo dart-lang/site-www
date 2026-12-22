@@ -7,11 +7,26 @@ targets:
             dartdevc:
         release_options:
           # Use production compilers for release builds, and ensure
-          # kReleaseMode in jaspr is enabled.
+          # kReleaseMode in jaspr and productionBuild (for client analytics
+          # in package:site_shared) are enabled. Passing
+          # --no-managed-build-options to jaspr build prevents it from
+          # forwarding --dart-define=PRODUCTION=true to build_web_compilers.
+          #
+          # These options apply to every build that uses the release
+          # compilers, including staging previews and
+          # `dash_site serve --release`, so productionBuild is true in
+          # client code for those builds even though it's false on the server.
           compilers:
             dart2js:
-              args: [-O4, -Djaspr.flags.release=true]
+              args:
+                - -O4
+                - -Djaspr.flags.release=true
+                - -DPRODUCTION=true
             dart2wasm:
               # Use -O2 to catch more potential runtime issues, it is not much
               # slower than -O4: https://github.com/dart-lang/site-www/pull/6953#discussion_r2453318668
-              args: [-O2, -Djaspr.flags.release=true, --enable-deferred-loading]
+              args:
+                - -O2
+                - -Djaspr.flags.release=true
+                - -DPRODUCTION=true
+                - --enable-deferred-loading

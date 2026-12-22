@@ -1,11 +1,11 @@
 ---
 title: dart:math
 description: Learn about the major features in Dart's dart:math library.
-prevpage:
-  url: /libraries/dart-async
+prev:
+  path: /libraries/dart-async
   title: dart:async
-nextpage:
-  url: /libraries/dart-convert
+next:
+  path: /libraries/dart-convert
   title: dart:convert
 ---
 

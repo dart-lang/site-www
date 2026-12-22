@@ -20,7 +20,7 @@ items:
   - title: Work with lists and variables
     icon: data_array
   - title: Account for nullability in your code
-    icon: help_outline
+    icon: help
   - title: Define and call functions
     icon: function
   - title: Read and handle user input
@@ -473,7 +473,7 @@ items:
       You also used string interpolation (`$variable`) to
       embed values in string literals.
   - title: Accounted for nullability in your code
-    icon: help_outline
+    icon: help
     details: >-
       You embraced Dart's sound null safety by using nullable types (`?`),
       null checks, and the null-coalescing operator (`??`) to

@@ -107,11 +107,116 @@ void main() {
       );
       expect(_canonicalHref(suppressedHead), isNull);
     });
+
+    testServer('emits alternate JSON link when alternateJson is configured', (
+      tester,
+    ) async {
+      final withJsonHead = await _renderHead(
+        tester,
+        _page(
+          path: 'changelog.md',
+          url: '/changelog',
+          pageData: {
+            'title': 'Dart changelog',
+            'alternateJson': '/changelog/index.json',
+          },
+        ),
+      );
+      final jsonLink = withJsonHead.querySelector(
+        'link[rel="alternate"][type="application/json"]',
+      );
+      expect(jsonLink?.attributes['href'], '/changelog/index.json');
+      expect(jsonLink?.attributes['title'], 'JSON');
+
+      final withoutJsonHead = await _renderHead(
+        tester,
+        _page(
+          path: 'overview.md',
+          url: '/overview',
+          pageData: {'title': 'Dart overview'},
+        ),
+      );
+      expect(
+        withoutJsonHead.querySelector(
+          'link[rel="alternate"][type="application/json"]',
+        ),
+        isNull,
+      );
+    });
+  });
+
+  group('DocLayout structured data', () {
+    final language = _page(
+      path: 'language/index.md',
+      url: '/language',
+      pageData: {'title': 'Introduction to Dart', 'breadcrumb': 'Language'},
+    );
+
+    testServer('lists the parent and current page in order', (tester) async {
+      final head = await _renderHead(
+        tester,
+        _page(
+          path: 'language/variables.md',
+          url: '/language/variables',
+          pageData: {'title': 'Variables'},
+        ),
+        parents: [language],
+      );
+
+      final graph = _structuredDataGraph(head);
+      final webPage = _nodeOfType(graph, 'WebPage');
+      final breadcrumbs = _nodeOfType(graph, 'BreadcrumbList');
+      expect(webPage['breadcrumb'], {'@id': breadcrumbs['@id']});
+      expect(breadcrumbs['itemListElement'], [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'name': 'Language',
+          'item': 'https://dart.dev/language',
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'name': 'Variables',
+          'item': 'https://dart.dev/language/variables',
+        },
+      ]);
+    });
+
+    testServer('keeps page data but omits hidden breadcrumbs', (tester) async {
+      final head = await _renderHead(
+        tester,
+        _page(
+          path: 'language/variables.md',
+          url: '/language/variables',
+          pageData: {'title': 'Variables', 'showBreadcrumbs': false},
+        ),
+        parents: [language],
+      );
+
+      _expectPageDataWithoutBreadcrumbs(
+        _structuredDataGraph(head),
+        url: 'https://dart.dev/language/variables',
+      );
+    });
+
+    testServer('keeps page data but omits a single breadcrumb', (
+      tester,
+    ) async {
+      final head = await _renderHead(tester, language);
+
+      _expectPageDataWithoutBreadcrumbs(
+        _structuredDataGraph(head),
+        url: 'https://dart.dev/language',
+      );
+    });
   });
 
   group('Diagnostic and linter MemoryPage SEO invariants', () {
     late List<MemoryPage> memoryPages;
     late List<Object?> redirects;
+    late List<Object?> headers;
+    late String changelogSource;
 
     setUpAll(() {
       final originalDir = Directory.current;
@@ -126,9 +231,40 @@ void main() {
         ) as Map<String, Object?>;
         final hosting = firebase['hosting'] as Map<String, Object?>;
         redirects = hosting['redirects'] as List<Object?>;
+        headers = hosting['headers'] as List<Object?>;
+        changelogSource = File(
+          '../src/content/changelog.md',
+        ).readAsStringSync();
       } finally {
         Directory.current = originalDir;
       }
+    });
+
+    test('raw Markdown, text, and JSON outputs are served as noindex', () {
+      final noIndexSources = [
+        for (final rule in headers.cast<Map<String, Object?>>())
+          if ((rule['headers'] as List<Object?>)
+              .cast<Map<String, Object?>>()
+              .any(
+                (header) =>
+                    header['key'] == 'X-Robots-Tag' &&
+                    header['value'] == 'noindex',
+              ))
+            rule['source'] as String,
+      ];
+      expect(noIndexSources, contains('**/*.@(md|txt|json)'));
+    });
+
+    test('changelog alternateJson points at an emitted memory page', () {
+      final alternateJson = RegExp(
+        r'^alternateJson:\s*(\S+)$',
+        multiLine: true,
+      ).firstMatch(changelogSource)?.group(1);
+      expect(alternateJson, '/changelog/index.json');
+      expect(
+        memoryPages.map((page) => '/${page.path}'),
+        contains(alternateJson),
+      );
     });
 
     test('diagnostic pages distinguish titleBase and clean redirect stubs', () {
@@ -284,7 +420,7 @@ void main() {
               body: LintRuleIndex([
                 LintDetails(const {
                   'name': 'prefer_iterable_whereType',
-                  'description': 'Prefer iterable.whereType<T>().',
+                  'description': 'Prefer `iterable.whereType<T>()`.',
                   'categories': <String>[],
                   'state': 'stable',
                   'incompatible': <String>[],
@@ -347,7 +483,11 @@ Page _page({
     initialData: {
       ...data,
       'page': pageData,
-      'site': const {'url': 'https://dart.dev', 'title': 'Dart'},
+      'site': const {
+        'url': 'https://dart.dev',
+        'title': 'Dart',
+        'description': 'The Dart programming language.',
+      },
     },
     config: const PageConfig(),
     loader: _loader,
@@ -356,11 +496,19 @@ Page _page({
 
 /// Renders the `<head>` that [DocLayout] builds for [page]
 /// with [tester] and returns the parsed element.
-Future<html.Element> _renderHead(ServerTester tester, Page page) async {
+Future<html.Element> _renderHead(
+  ServerTester tester,
+  Page page, {
+  List<Page> parents = const [],
+}) async {
   tester.pumpComponent(
-    Document(
-      head: const DocLayout().buildHead(page).toList(),
-      body: const Component.empty(),
+    Page.wrap(
+      page,
+      [...parents, page],
+      Document(
+        head: const DocLayout().buildHead(page).toList(),
+        body: const Component.empty(),
+      ),
     ),
   );
   return (await tester.request('/')).document!.head!;
@@ -375,3 +523,30 @@ String? _canonicalHref(html.Element head) =>
 /// or `null` if it doesn't have one.
 String? _ogUrl(html.Element head) =>
     head.querySelector('meta[property="og:url"]')?.attributes['content'];
+
+/// Returns the nodes of the single JSON-LD `@graph` in [head].
+List<Map<String, Object?>> _structuredDataGraph(html.Element head) {
+  final scripts = head.querySelectorAll('script[type="application/ld+json"]');
+  expect(scripts, hasLength(1));
+  final data = jsonDecode(scripts.single.text) as Map<String, Object?>;
+  return (data['@graph'] as List<Object?>).cast<Map<String, Object?>>();
+}
+
+/// Returns the single node in [graph] with the specified Schema.org [type].
+Map<String, Object?> _nodeOfType(
+  List<Map<String, Object?>> graph,
+  String type,
+) => graph.singleWhere((node) => node['@type'] == type);
+
+/// Expects [graph] to describe the site and the page at [url],
+/// without any breadcrumb data.
+void _expectPageDataWithoutBreadcrumbs(
+  List<Map<String, Object?>> graph, {
+  required String url,
+}) {
+  expect(_nodeOfType(graph, 'WebSite')['url'], 'https://dart.dev/');
+  final webPage = _nodeOfType(graph, 'WebPage');
+  expect(webPage['url'], url);
+  expect(webPage, isNot(contains('breadcrumb')));
+  expect(graph.where((node) => node['@type'] == 'BreadcrumbList'), isEmpty);
+}

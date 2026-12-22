@@ -27,11 +27,11 @@ includes the full Dart SDK. You don't need to install Dart separately and can sk
 Dart supports the following hardware architectures and platform versions
 to develop and run Dart code.
 
-{% assign yes = '<span class="material-symbols system-support" style="color: #158477" aria-label="Supported" title="Supported">verified</span>' %}
-{% assign no = '<span class="material-symbols system-support" style="color: #D43324" aria-label="Not supported" title="Not supported">dangerous</span>' %}
-{% assign dep = '<span class="material-symbols system-support" style="color: #EF6C00" aria-label="Deprecated" title="Deprecated">error</span>' %}
-{% assign rem = '<span class="material-symbols system-support" style="color: #E25012" aria-label="Final deprecation" title="Final deprecation">report</span>' %}
-{% assign na = '<span class="material-symbols system-support" style="color: #DADCE0" aria-label="Does not exist" title="Does not exist">do_not_disturb_on</span>' %}
+{% assign yes = '<span style="color: #158477"><Icon id="verified" class="system-support" label="Supported" title="Supported"></Icon></span>' %}
+{% assign no = '<span style="color: #D43324"><Icon id="dangerous" class="system-support" label="Not supported" title="Not supported"></Icon></span>' %}
+{% assign dep = '<span style="color: #EF6C00"><Icon id="error" class="system-support" label="Deprecated" title="Deprecated"></Icon></span>' %}
+{% assign rem = '<span style="color: #E25012"><Icon id="report" class="system-support" label="Final deprecation" title="Final deprecation"></Icon></span>' %}
+{% assign na = '<span style="color: #DADCE0"><Icon id="do_not_disturb_on" class="system-support" label="Does not exist" title="Does not exist"></Icon></span>' %}
 
 | Platform |   x64   | IA32 (x86) |  Arm32  |  Arm64  | RISC-V (RV64GC) | OS Versions                                                                                                                                                                                                  |
 |----------|:-------:|:----------:|:-------:|:-------:|:---------------:|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

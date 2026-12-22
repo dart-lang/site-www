@@ -2,11 +2,11 @@
 title: Data-driven fixes
 description: >-
   Enable dart fix to migrate code for breaking changes in pub packages.
-prevpage:
-  url: /tools/pub/publishing
+prev:
+  path: /tools/pub/publishing
   title: Publishing packages
-nextpage:
-  url: /tools/pub/writing-package-pages
+next:
+  path: /tools/pub/writing-package-pages
   title: Writing package pages
 ---
 

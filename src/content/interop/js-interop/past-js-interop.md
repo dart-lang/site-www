@@ -2,11 +2,11 @@
 title: Past JS interop
 breadcrumb: Legacy
 description: Archive of Dart's previous JS interop support.
-prevpage:
-  url: /interop/js-interop/tutorials
+prev:
+  path: /interop/js-interop/tutorials
   title: JS interop tutorials
-nextpage:
-  url: /interop/js-interop/package-web/
+next:
+  path: /interop/js-interop/package-web/
   title: Migrate to package:web
 ---
 

@@ -5,10 +5,10 @@ publish_to: none
 
 resolution: workspace
 environment:
-  sdk: ^3.14.0-0
+  sdk: ^3.14.0
 
 dependencies:
   examples_util: {path: ../util}
 
 dev_dependencies:
-  test: ^1.31.1
+  test: ^1.33.0

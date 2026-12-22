@@ -1,11 +1,11 @@
 ---
 title: Mixins
 description: Learn how to add to features to a class in Dart.
-prevpage:
-  url: /language/extend
+prev:
+  path: /language/extend
   title: Extend a class
-nextpage:
-  url: /language/enums
+next:
+  path: /language/enums
   title: Enums
 ---
 

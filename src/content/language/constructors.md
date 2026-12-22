@@ -1,11 +1,11 @@
 ---
 title: Constructors
 description: Everything about using constructors in Dart.
-prevpage:
-  url: /language/classes
+prev:
+  path: /language/classes
   title: Classes
-nextpage:
-  url: /language/primary-constructors
+next:
+  path: /language/primary-constructors
   title: Primary constructors
 ---
 
@@ -591,7 +591,7 @@ The following example initializes three `final` fields in an initializer list.
 To execute the code, click **Run**.
 
 <?code-excerpt "point_with_distance_field.dart"?>
-```dartpad
+```dartpad dependencies="{}"
 import 'dart:math';
 
 class Point {
@@ -645,7 +645,7 @@ the `Employee` class constructor calls the named constructor
 for its superclass, `Person`. To execute the following code, click **Run**.
 
 <?code-excerpt "employee.dart (super)" plaster="none"?>
-```dartpad
+```dartpad dependencies="{}"
 class Person {
   String? firstName;
 

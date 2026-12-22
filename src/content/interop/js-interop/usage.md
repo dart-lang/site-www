@@ -2,11 +2,11 @@
 title: JS interop usage
 breadcrumb: Usage
 description: How to declare and use JS interop members.
-prevpage:
-  url: /interop/js-interop/
+prev:
+  path: /interop/js-interop/
   title: JS interop
-nextpage:
-  url: /interop/js-interop/js-types
+next:
+  path: /interop/js-interop/js-types
   title: JS types
 ---
 
@@ -418,7 +418,8 @@ Keep these namespacing rules in mind:
 
 [`@JS()`]: {{site.dart-api}}/dart-js_interop/JS-class.html
 
-<a id="exporting-dart-functions-and-objects-to-js" aria-hidden="true"></a>
+<FragmentTarget id="exporting-dart-functions-and-objects-to-js" />
+
 ## Export Dart functions and objects to JS {:#export}
 
 The preceding sections show how to call JS members from Dart.

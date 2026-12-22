@@ -6,12 +6,14 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 
-import '../components/common/button.dart';
-import '../components/common/card.dart';
-import '../components/common/fragment_target.dart';
-import '../components/common/material_icon.dart';
-import '../components/common/static_copy_button.dart';
-import '../markdown/markdown_parser.dart';
+import 'package:site_shared/components/common/button.dart';
+import 'package:site_shared/components/common/card.dart';
+import 'package:site_shared/components/common/fragment_target.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/components/common/static_copy_button.dart';
+import 'package:site_shared/markdown.dart';
+import 'package:site_shared/material_symbols.dart';
+
 import '../models/diagnostic_model.dart';
 import '../util.dart';
 
@@ -67,8 +69,8 @@ class _DiagnosticCard extends StatelessComponent {
       actions: CardActions(
         leading: [
           if (diagnostic.fromLint)
-            const MaterialIcon(
-              'toggle_on',
+            const Icon(
+              MaterialSymbols.toggle_on_filled,
               title: 'Diagnostic is from a lint rule.',
             ),
         ],

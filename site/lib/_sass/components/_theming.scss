@@ -8,9 +8,7 @@
     border: var(--header-border, var(--site-chrome-borderColor)) 1px solid;
     box-shadow: none;
 
-    .material-symbols {
-      font-size: 20px;
-    }
+    --icon-size: 20px;
   }
 
   button[aria-selected="true"] {

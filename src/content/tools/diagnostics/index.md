@@ -12,7 +12,7 @@ with details about what those messages mean and how you can fix your code.
 For more information about the analyzer, see
 [Customizing static analysis](/tools/analysis).
 
-<a id="diagnostics" aria-hidden="true"></a>
+<FragmentTarget id="diagnostics" />
 
 ## Diagnostic index
 

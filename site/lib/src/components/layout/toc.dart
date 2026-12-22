@@ -4,10 +4,11 @@
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:site_shared/components/common/client/on_this_page_button.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/material_symbols.dart';
 
 import '../../models/on_this_page_model.dart';
-import '../common/client/on_this_page_button.dart';
-import '../common/material_icon.dart';
 
 final class WideTableOfContents extends StatelessComponent {
   const WideTableOfContents(this.data);
@@ -45,7 +46,7 @@ final class NarrowTableOfContents extends StatelessComponent {
         },
         [
           const span(classes: 'toc-intro', [
-            MaterialIcon('list'),
+            Icon(MaterialSymbols.list),
             span(
               attributes: {'aria-label': 'On this page'},
               [
@@ -54,7 +55,7 @@ final class NarrowTableOfContents extends StatelessComponent {
             ),
           ]),
           span(classes: 'toc-current', [
-            const MaterialIcon('chevron_right'),
+            const Icon(MaterialSymbols.chevron_right),
             span(id: 'current-header', [.text(currentTitle)]),
           ]),
         ],
@@ -64,7 +65,7 @@ final class NarrowTableOfContents extends StatelessComponent {
           href: '#site-content-title',
           id: 'return-to-top',
           [
-            const MaterialIcon('vertical_align_top'),
+            const Icon(MaterialSymbols.vertical_align_top),
             span([.text(currentTitle)]),
           ],
         ),

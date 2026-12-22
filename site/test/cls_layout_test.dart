@@ -6,12 +6,13 @@
 library;
 
 import 'package:dart_dev_site/main.server.options.dart';
-import 'package:dart_dev_site/src/components/dartpad/dartpad_injector.dart';
-import 'package:dart_dev_site/src/extensions/code_block_processor.dart';
 import 'package:dart_dev_site/src/layouts/blog_layout.dart';
+import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 import 'package:jaspr_content/jaspr_content.dart' hide BlogLayout;
 import 'package:jaspr_test/server_test.dart';
+import 'package:site_shared/components/dartpad/dartpad_injector.dart';
+import 'package:site_shared/page_extensions.dart';
 
 void main() {
   setUpAll(() {
@@ -40,13 +41,15 @@ void main() {
     expect(headHtml, contains('Roboto+Serif'));
   });
 
-  testServer('DartPadWrapper renders placeholder pre with pixel height', (
+  testServer('DartPadInjector renders placeholder pre with pixel height', (
     tester,
   ) async {
     tester.pumpComponent(
       Document(
-        body: DartPadWrapper(
-          content: 'void main() {}',
+        body: DartPadInjector(
+          archive: '/assets/dartpad/example.tar.gz',
+          file: 'bin/main.dart',
+          source: code([.text('void main() {}')]),
           title: 'Example',
           height: 520,
         ),
@@ -64,17 +67,23 @@ void main() {
   });
 
   group('CodeBlockProcessor DartPad height', () {
-    Future<DartPadWrapper> processDartPad(String metadata) async {
-      final nodes = await const CodeBlockProcessor().apply(_page('/test'), [
-        ElementNode('pre', {}, [
-          ElementNode(
-            'code',
-            {'class': 'language-dartpad', 'data-meta': metadata},
-            [const TextNode('void main() {}')],
-          ),
-        ]),
-      ]);
-      return (nodes.single as ComponentNode).component as DartPadWrapper;
+    Future<DartPadInjector> processDartPad(String metadata) async {
+      final nodes =
+          await const CodeBlockProcessor(
+            defaultTitle: 'Runnable Dart example',
+          ).apply(_page('/test'), [
+            ElementNode('pre', {}, [
+              ElementNode(
+                'code',
+                {
+                  'class': 'language-dartpad',
+                  'data-meta': 'dependencies="{}" $metadata',
+                },
+                [const TextNode('void main() {}')],
+              ),
+            ]),
+          ]);
+      return (nodes.single as ComponentNode).component as DartPadInjector;
     }
 
     test('defaults to 400 pixels if not specified', () async {
@@ -83,6 +92,7 @@ void main() {
 
     test('is parsed as a number of pixels', () async {
       expect((await processDartPad('height="520"')).height, 520);
+      expect((await processDartPad('height="520px"')).height, 520);
     });
 
     test('rejects heights that are not positive whole pixels', () async {
@@ -91,7 +101,6 @@ void main() {
         '0',
         '-100',
         '400.5',
-        '520px',
         '32rem',
         '50%',
         '1e3',

@@ -1,11 +1,11 @@
 ---
 title: dart:io
 description: Learn about the major features in Dart's dart:io library.
-prevpage:
-  url: /libraries/dart-convert
+prev:
+  path: /libraries/dart-convert
   title: dart:convert
-nextpage:
-  url: /interop/js-interop/
+next:
+  path: /interop/js-interop/
   title: dart:js_interop
 ---
 
@@ -267,7 +267,6 @@ For more information about server-side and command-line app development, see the
 [Fetch data from the internet]: /server/fetch-data
 [File]: {{site.dart-api}}/dart-io/File-class.html
 [HttpClient]: {{site.dart-api}}/dart-io/HttpClient-class.html
-[HttpRequest]: {{site.dart-api}}/dart-html/HttpRequest-class.html
 [HttpServer]: {{site.dart-api}}/dart-io/HttpServer-class.html
 [IOSink]: {{site.dart-api}}/dart-io/IOSink-class.html
 [Process]: {{site.dart-api}}/dart-io/Process-class.html

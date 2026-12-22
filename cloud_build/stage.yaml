@@ -8,6 +8,7 @@ steps:
         set -e
 
         dart pub get
+        dart run dash_site prepare-cross-repo-deps
         dart run dash_site build
 
         cloud_build/scripts/stage_site_and_comment_on_github.sh

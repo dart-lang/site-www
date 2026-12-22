@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 
-import '../utils.dart';
-
 final class ServeSiteCommand extends Command<int> {
   @override
   String get description => 'Serve the site locally.';
@@ -22,13 +20,10 @@ final class ServeSiteCommand extends Command<int> {
   @override
   Future<int> run() async {
     final release = argResults!.flag('release');
-    installJasprCliIfNecessary();
 
     final process = await Process.start(
       Platform.resolvedExecutable,
       [
-        'pub',
-        'global',
         'run',
         'jaspr_cli:jaspr',
         'serve',

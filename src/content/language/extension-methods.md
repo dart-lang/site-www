@@ -1,11 +1,11 @@
 ---
 title: Extension methods
 description: Learn how to add to existing APIs.
-prevpage:
-  url: /language/dot-shorthands
+prev:
+  path: /language/dot-shorthands
   title: Dot shorthands
-nextpage:
-  url: /language/extension-types
+next:
+  path: /language/extension-types
   title: Extension types
 ---
 

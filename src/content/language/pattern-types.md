@@ -1,11 +1,11 @@
 ---
 title: Pattern types
 description: Pattern type reference in Dart.
-prevpage:
-  url: /language/patterns
+prev:
+  path: /language/patterns
   title: Patterns
-nextpage:
-  url: /language/loops
+next:
+  path: /language/loops
   title: Loops
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: dart:convert
 description: Learn about the major features in Dart's dart:convert library.
-prevpage:
-  url: /libraries/dart-math
+prev:
+  path: /libraries/dart-math
   title: dart:math
-nextpage:
-  url: /libraries/dart-io
+next:
+  path: /libraries/dart-io
   title: dart:io
 ---
 

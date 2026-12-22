@@ -1,11 +1,11 @@
 ---
 title: Dot shorthands
 description: Learn about the dot shorthand syntax in Dart.
-prevpage:
-  url: /language/enums
+prev:
+  path: /language/enums
   title: Enums
-nextpage:
-  url: /language/extension-methods
+next:
+  path: /language/extension-methods
   title: Extension methods
 ---
 

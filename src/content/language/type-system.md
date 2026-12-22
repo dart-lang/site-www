@@ -2,11 +2,11 @@
 title: The Dart type system
 shortTitle: Type system
 description: Why and how to write sound Dart code.
-prevpage:
-  url: /language/typedefs
+prev:
+  path: /language/typedefs
   title: Typedefs
-nextpage:
-  url: /language/patterns
+next:
+  path: /language/patterns
   title: Patterns
 ---
 <?code-excerpt replace="/ *\/\/\s+ignore_for_file:[^\n]+\n//g; /([A-Z]\w*)\d\b/$1/g; /\b(main)\d\b/$1/g; /(^|\n) *\/\/\s+ignore:[^\n]+\n/$1/g; /(\n[^\n]+) *\/\/\s+ignore:[^\n]+\n/$1\n/g"?>
@@ -129,7 +129,8 @@ type hierarchy:
 
 <img src="/assets/img/language/type-hierarchy.png" class="diagram-wrap" alt="a hierarchy of animals where the supertype is Animal and the subtypes are Alligator, Cat, and HoneyBadger. Cat has the subtypes of Lion and MaineCoon">
 
-<a name="use-proper-return-types"></a>
+<FragmentTarget id="use-proper-return-types" />
+
 ### Use sound return types when overriding methods
 
 The return type of a method in a subclass must be the same type or a
@@ -176,7 +177,8 @@ class HoneyBadger extends Animal {
 }
 ```
 
-<a name="use-proper-param-types"></a>
+<FragmentTarget id="use-proper-param-types" />
+
 ### Use sound parameter types when overriding methods
 
 The parameter of an overridden method must have either the same type
@@ -616,7 +618,8 @@ For more information, see
 [Use sound return types when overriding methods](#use-proper-return-types)
 and [Use sound parameter types when overriding methods](#use-proper-param-types).
 
-<a id="covariant-keyword" aria-hidden="true"></a>
+<FragmentTarget id="covariant-keyword" />
+
 #### Covariant parameters
 
 Some (rarely used) coding patterns rely on tightening a type

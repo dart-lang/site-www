@@ -2,11 +2,11 @@
 title: Typedefs
 description: Learn about type aliases in Dart.
 showToc: false
-prevpage:
-  url: /language/generics
+prev:
+  path: /language/generics
   title: Generics
-nextpage:
-  url: /language/type-system
+next:
+  path: /language/type-system
   title: Type system
 ---
 

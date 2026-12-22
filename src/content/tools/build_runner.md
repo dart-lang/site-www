@@ -38,8 +38,8 @@ to your app's pubspec:
 ```yaml
 dev_dependencies:
   # ···
-  build_runner: ^2.15.1
-  build_test: ^3.5.16
+  build_runner: ^2.16.2
+  build_test: ^3.5.21
 ```
 
 Depending on **build_test** is optional; do it if you'll be testing your code.

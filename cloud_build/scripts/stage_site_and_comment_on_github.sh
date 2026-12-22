@@ -21,6 +21,9 @@ login_to_github() {
 comment_staging_url_on_github () {
     echo "Commenting staging url on the PR..."
     COMMENT_BODY=$(echo -e "Visit the preview URL for this PR (updated for commit $COMMIT_SHA):\n\n$FIREBASE_STAGING_URL")
+    if [[ -f .dart_tool/cross_repo_deps_note.md ]]; then
+        COMMENT_BODY+=$'\n\n'"$(cat .dart_tool/cross_repo_deps_note.md)"
+    fi
 
     # The github CLI throws an error if --edit-last doesn't find a previous
     # comment, so this edits the last comment, but if it doesn't exist,

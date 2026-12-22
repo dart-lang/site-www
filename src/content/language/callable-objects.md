@@ -2,11 +2,11 @@
 title: Callable objects
 description: Learn how to create and use callable objects in Dart.
 showToc: false
-prevpage:
-  url: /language/extension-types
+prev:
+  path: /language/extension-types
   title: Extension types
-nextpage:
-  url: /language/class-modifiers
+next:
+  path: /language/class-modifiers
   title: Class modifiers
 ---
 
@@ -24,7 +24,7 @@ that takes three strings and concatenates them, separating each with a space,
 and appending an exclamation. Click **Run** to execute the code.
 
 <?code-excerpt "misc/lib/language_tour/callable_objects.dart"?>
-```dartpad
+```dartpad dependencies="{}"
 class WannabeFunction {
   String call(String a, String b, String c) => '$a $b $c!';
 }

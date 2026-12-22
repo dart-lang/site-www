@@ -82,7 +82,7 @@ final sdkDir = path.dirname(path.dirname(Platform.resolvedExecutable));
 Under `dart install` (and `dart compile exe`),
 `Platform.resolvedExecutable` points to **your compiled application binary**
 (for example, in
-`~/.dart/install/app-bundles/<package>/.../bundle/bin/<executable>`),
+`$DART_DATA_HOME/install/app-bundles/<package>/.../bundle/bin/<executable>`),
 **not** the Dart SDK runtime.
 
 If your tool relies on `Platform.resolvedExecutable` or `Platform.executable`:
@@ -160,7 +160,7 @@ Depending on the platform, the default location is:
 | Platform | Default path |
 |---|---|
 | **macOS** | `$HOME/Library/Application Support/Dart/install/bin` |
-| **Linux** | `$HOME/.local/share/dart/install/bin` (or `$XDG_DATA_HOME/dart/install/bin`) |
+| **Linux** | `$HOME/.local/state/Dart/install/bin` (or `$XDG_STATE_HOME/Dart/install/bin`) |
 | **Windows** | `%LOCALAPPDATA%\Dart\install\bin` |
 
 ### Migrating users from pub global

@@ -2,11 +2,11 @@
 title: Enumerated types
 description: Learn about the enum type in Dart.
 shortTitle: Enums
-prevpage:
-  url: /language/mixins
+prev:
+  path: /language/mixins
   title: Mixins
-nextpage:
-  url: /language/dot-shorthands
+next:
+  path: /language/dot-shorthands
   title: Dot shorthands
 ---
 

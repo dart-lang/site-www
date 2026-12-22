@@ -26,4 +26,20 @@
   .alert, pre {
     border: 1px solid var(--site-base-fgColor-lighter);
   }
+
+  // Hide non-functional DartPad iframes when printing and show full fallback.
+  iframe.embedded-dartpad,
+  .embedded-dartpad-hint {
+    display: none;
+  }
+
+  pre.embedded-dartpad {
+    height: auto !important;
+    overflow: visible;
+
+    > code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
 }

@@ -1,11 +1,11 @@
 ---
 title: Comments
 description: The different comment types in Dart.
-prevpage:
-  url: /language/operators
+prev:
+  path: /language/operators
   title: Operators
-nextpage:
-  url: /language/built-in-types
+next:
+  path: /language/built-in-types
   title: Built-in types
 ---
 

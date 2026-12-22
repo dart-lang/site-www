@@ -180,8 +180,11 @@ Once that's been done, consider it hermetically sealed: you can't touch it
 anymore. To make more changes, you'll need a new version.
 
 When you select a version, follow [semantic versioning.][semantic versioning]
+For a reference on which API changes in Dart require major, minor, or patch
+version bumps, refer to [SemVer compatibility and breaking changes][semver-rules].
 
 [semantic versioning]: https://semver.org/spec/v2.0.0-rc.1.html
+[semver-rules]: /tools/pub/semver-rules
 
 ### Description
 
@@ -261,13 +264,19 @@ executables:
   fvm:
 ```
 
-Once the package is activated using `dart pub global activate`,
-typing `slidy` executes `bin/main.dart`.
-Typing `fvm` executes `bin/fvm.dart`.
+After you install the package globally using [`dart install`][],
+typing `slidy` executes `bin/main.dart` and
+typing `fvm` executes `bin/fvm.dart`.
+You can also run declared executables directly
+without installing the package using [`dart run <package>@`][remote-run].
 If you don't specify the value, it is inferred from the key.
 
-For more information, see
-[pub global](/tools/pub/cmd/pub-global#running-a-script-from-your-path).
+For more information, refer to
+[Packaging and distributing Dart CLI tools][].
+
+[`dart install`]: /tools/dart-install
+[remote-run]: /tools/dart-run#run-an-executable-from-a-remote-package
+[Packaging and distributing Dart CLI tools]: /tools/cli-distribution
 
 
 ### Platforms
@@ -580,15 +589,17 @@ environment:
 
 A Flutter SDK constraint is satisfied only if pub is running in the
 context of the `flutter` executable, and the Flutter SDK's
-`version` file meets the version constraint's lower bound. Otherwise,
+`version` file meets the version constraint. Otherwise,
 the package won't be selected.
 
-:::note
-The Flutter SDK only enforces the lower bound of the flutter constraint.
-To learn more, check out
-[issue #95472](https://github.com/flutter/flutter/issues/95472)
-in the `flutter/flutter` repository.
+:::version-note
+Pub also enforces the upper bound of the Flutter constraint for your
+root packages, including each package in a [workspace][], that
+have a [language version][Language versioning] of at least 3.9.
+Otherwise, pub enforces only the lower bound.
 :::
+
+[workspace]: /tools/pub/workspaces
 
 To publish a package with a Flutter SDK constraint,
 you must specify a Dart SDK constraint with a minimum version of

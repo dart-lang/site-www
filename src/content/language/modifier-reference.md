@@ -2,11 +2,11 @@
 title: Class modifiers reference
 description: >-
   The allowed and disallowed combinations of class modifiers.
-prevpage:
-  url: /language/class-modifiers
+prev:
+  path: /language/class-modifiers
   title: Class modifiers
-nextpage:
-  url: /language/concurrency
+next:
+  path: /language/concurrency
   title: Concurrency in Dart
 ---
 

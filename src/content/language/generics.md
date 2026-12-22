@@ -1,11 +1,11 @@
 ---
 title: Generics
 description: Learn about generic types in Dart.
-prevpage:
-  url: /language/collections
+prev:
+  path: /language/collections
   title: Collections
-nextpage:
-  url: /language/typedefs
+next:
+  path: /language/typedefs
   title: Typedefs
 ---
 

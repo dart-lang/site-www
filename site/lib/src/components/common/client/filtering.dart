@@ -4,6 +4,8 @@
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:site_shared/components/common/icon.dart';
+import 'package:site_shared/material_symbols.dart';
 import 'package:universal_web/web.dart' as web;
 
 /// A group of checkboxes for filtering a list of items.
@@ -138,7 +140,10 @@ class _CollapsibleFilterGroupState<T> extends State<CollapsibleFilterGroup<T>> {
   Component build(BuildContext context) {
     return details(
       [
-        summary([.text(component.title)]),
+        summary([
+          const Icon(MaterialSymbols.chevron_right),
+          .text(component.title),
+        ]),
         _FilterCheckboxList(
           items: component.items,
           selectedItems: component.selectedItems,

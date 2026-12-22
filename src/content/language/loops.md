@@ -1,11 +1,11 @@
 ---
 title: Loops 
 description: Learn how to use loops to control the flow of your Dart code.
-prevpage:
-  url: /language/pattern-types
+prev:
+  path: /language/pattern-types
   title: Pattern types
-nextpage:
-  url: /language/branches
+next:
+  path: /language/branches
   title: Branches
 ---
 
