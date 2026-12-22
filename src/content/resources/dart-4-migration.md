@@ -18,7 +18,7 @@ and migrate affected code before Dart 4 ships.
 The Dart team updates this page as deprecations finalize
 and implementation changes land.
 Bookmark [dart.dev/dart-4][], follow the
-[Dart 4 breaking changes tracking issue][sdk-65305], or
+[tracking issue for Dart 4 breaking changes][sdk-65305], or
 check out the [Dart changelog][] for release-by-release updates.
 :::
 
@@ -374,23 +374,23 @@ To remove `package:dart_internal`:
 
 ### Remove `dart:cli` imports and `waitFor` flags {:#dart-cli}
 
-Dart 4 removes the remaining deprecated `dart:cli` library stub
-and the leftover `--enable-deprecated-wait-for` VM flag.
+Dart 4 removes the deprecated `dart:cli` library and
+the `--enable-deprecated-wait-for` VM flag.
 Dart 3.4 removed `waitFor` ([`dart-lang/sdk#52121`][sdk-52121]),
 leaving `dart:cli` with no exported APIs and
-the flag as a no-op.
+the flag with no effect.
 
 - **Scope:** Unversioned library and VM flag removal in Dart 4.
 - **Timeline:** Dart 3.4 removed `waitFor`.
-  Dart 4 removes the remaining `dart:cli` stub and VM flag.
+  Dart 4 removes the library and VM flag.
 - **Tracking issue:** [`dart-lang/sdk#65304`][sdk-65304].
 
 To clean up remaining references:
 
-1.  Run `dart analyze` to locate and delete any
-    remaining `import 'dart:cli';` directives.
+1.  Run `dart analyze` to find any `dart:cli` imports,
+    then remove them.
 1.  Remove `--enable-deprecated-wait-for` from any scripts,
-    launch configs, or CI invocations.
+    launch configurations, or CI workflows.
 
 [sdk-52121]: {{site.repo.dart.sdk}}/issues/52121
 [sdk-65304]: {{site.repo.dart.sdk}}/issues/65304
