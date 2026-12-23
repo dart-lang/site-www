@@ -252,16 +252,16 @@ This goes into the `example` directory at the top of the package.
 Any tools or executables that you create during development that aren't for
 public use go into the `tool` directory.
 
-* Dart packages are not limited to source code;
-  they include images, CSS and other non code files,
-  but note assets are optional and may not be included in every package.
-* [Public assets](/tools/pub/package-layout#public-assets) belong under `lib/`.
-* Do note that Hidden files and files excluded by `.pubignore` or `.gitignore`
-  are [not normally published](/tools/pub/publishing#what-files-are-published).
-* It is good to note that when both exist in the same directory
-  `.pubignore` takes precedence.
-* The command `dart pub publish --dry-run` allows developers to verify
-  which files will be published.
+Packages aren't limited to Dart code.
+A package can also include other kinds of files,
+such as images, CSS, or data files.
+Place assets that you intend other packages to use in the `lib` directory.
+To learn more, check out
+[Public assets](/tools/pub/package-layout#public-assets).
+
+To learn which files are included when you publish a package
+and how to exclude files, refer to
+[What files are published?](/tools/pub/publishing#what-files-are-published)
 
 Other files that are required if you publish your library to the
 [pub.dev]({{site.pub}}) site, such as `README.md` and `CHANGELOG.md`, are
