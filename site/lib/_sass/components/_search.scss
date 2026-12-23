@@ -1,160 +1,162 @@
 @use '../base/mixins';
 
-.site-header-search {
-  display: flex;
-  align-items: center;
+@layer components {
+  .site-header-search {
+    display: flex;
+    align-items: center;
 
-  #sidenav & {
-    display: none;
-    margin: 0 0.5rem 0.5rem;
-
-    .site-header-searchfield {
-      font-size: 1.25rem;
-      height: 3rem;
-      width: 100%;
-      background-color: var(--site-raised-bgColor);
-      border-radius: var(--site-radius);
-    }
-  }
-}
-
-#search-icon {
-  position: absolute;
-  right: 5px;
-  top: 0;
-  color: var(--site-base-fgColor);
-  font-size: 14px;
-}
-
-#site-search-results {
-  display: none;
-  position: relative;
-  margin-top: 70px;
-  padding: 20px;
-  min-height: calc(100vh);
-
-  button {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 30px;
-    cursor: pointer;
-    z-index: 5;
-
-    &:hover {
-      color: var(--site-outline-variant);
-    }
-  }
-}
-
-#search-body {
-  margin-block-start: 1.5rem;
-  margin-block-end: 1.5rem;
-
-  .gsc-control-cse {
-    border-radius: var(--site-radius);
-    background-color: var(--site-inset-bgColor);
-    border: none;
-    color: var(--site-base-fgColor);
-  }
-
-  .gsc-above-wrapper-area {
-    border-color: var(--site-outline);
-  }
-
-  .gsc-orderby-container {
-    display: none;
-  }
-
-  .gsc-input-box {
-    border: none;
-    border-radius: var(--site-radius);
-    background-color: var(--site-raised-bgColor);
-
-    input.gsc-input {
-      background-color: transparent !important;
-      height: 2rem !important;
-    }
-  }
-
-  @at-root body .gsc-completion-container {
-    background-color: var(--site-raised-bgColor);
-    color: var(--site-base-fgColor);
-    border: none;
-    border-radius: var(--site-radius);
-    padding-top: 0.5rem;
-
-    .gsc-completion-selected {
-      background-color: var(--site-primary-color-highlight);
-    }
-  }
-
-  .gsc-search-button-v2 {
-    background-color: var(--site-filledButton-bgColor);
-    color: var(--site-filledButton-fgColor);
-    border: none;
-    border-radius: var(--site-radius);
-    font-weight: 500;
-    gap: 0.3rem;
-    padding: 0.6rem 1.4rem;
-
-    &:hover {
-      @include mixins.interaction-style(8%);
-    }
-
-    &:active {
-      @include mixins.interaction-style(16%);
-    }
-  }
-
-  .gsc-result-info, .gs-spelling {
-    color: var(--site-base-fgColor-lighter);
-  }
-
-  .gs-no-results-result .gs-snippet {
-    border: none;
-    background-color: var(--site-raised-bgColor);
-    border-radius: var(--site-radius);
-  }
-
-  .gsc-webResult {
-    .gsc-result {
-      background-color: transparent;
-    }
-
-    .gs-title, .gs-title * {
-      color: var(--site-link-fgColor);
-    }
-
-    .gs-visibleUrl {
-      color: var(--site-accent-color);
-    }
-
-    .gs-image-box {
+    #sidenav & {
       display: none;
-    }
+      margin: 0 0.5rem 0.5rem;
 
-    .gs-snippet {
+      .site-header-searchfield {
+        font-size: 1.25rem;
+        height: 3rem;
+        width: 100%;
+        background-color: var(--site-raised-bgColor);
+        border-radius: var(--site-radius);
+      }
+    }
+  }
+
+  #search-icon {
+    position: absolute;
+    right: 5px;
+    top: 0;
+    color: var(--site-base-fgColor);
+    font-size: 14px;
+  }
+
+  #site-search-results {
+    display: none;
+    position: relative;
+    margin-top: 70px;
+    padding: 20px;
+    min-height: calc(100vh);
+
+    button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 5;
+
+      &:hover {
+        color: var(--site-outline-variant);
+      }
+    }
+  }
+
+  #search-body {
+    margin-block-start: 1.5rem;
+    margin-block-end: 1.5rem;
+
+    .gsc-control-cse {
+      border-radius: var(--site-radius);
+      background-color: var(--site-inset-bgColor);
+      border: none;
       color: var(--site-base-fgColor);
     }
 
-    .gsc-result {
-      border: none;
+    .gsc-above-wrapper-area {
+      border-color: var(--site-outline);
     }
-  }
 
-  .gsc-cursor-box {
-    .gsc-cursor-page {
+    .gsc-orderby-container {
+      display: none;
+    }
+
+    .gsc-input-box {
+      border: none;
+      border-radius: var(--site-radius);
+      background-color: var(--site-raised-bgColor);
+
+      input.gsc-input {
+        background-color: transparent !important;
+        height: 2rem !important;
+      }
+    }
+
+    @at-root body .gsc-completion-container {
+      background-color: var(--site-raised-bgColor);
+      color: var(--site-base-fgColor);
+      border: none;
+      border-radius: var(--site-radius);
+      padding-top: 0.5rem;
+
+      .gsc-completion-selected {
+        background-color: var(--site-primary-color-highlight);
+      }
+    }
+
+    .gsc-search-button-v2 {
+      background-color: var(--site-filledButton-bgColor);
+      color: var(--site-filledButton-fgColor);
+      border: none;
+      border-radius: var(--site-radius);
+      font-weight: 500;
+      gap: 0.3rem;
+      padding: 0.6rem 1.4rem;
+
+      &:hover {
+        @include mixins.interaction-style(8%);
+      }
+
+      &:active {
+        @include mixins.interaction-style(16%);
+      }
+    }
+
+    .gsc-result-info, .gs-spelling {
       color: var(--site-base-fgColor-lighter);
     }
 
-    .gsc-cursor-current-page {
-      color: var(--site-link-fgColor);
+    .gs-no-results-result .gs-snippet {
+      border: none;
+      background-color: var(--site-raised-bgColor);
+      border-radius: var(--site-radius);
     }
-  }
 
-  .gcsc-find-more-on-google, .gcsc-find-more-on-google * {
-    color: var(--site-link-fgColor);
-    fill: var(--site-link-fgColor);
+    .gsc-webResult {
+      .gsc-result {
+        background-color: transparent;
+      }
+
+      .gs-title, .gs-title * {
+        color: var(--site-link-fgColor);
+      }
+
+      .gs-visibleUrl {
+        color: var(--site-accent-color);
+      }
+
+      .gs-image-box {
+        display: none;
+      }
+
+      .gs-snippet {
+        color: var(--site-base-fgColor);
+      }
+
+      .gsc-result {
+        border: none;
+      }
+    }
+
+    .gsc-cursor-box {
+      .gsc-cursor-page {
+        color: var(--site-base-fgColor-lighter);
+      }
+
+      .gsc-cursor-current-page {
+        color: var(--site-link-fgColor);
+      }
+    }
+
+    .gcsc-find-more-on-google, .gcsc-find-more-on-google * {
+      color: var(--site-link-fgColor);
+      fill: var(--site-link-fgColor);
+    }
   }
 }

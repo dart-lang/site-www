@@ -1,5 +1,7 @@
-body.tutorial {
-  #site-banner {
-    display: none;
+@layer pages {
+  body.tutorial {
+    #site-banner {
+      display: none;
+    }
   }
 }

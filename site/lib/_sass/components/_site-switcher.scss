@@ -1,52 +1,52 @@
-@use '../base/mixins';
+@layer components {
+  #site-switcher {
+    position: relative;
 
-#site-switcher {
-  position: relative;
+    display: none;
 
-  display: none;
-
-  @media (min-width: 320px) {
-    display: block;
-  }
-
-  .dropdown-content {
-    right: -0.5rem;
-    background-color: var(--header-bg, var(--site-chrome-bgColor));
-    color: var(--header-fg, var(--site-chrome-fgColor));
-    border: var(--header-border, var(--site-chrome-borderColor)) 1px solid;
-    box-shadow: none;
-
-    img {
-      width: 20px;
-      height: 20px;
-    }
-  }
-
-  .site-wordmark {
-    display: flex;
-    align-items: center;
-    font-variant-ligatures: none;
-    font-family: var(--site-ui-fontFamily);
-    user-select: none;
-    color: var(--site-wordmark-fgColor);
-
-    &.current-site {
-      background-color: var(--site-primary-color-highlight);
+    @media (min-width: 320px) {
+      display: block;
     }
 
-    .name {
-      font-size: 1.125rem;
+    .dropdown-content {
+      right: -0.5rem;
+      background-color: var(--header-bg, var(--site-chrome-bgColor));
+      color: var(--header-fg, var(--site-chrome-fgColor));
+      border: var(--header-border, var(--site-chrome-borderColor)) 1px solid;
+      box-shadow: none;
+
+      img {
+        width: 20px;
+        height: 20px;
+      }
     }
 
-    .subtype {
-      padding: 0.05rem 0.25rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1.25;
-      border-radius: 0.25rem;
-      color: var(--site-secondaryContainer-fgColor);
-      background-color: var(--site-secondaryContainer-bgColor);
-      letter-spacing: normal;
+    .site-wordmark {
+      display: flex;
+      align-items: center;
+      font-variant-ligatures: none;
+      font-family: var(--site-ui-fontFamily);
+      user-select: none;
+      color: var(--site-wordmark-fgColor);
+
+      &.current-site {
+        background-color: var(--site-primary-color-highlight);
+      }
+
+      .name {
+        font-size: 1.125rem;
+      }
+
+      .subtype {
+        padding: 0.05rem 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.25;
+        border-radius: 0.25rem;
+        color: var(--site-secondaryContainer-fgColor);
+        background-color: var(--site-secondaryContainer-bgColor);
+        letter-spacing: normal;
+      }
     }
   }
 }
