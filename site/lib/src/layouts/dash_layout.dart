@@ -111,7 +111,6 @@ ga('send', 'pageview');
           DashSideNav(
             navEntries: sideNavEntries,
             currentPageUrl: pageUrl,
-            leading: _mobileSearchForm,
             topNavItems: [
               SideNavTopItem(
                 href: '/overview',
@@ -170,21 +169,3 @@ ga('send', 'pageview');
     ]);
   }
 }
-
-const Component _mobileSearchForm = form(
-  action: '/search/',
-  classes: 'site-header-search form-inline',
-  [
-    input(
-      classes: 'site-header-searchfield search-field',
-      type: InputType.search,
-      name: 'q',
-      id: 'search-side',
-      attributes: {
-        'autocomplete': 'off',
-        'placeholder': 'Search',
-        'aria-label': 'Search',
-      },
-    ),
-  ],
-);

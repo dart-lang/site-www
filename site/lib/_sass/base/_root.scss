@@ -33,7 +33,7 @@ body {
   --site-radius: 0.45rem;
 }
 
-body {
+@mixin _light-mode-tokens {
   color-scheme: light;
 
   --site-outline: rgba(194, 198, 214, .75);
@@ -48,6 +48,7 @@ body {
 
   --site-raised-bgColor: #edf0f2;
   --site-raised-bgColor-translucent: #{color.change(#edf0f2, $alpha: 0.2)};
+  --site-header-bgColor: var(--site-base-bgColor);
 
   --site-primary-color: #{$base_primary_color};
   --site-accent-color: #833ef2;
@@ -100,6 +101,10 @@ body {
   --site-alert-important-color: #7e5ac2;
   --site-alert-warning-color: #9e6300;
   --site-alert-error-color: #cd3434;
+}
+
+body {
+  @include _light-mode-tokens;
 
   &:not(.dark-mode) .dark-mode-visible {
     display: none !important;
@@ -120,6 +125,7 @@ body {
 
     --site-raised-bgColor: #1c1e27;
     --site-raised-bgColor-translucent: #{color.change(#1c1e27, $alpha: 0.4)};
+    --site-header-bgColor: var(--site-raised-bgColor);
 
     --site-primary-color: #{$base_primary_color};
     --site-accent-color: #b07fff;
@@ -184,5 +190,12 @@ body {
     .light-mode-visible {
       display: none !important;
     }
+  }
+
+  // Keep the search dialog matching the page's active theme instead of
+  // inheriting forced dark-mode header tokens on light-mode pages.
+  &:not(.dark-mode) .always-dark-mode .site-search-dialog {
+    @include _light-mode-tokens;
+    color: var(--site-base-fgColor);
   }
 }

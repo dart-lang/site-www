@@ -4,6 +4,7 @@ import 'package:args/command_runner.dart';
 import 'package:io/io.dart' as io;
 import 'package:path/path.dart' as path;
 
+import '../pagefind.dart';
 import '../utils.dart';
 
 final class BuildSiteCommand extends Command<int> {
@@ -27,6 +28,15 @@ final class BuildSiteCommand extends Command<int> {
   Future<int> run() async {
     final productionRelease = argResults.get<bool>(_releaseFlag, false);
 
+    // Ensure any Pagefind bundle synced for `dash_site serve` does not leak
+    // into a fresh static build before Pagefind re-indexes `_site`.
+    final devPagefindDirectory = Directory(
+      path.join(repositoryRoot, 'site', 'web', 'pagefind'),
+    );
+    if (devPagefindDirectory.existsSync()) {
+      devPagefindDirectory.deleteSync(recursive: true);
+    }
+
     final process = await Process.start(
       Platform.resolvedExecutable,
       [
@@ -40,12 +50,14 @@ final class BuildSiteCommand extends Command<int> {
         // Exclude secondary Markdown, plain-text, XML, and JSON outputs.
         r'--sitemap-exclude=\.(md|txt|xml|json)$',
         '--dart-define=PRODUCTION=$productionRelease',
+        if (!productionRelease) ...nonProductionDartDefines(),
       ],
       workingDirectory: 'site',
       mode: ProcessStartMode.inheritStdio,
     );
 
     final processExitCode = await process.exitCode;
+    if (processExitCode != 0) return processExitCode;
 
     final originalOutputDirectoryPath = path.join(
       repositoryRoot,
@@ -66,7 +78,14 @@ final class BuildSiteCommand extends Command<int> {
 
     _move404File();
 
-    return processExitCode;
+    final outputPagefindDirectory = Directory(
+      path.join(siteOutputDirectoryPath, 'pagefind'),
+    );
+    if (outputPagefindDirectory.existsSync()) {
+      outputPagefindDirectory.deleteSync(recursive: true);
+    }
+
+    return await buildPagefindIndex(siteOutputDirectoryPath);
   }
 }
 
