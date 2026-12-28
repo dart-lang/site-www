@@ -5,14 +5,34 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
-import 'package:site_shared/components/common/icon.dart';
 import 'package:site_shared/components/layout/menu_toggle.dart';
 import 'package:site_shared/components/layout/site_switcher.dart';
 import 'package:site_shared/components/layout/theme_switcher.dart';
-import 'package:site_shared/material_symbols.dart';
+import 'package:site_shared/search.dart';
 
 import '../../util.dart';
 import '../../utils/active_nav.dart';
+
+const String _dartBaseUrl = String.fromEnvironment(
+  'DART_BASE_URL',
+  defaultValue: 'https://dart.dev',
+);
+const String _flutterDocsBaseUrl = String.fromEnvironment(
+  'FLUTTER_DOCS_BASE_URL',
+  defaultValue: 'https://docs.flutter.dev',
+);
+const String _flutterDocsPagefindUrl = String.fromEnvironment(
+  'FLUTTER_DOCS_PAGEFIND_URL',
+  defaultValue: '$_flutterDocsBaseUrl/pagefind/',
+);
+const String _flutterWwwBaseUrl = String.fromEnvironment(
+  'FLUTTER_WWW_BASE_URL',
+  defaultValue: 'https://flutter.dev',
+);
+const String _flutterWwwPagefindUrl = String.fromEnvironment(
+  'FLUTTER_WWW_PAGEFIND_URL',
+  defaultValue: '$_flutterWwwBaseUrl/pagefind/',
+);
 
 /// The site-wide top navigation bar.
 class DashHeader extends StatelessComponent {
@@ -154,34 +174,31 @@ class DashHeader extends StatelessComponent {
         div(
           classes: 'navbar-contents',
           [
-            const form(
-              action: '/search/',
-              id: 'header-search',
-              [
-                Icon(MaterialSymbols.search),
-                input(
-                  classes: 'search-field',
-                  type: InputType.search,
-                  name: 'q',
-                  id: 'q',
-                  attributes: {
-                    'autocomplete': 'off',
-                    'placeholder': 'Search',
-                    'aria-label': 'Search',
-                  },
-                ),
-              ],
-            ),
-            const a(
-              id: 'fallback-search-button',
-              classes: 'icon-button',
-              href: '/search',
-              attributes: {
-                'aria-label': 'Navigate to the dart.dev search page.',
-                'title': 'Navigate to the dart.dev search page.',
-              },
-              [
-                Icon(MaterialSymbols.search),
+            SiteSearchDialog(
+              triggerLabel: 'Search',
+              triggerAriaLabel: 'Search dart.dev',
+              placeholder: 'Search dart.dev…',
+              primaryBaseUrl: _dartBaseUrl,
+              crossSiteToggleLabel: 'Search across sites',
+              crossSiteDescription:
+                  'Searches across Flutter Docs (docs.flutter.dev), '
+                  'Flutter (flutter.dev), and Dart (dart.dev).',
+              visibleFilterKeys: const ['section'],
+              crossSiteVisibleFilterKeys: const ['site'],
+              openFromQueryParam: true,
+              mergedIndexes: [
+                const SearchIndexSource(
+                  bundlePath: _flutterDocsPagefindUrl,
+                  baseUrl: _flutterDocsBaseUrl,
+                  label: 'Flutter Docs',
+                  optional: true,
+                ).toMap(),
+                const SearchIndexSource(
+                  bundlePath: _flutterWwwPagefindUrl,
+                  baseUrl: _flutterWwwBaseUrl,
+                  label: 'flutter.dev',
+                  optional: true,
+                ).toMap(),
               ],
             ),
 

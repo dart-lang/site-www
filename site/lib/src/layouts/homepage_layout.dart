@@ -2,8 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
+import 'package:site_shared/seo.dart';
 
 import 'dash_layout.dart';
 
@@ -34,11 +36,40 @@ class HomepageLayout extends DashLayout {
 
   @override
   Component buildBody(Page page, Component child) {
+    final pageData = page.data.page;
+    final pageTitle = (pageData['title'] as String?)?.trim() ?? 'Dart';
+    final shouldIndex =
+        !isNoIndexFlag(pageData['noindex']) && pageData['sitemap'] != false;
+
     return super.buildBody(
       page,
       Component.fragment([
         ?buildBanner(page),
-        child,
+        div(
+          styles: const Styles(display: Display.contents),
+          attributes: {
+            if (shouldIndex) ...{
+              'data-pagefind-body': '',
+              'data-pagefind-filter': 'section:Docs',
+            } else
+              'data-pagefind-ignore': 'all',
+          },
+          [
+            if (shouldIndex) ...[
+              span(
+                classes: 'site-search-sr-only',
+                attributes: const {'data-pagefind-meta': 'title'},
+                [.text(pageTitle)],
+              ),
+              const span(
+                classes: 'site-search-sr-only',
+                attributes: {'data-pagefind-filter': 'site:Dart Docs'},
+                [],
+              ),
+            ],
+            child,
+          ],
+        ),
       ]),
     );
   }

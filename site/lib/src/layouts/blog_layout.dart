@@ -10,6 +10,7 @@ import 'package:site_shared/blog.dart';
 import 'package:site_shared/components/blog/blog_next_posts.dart';
 import 'package:site_shared/components/blog/post_info.dart';
 import 'package:site_shared/components/common/breadcrumbs.dart';
+import 'package:site_shared/seo.dart';
 
 import '../util.dart';
 import 'dash_layout.dart';
@@ -70,57 +71,91 @@ class BlogLayout extends DashLayout {
         categories.last;
 
     final isPost = page.url.startsWith('/blog/');
+    final shouldIndex =
+        !isNoIndexFlag(pageData['noindex']) && pageData['sitemap'] != false;
 
     return super.buildBody(
       page,
       .fragment([
         const Document.body(attributes: {'data-toc': 'false'}),
         div(classes: 'after-leading-content', [
-          article([
-            div(classes: 'content ${isPost ? 'post-content' : ''}', [
-              div(id: 'site-content-title', [
-                if (isPost)
-                  PageBreadcrumbs(
-                    crumbs: [
-                      const BreadcrumbItem(
-                        title: _blogTitle,
-                        url: '/blog',
-                      ),
-                      if (pageCategory.slug != 'other')
-                        BreadcrumbItem(
-                          title: pageCategory.label,
-                          url: '/blog?category=${pageCategory.slug}',
+          article(
+            attributes: {
+              if (shouldIndex) ...{
+                'data-pagefind-body': '',
+                'data-pagefind-filter': 'section:Blog',
+                'data-pagefind-weight': isPost ? '0.7' : '0.25',
+              } else
+                'data-pagefind-ignore': 'all',
+            },
+            [
+              div(classes: 'content ${isPost ? 'post-content' : ''}', [
+                if (shouldIndex) ...[
+                  span(
+                    classes: 'site-search-sr-only',
+                    attributes: const {'data-pagefind-meta': 'title'},
+                    [.text(pageTitle)],
+                  ),
+                  const span(
+                    classes: 'site-search-sr-only',
+                    attributes: {'data-pagefind-filter': 'site:Dart Blog'},
+                    [],
+                  ),
+                ],
+                div(id: 'site-content-title', [
+                  if (isPost)
+                    PageBreadcrumbs(
+                      crumbs: [
+                        const BreadcrumbItem(
+                          title: _blogTitle,
+                          url: '/blog',
                         ),
-                      BreadcrumbItem(
-                        title: pageTitle.split(':').first,
+                        if (pageCategory.slug != 'other')
+                          BreadcrumbItem(
+                            title: pageCategory.label,
+                            url: '/blog?category=${pageCategory.slug}',
+                          ),
+                        BreadcrumbItem(
+                          title: pageTitle.split(':').first,
+                          url: page.url,
+                        ),
+                      ],
+                    ),
+                  h1(id: 'document-title', [
+                    if (pageData['underscore_breaker_titles'] == true)
+                      ...splitByUnderscore(pageTitle)
+                    else
+                      .text(pageTitle),
+                  ]),
+                  if (pageData['description'] != null)
+                    p(classes: 'blog-subtitle', [
+                      .text(pageData['description'] as String),
+                    ]),
+                ]),
+                if (isPost)
+                  div(
+                    attributes: const {'data-pagefind-ignore': 'all'},
+                    [
+                      PostInfo(
+                        post: Post(pageData),
                         url: page.url,
                       ),
                     ],
                   ),
-                h1(id: 'document-title', [
-                  if (pageData['underscore_breaker_titles'] == true)
-                    ...splitByUnderscore(pageTitle)
-                  else
-                    .text(pageTitle),
-                ]),
-                if (pageData['description'] != null)
-                  p(classes: 'blog-subtitle', [
-                    .text(pageData['description'] as String),
-                  ]),
+                child,
+                if (isPost)
+                  div(
+                    attributes: const {'data-pagefind-ignore': 'all'},
+                    [
+                      BlogNextPosts(
+                        currentPage: page,
+                        category: pageCategory,
+                      ),
+                    ],
+                  ),
               ]),
-              if (isPost)
-                PostInfo(
-                  post: Post(pageData),
-                  url: page.url,
-                ),
-              child,
-              if (isPost)
-                BlogNextPosts(
-                  currentPage: page,
-                  category: pageCategory,
-                ),
-            ]),
-          ]),
+            ],
+          ),
         ]),
       ]),
     );
