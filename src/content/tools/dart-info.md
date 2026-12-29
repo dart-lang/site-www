@@ -1,36 +1,32 @@
 ---
 title: dart info
-description: Command-line tool for outputting Dart tooling diagnostic information.
-showToc: false
+description: >-
+  Command-line tool for outputting Dart tooling diagnostic information
+  and recording performance traces.
 ---
 
-The `dart info` command
-outputs diagnostic information about installed `dart` tooling,
-running Dart processes,
-and project information if in a directory with a `pubspec.yaml`.
-The output information can be used for debugging tooling issues
-or reporting a bug.
+The `dart info` command collects diagnostic data
+to help troubleshoot Dart tooling issues or file bug reports.
+By default, `dart info` (shorthand for
+[`dart info dump`](#print-diagnostic-information))
+prints a diagnostic text report.
+To investigate slow IDE analysis or unresponsive code completion,
+use [`dart info record-performance`](#record-tooling-performance)
+to capture performance traces.
 
-{% render 'tools/dart-tool-note.md' %}
+## Print diagnostic information
 
-:::warning
-If you are including the `dart info` output in a bug report,
-please review the output to ensure it only
-contains details you're comfortable posting publicly.
-:::
-
-To output general information related to your system
-and your Dart installation, including running Dart processes,
-run `dart info` from any directory:
+To print your system details, Dart SDK version,
+and running Dart processes, run `dart info` from any directory:
 
 ```console
 $ dart info
 ```
 
-For example, on macOS, 
+For example, on macOS,
 the output looks similar to the following:
 
-```markdown
+```text
 #### General info
 
 - Dart 2.19.2 (stable) (Tue Feb 7 18:37:17 2023 +0000) on "macos_arm64"
@@ -42,14 +38,16 @@ the output looks similar to the following:
 | Memory |   CPU | Elapsed time | Command line                      |
 | -----: | ----: | -----------: | ----------------------------------|
 | 253 MB | 49.7% |        00:00 | analysis_server.dart.snapshot ... |
-|  69 MB | 18.7% |        00:00 | dart analyze                      |   
+|  69 MB | 18.7% |        00:00 | dart analyze                      |
 ```
 
-To include project information in the output,
-run `dart info` in a directory with a `pubspec.yaml` file.
-The resulting output includes an additional **Project info** section:
+### Include project information
 
-```plaintext
+To include project information in the report,
+run `dart info` in a directory with a `pubspec.yaml` file.
+The output includes an additional `Project info` section:
+
+```text
 #### Project info
 
 - sdk constraint: '>=2.19.2 <3.0.0'
@@ -57,10 +55,101 @@ The resulting output includes an additional **Project info** section:
 - dev_dependencies: lints, test
 ```
 
-To include file paths and path dependencies in
-the displayed project and process info,
-add the `--no-remove-file-paths` option:
+### Options for `dart info dump`
+
+The following options are available for `dart info`
+(and `dart info dump`):
+
+| Option | Description |
+| :--- | :--- |
+| `-h`, `--help` | Prints usage information for `dart info dump`. |
+| `--[no-]remove-file-paths` | Removes file paths and path dependencies from the displayed project and process information. Defaults to `true`. |
+
+{:.table .table-striped}
+
+For example, to include file paths in the output:
 
 ```console
 $ dart info --no-remove-file-paths
 ```
+
+Before posting `dart info` output in a public bug report,
+review it to confirm it only includes details you're comfortable sharing,
+especially when using `--no-remove-file-paths`.
+
+## Record tooling performance
+
+:::version-note
+Support for `dart info record-performance` was introduced in Dart 3.12.
+:::
+
+Use `dart info record-performance` to capture execution timelines
+and CPU profiling data from running Dart tooling processes,
+such as the Dart Analysis Server.
+
+1.  Start recording from a terminal:
+
+    ```console
+    $ dart info record-performance
+    ```
+
+    The command discovers running Dart tooling processes,
+    prints the matched processes and output directory path,
+    and displays `Press Ctrl-C to exit`.
+
+1.  Reproduce the slow behavior in your IDE or editor.
+
+1.  Return to the terminal and press <kbd>Ctrl</kbd>+<kbd>C</kbd>
+    to stop recording.
+
+    Dart writes one Perfetto-format trace file per recorded process,
+    named `<PID>.timeline` (where `<PID>` is the process ID),
+    into the printed output directory.
+
+1.  Inspect the `.timeline` file in [Perfetto UI][],
+    or attach it when filing a performance issue
+    on the [Dart SDK issue tracker][].
+
+:::warning
+Performance traces (`.timeline` files) can contain file paths
+and symbol names from your project.
+Before attaching a trace to a public bug report,
+check whether your project's privacy requirements allow sharing it.
+:::
+
+For additional steps to diagnose slow IDE analysis,
+refer to [Troubleshoot analyzer performance][].
+
+### Options for `dart info record-performance`
+
+The following options are available for `dart info record-performance`:
+
+| Option | Description |
+| :--- | :--- |
+| `-h`, `--help` | Prints usage information for `dart info record-performance`. |
+| `-o`, `--output-dir <DIRECTORY>` | Saves `<PID>.timeline` files to `<DIRECTORY>`, creating it if needed. Defaults to a new `recording*` directory in your system temporary directory. |
+| `--tag <TAG>` | Filters recorded processes by tag, such as `das` for the Dart Analysis Server. Defaults to all discovered processes. |
+| `--record-new-processes` | Also records processes launched after recording begins. Defaults to `false`. |
+| `--record-only-new-processes` | Records only processes launched after recording begins, ignoring already-running processes. Defaults to `false`. |
+| `--[no-]enable-profiler` | Enables or disables CPU profiler sampling. Defaults to `true`. |
+| `--enable-async-spans` | Includes asynchronous execution spans in the timeline. Defaults to `false`. |
+| `--streams <STREAM>` | Specifies one or more timeline streams to record. Defaults to `gc,dart`. Allowed values: `api`, `compiler`, `compilerVerbose`, `dart`, `debugger`, `embedder`, `gc`, `isolate`, `microtask`, `vm`, or `all`. |
+
+{:.table .table-striped}
+
+For example, to record only the Dart Analysis Server
+and save traces to `./traces`:
+
+```console
+$ dart info record-performance --tag das -o ./traces
+```
+
+To profile IDE startup or an analysis server restart instead:
+
+```console
+$ dart info record-performance --tag das --record-only-new-processes
+```
+
+[Perfetto UI]: https://ui.perfetto.dev/
+[Dart SDK issue tracker]: {{site.repo.dart.sdk}}/issues
+[Troubleshoot analyzer performance]: /tools/analyzer-performance
