@@ -176,9 +176,9 @@ $sidebar-width: 220px;
   #changelog-index-content {
     display: flex;
     flex-direction: row;
+    gap: 1rem;
 
     .left-col {
-      margin-right: 1rem;
       flex: 2;
       min-width: 0;
     }
@@ -592,6 +592,12 @@ $sidebar-width: 220px;
       display: flex;
       flex-direction: column;
 
+      // Long identifiers and commands can be wider than the card.
+      :not(pre) > code {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
       &.highlighted-card {
         border-color: var(--site-primary-color);
         box-shadow: 0 0 0 3px rgba(2, 125, 253, 0.25);
@@ -618,6 +624,14 @@ $sidebar-width: 220px;
           display: flex;
           gap: 0.5rem;
           align-items: center;
+        }
+
+        @media (max-width: 360px) {
+          padding-inline: 0.5rem;
+
+          .header-left {
+            gap: 0.25rem;
+          }
         }
 
         .version-badge {
@@ -654,6 +668,7 @@ $sidebar-width: 220px;
           font-weight: var(--site-fontWeight-bold);
           font-size: 1rem;
           color: var(--site-base-fgColor);
+          overflow-wrap: anywhere;
         }
 
         .card-anchor {
@@ -682,6 +697,7 @@ $sidebar-width: 220px;
 
         .tags {
           display: flex;
+          flex-wrap: wrap;
           gap: 0.5rem;
         }
 

@@ -154,7 +154,8 @@
     #fallback-search-button {
       display: none;
 
-      @media (min-width: 320px) {
+      // Leave room for the wordmark. Search is also available in the sidenav.
+      @media (min-width: 360px) {
         display: flex;
       }
 

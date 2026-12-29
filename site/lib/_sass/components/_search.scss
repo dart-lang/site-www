@@ -125,7 +125,7 @@
   }
 
   .gsc-webResult {
-    .gs-title, .gs-title * {
+    .gs-title, .gs-title *, .gsc-richsnippet-showsnippet-label {
       color: var(--site-link-fgColor);
     }
 
@@ -144,6 +144,28 @@
     .gsc-result {
       border: none;
       background-color: transparent;
+    }
+  }
+
+  // The multi-site search can show structured data for each result.
+  .gsc-richsnippet-popup-box {
+    background-color: var(--site-raised-bgColor);
+    border: 1px solid var(--site-outline);
+    overflow-wrap: anywhere;
+
+    .gsc-richsnippet-popup-box-title-text,
+    .gsc-richsnippet-popup-box-title-url {
+      color: var(--site-base-fgColor);
+    }
+
+    .gsc-richsnippet-individual-snippet-key {
+      color: var(--site-link-fgColor);
+    }
+
+    @media (max-width: 768px) {
+      inset-inline: 1rem;
+      width: auto;
+      padding: 1rem;
     }
   }
 
@@ -170,6 +192,7 @@ body .gsc-completion-container {
   color: var(--site-base-fgColor);
   border: none;
   border-radius: var(--site-radius);
+  margin-top: 0.5rem;
   padding-top: 0.5rem;
 
   // Allow long suggestions to wrap within the search field's width.

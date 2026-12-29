@@ -59,6 +59,12 @@
         background-color: var(--site-raised-bgColor);
         padding: 1rem;
         border-radius: var(--site-radius);
+
+        // Reserve room for page options beside the breadcrumbs or title.
+        > :first-child {
+          padding-inline-end: 2rem;
+          overflow-wrap: anywhere;
+        }
       }
 
       h1 {
