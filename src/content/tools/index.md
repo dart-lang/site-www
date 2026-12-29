@@ -16,8 +16,8 @@ type. If you aren't sure which tools you need, **get the Flutter SDK.**
 
 [General-purpose tools]: #general-purpose-tools
 
-:::note
-  The Flutter SDK includes the full Dart SDK.
+:::flutter-note
+The Flutter SDK includes the full Dart SDK.
 :::
 
 ## General-purpose tools

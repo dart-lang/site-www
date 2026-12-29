@@ -138,11 +138,10 @@ httpClient
 The `then().catchError()` pattern is the asynchronous version of
 `try`-`catch`.
 
-:::important
-Be sure to invoke `catchError()` on the result of `then()`—not on
-the result of the original `Future`. Otherwise, the
-`catchError()` can handle errors only from the original Future's computation,
-but not from the handler registered by `then()`.
+:::caution
+Call `catchError()` on the future returned by `then()`.
+If you attach it to the original future, it misses errors
+thrown by the callback you pass to `then()`.
 :::
 
 [`Client.read()`]: {{site.pub-api}}/http/latest/http/Client/read.html
@@ -340,12 +339,11 @@ void main(List<String> arguments) async {
 }
 ```
 
-:::important
-Before using `await for`, make sure that it makes the code clearer and that
-you really do want to wait for all of the stream's results. For example, you
-usually should **not** use `await for` for DOM event listeners, because the
-DOM sends endless streams of events. If you use `await for` to register two
-DOM event listeners in a row, then the second kind of event is never handled.
+:::caution
+Avoid using consecutive `await for` loops to handle DOM events.
+If the first stream never closes and the loop never exits,
+the second loop never starts.
+Use `listen()` to handle events from both streams.
 :::
 
 For more information on using `await` and related

@@ -157,7 +157,7 @@ you can use a [path dependency][].
 
 1.  Open the `cli/pubspec.yaml` file.
 
-    :::note
+    :::important
     Make sure you open the correct `/dartpedia/cli/pubspec.yaml` file.
     When you created the `command_runner` package, it also came with a
     `/dartpedia/command_runner/pubspec.yaml` file.
@@ -275,9 +275,10 @@ the new `CommandRunner` class.
 
     - The `printUsage`, `searchWikipedia`, and `getWikipediaArticle` functions
       are now completely removed from `cli/bin/cli.dart`.
-      Their logic will be redesigned and moved into
-      the `command_runner` package in future chapters,
-      as part of building the full command-line framework.
+      In future chapters, you'll rebuild
+      usage output in the `command_runner` package,
+      the Wikipedia API calls in a new `wikipedia` package,
+      and the commands that use them in the `cli` package.
 
 ### Task 5: Run the application
 
@@ -303,20 +304,19 @@ is working correctly at this stage.
     CommandRunner received arguments: [wikipedia, Computer_programming]
     ```
 
-    :::tip Troubleshooting
+    :::tip Resolve a missing `CommandRunner` error
     If Dart reports a `Method not found: 'CommandRunner'` error
     when running `cli.dart`, ensure
     `command_runner/lib/src/command_runner_base.dart` was updated with
     the `CommandRunner` class from [Task 2][].
     :::
 
-:::important Important note on functionality
-You'll notice that the article-fetching functionality (from Chapter 3) is
-no longer active. This is expected!
-In this chapter, you've refactored the project structure by
-moving the command-handling responsibility.
-The next chapters will focus on rebuilding and
-enhancing that core application logic within the `command_runner` package.
+:::note Why the app no longer fetches articles
+You moved command handling to the `command_runner` package.
+For now, it prints the arguments you pass to it.
+In [Chapter 12](/learn/tutorial/fetch-data), you'll build a Wikipedia API client.
+In [Chapter 13](/learn/tutorial/logging), you'll register `GetArticleCommand`
+so the CLI can fetch articles again.
 :::
 
 [Task 2]: #task-2-implement-the-commandrunner-class

@@ -108,7 +108,7 @@ except where an example deliberately deviates to teach a concept.
 Don't flag:
 
 - Jaspr Content and site conventions.
-  The site uses YAML front matter, Liquid expressions, `:::note`-style alerts,
+  The site uses YAML front matter, Liquid expressions, `:::note`-style asides,
   definition lists, custom components, raw HTML,
   and a body without an H1, which the layout supplies.
 - Line wrapping.

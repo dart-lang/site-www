@@ -122,7 +122,7 @@ The sample illustrates the most common top-level entries:
   to enforce coding standards, catch potential bugs,
   and maintain best practices.
 
-:::warning
+:::important
 **YAML is sensitive to whitespace.** 
 Don't use tabs in a YAML file,
 and use 2 spaces to denote each level of indentation.
@@ -280,7 +280,7 @@ Recommended rules
   We recommend that all Dart code use these rules,
   which are a superset of the core rules.
 
-:::tip
+:::flutter-note
 If you're working on Flutter code, then instead of using the `lints` package, 
 use [`flutter_lints`]({{site.pub-pkg}}/flutter_lints),
 which provides a superset of the recommended rules.
@@ -306,7 +306,7 @@ For example, you can include the recommended rule set like this:
 include: package:lints/recommended.yaml
 ```
 
-:::important
+:::caution
 When a **new version of `lints`** is published,
 code that previously passed analysis might **start failing analysis.**
 We recommend updating your code to work with the new rules.
@@ -371,7 +371,7 @@ linter:
     await_only_futures: true
 ```
 
-:::note
+:::important
 Due to YAML restrictions,
 **you can't mix list and key-value syntax in the same `rules` entry.**
 You can use the other syntax for rules in an included file.
@@ -436,10 +436,9 @@ then `three.yaml`, and finally `analysis_options.yaml`.
 
 ## Enabling analyzer plugins (experimental) {:#plugins}
 
-:::note
-This is for the legacy plugin system, which will be 
-deprecated in a future release. For new
-development use the new [analyzer plugin][] system.
+:::recommend
+For new development, use the [analyzer plugin][] system.
+A future release will deprecate the legacy system described here.
 :::
 
 The analyzer has experimental support for legacy plugins.

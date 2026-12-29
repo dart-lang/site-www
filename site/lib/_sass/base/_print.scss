@@ -23,8 +23,8 @@
       content: none !important;
     }
 
-    // Show borders around notes and code blocks.
-    .alert, pre {
+    // Show borders around code blocks.
+    pre {
       border: 1px solid var(--site-base-fgColor-lighter);
     }
 

@@ -209,7 +209,7 @@ Errors on Future chains never cross the boundaries of error zones.
 If an error reaches an error zone boundary,
 it is treated as unhandled error at that point.
 
-:::note API note
+:::note Handle uncaught errors without zones
 Handling uncaught errors doesn't *require* zones.
 The isolate API [`Isolate.run()`][] also handles 
 listening for uncaught errors.
@@ -382,7 +382,7 @@ A zone inherits zone-local values from its parent zone,
 so adding nested zones doesn't accidentally drop existing values.
 Nested zones can, however, shadow parent values.
 
-:::important
+:::recommend
 Try to use unique objects for keys,
 so they're less likely to conflict with other libraries.
 :::
@@ -585,7 +585,7 @@ and stopping the timer whenever the zone is left.
 Providing `run*` parameters to the ZoneSpecification
 lets you specify the code that the zone executes.
 
-:::note API note
+:::note
 In the future, zones might provide a simpler alternative
 for the common case of sandwiching zone code:
 an onEnter/onLeave API.

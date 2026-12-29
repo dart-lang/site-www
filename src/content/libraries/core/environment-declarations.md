@@ -61,7 +61,7 @@ Use [`bool.fromEnvironment`][bool-from] for `true` or `false` values,
 [`int.fromEnvironment`][int-from] for integer values,
 and [`String.fromEnvironment`][string-from] for anything else.
 
-:::note
+:::important
 The environment declaration constructors are only guaranteed
 to work when invoked as `const`.
 Most compilers must be able to evaluate their value at compile time.
@@ -113,12 +113,10 @@ if (const bool.hasEnvironment('DEBUG')) {
 
 ## Specifying environment declarations
 
-:::warning
-Dart tools and compilers currently do not
-consistently handle environment declarations
-with comma-separated values.
-To track standardization of this handling,
-reference [SDK issue 44995][].
+:::caution
+Avoid comma-separated values in environment declarations.
+Dart tools and compilers handle them inconsistently.
+For details, refer to [SDK issue 44995][].
 :::
 
 [SDK issue 44995]: {{site.repo.dart.sdk}}/issues/44995

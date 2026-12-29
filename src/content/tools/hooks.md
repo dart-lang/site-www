@@ -174,7 +174,7 @@ If you need to compile C sources, you'll also need package `native_toolchain_c`:
 
 2. `dart pub add native_toolchain_c`.
 
-:::note
+:::important
 You need to add the dependencies under `dependencies`, not
 `dev_dependencies`. The hooks will be run by packages and
 applications depending on your package, so the
@@ -253,7 +253,7 @@ create a `build.dart` script similar to the following:
 [`BuildInput`]: {{site.pub-api}}/hooks/latest/hooks/BuildInput-class.html
 [`BuildOutputBuilder`]: {{site.pub-api}}/hooks/latest/hooks/BuildOutputBuilder-class.html
 
-:::note
+:::important
 When naming your dynamic libraries, ensure the name is
 consistent across all target architectures and SDKs.
 On Apple platforms, Flutter's build system relies on
@@ -348,9 +348,9 @@ the build hook in the previous example outputs the asset ID
 `package:native_add_library/native_add_library.dart`, and is
 based on the `packageName` and `assetName`.
 
-:::tip
-As a best practice, use the Dart library URI where you
-intend to use the code asset as the asset ID.
+:::recommend
+For the asset ID, use the URI of the Dart library
+where you intend to use the code asset.
 While you can use any asset ID that starts with your package name,
 using the library URI enables Dart to
 automatically connect the asset at run time without

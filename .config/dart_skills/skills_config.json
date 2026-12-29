@@ -5,28 +5,28 @@
       "package:site_skills": {
         "skills": [
           {
-            "name": "site-skills-write-dart",
-            "installedAt": "2026-12-04T21:20:08.574380Z",
-            "contentHash": "OWD/e67ofO2p+FTKLW+5qQ==",
-            "path": "skills/site-skills-write-dart"
-          },
-          {
             "name": "site-skills-format-markdown",
-            "installedAt": "2026-12-04T21:20:08.578551Z",
-            "contentHash": "YJZVBD6BP6M9LMblYlaQag==",
+            "installedAt": "2026-12-29T03:43:09.503877Z",
+            "contentHash": "DJa0iAuflPmGwdqRQ3BskQ==",
             "path": "skills/site-skills-format-markdown"
-          },
-          {
-            "name": "site-skills-write-technical-docs",
-            "installedAt": "2026-12-04T21:20:08.585946Z",
-            "contentHash": "8KI2gz60zscyHMmc7wRl+w==",
-            "path": "skills/site-skills-write-technical-docs"
           },
           {
             "name": "site-skills-write-flutter",
             "installedAt": "2026-12-04T21:19:40.361544Z",
             "isInstalled": false,
             "path": "skills/site-skills-write-flutter"
+          },
+          {
+            "name": "site-skills-write-dart",
+            "installedAt": "2026-12-29T03:43:09.508395Z",
+            "contentHash": "OWD/e67ofO2p+FTKLW+5qQ==",
+            "path": "skills/site-skills-write-dart"
+          },
+          {
+            "name": "site-skills-write-technical-docs",
+            "installedAt": "2026-12-29T03:43:09.514120Z",
+            "contentHash": "bF9EDS1dYfSbgWRdFPrRmg==",
+            "path": "skills/site-skills-write-technical-docs"
           }
         ]
       }

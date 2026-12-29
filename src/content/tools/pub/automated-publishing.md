@@ -22,10 +22,9 @@ environments where an identity service isn't present.
 Such exported service account keys are long-lived secrets, they might be easier
 to use in some environments, but also pose a larger risk if accidentally leaked.
 
-:::note
-Today, you can only automate publishing of existing packages.
-To create a new package, you must publish the first version using
-`dart pub publish`.
+:::important
+You can automate publishing only for existing packages.
+Publish the first version with `dart pub publish`.
 :::
 
 ## Publishing packages using GitHub Actions
@@ -42,12 +41,9 @@ You can configure automated publishing using GitHub Actions. This involves:
 
 The following sections outline how to complete these steps.
 
-:::note
-Pub.dev only allows automated publishing from GitHub Actions when the
-_workflow_ is triggered by pushing a git tag to GitHub.
-Pub.dev rejects publishing from GitHub Actions triggered without a tag.
-This ensures that new versions cannot be published by events that should
-never trigger publishing.
+:::important
+Pub.dev accepts packages from GitHub Actions only when
+the workflow runs on a Git tag that matches your tag pattern.
 :::
 
 ### Configuring automated publishing from GitHub Actions on pub.dev
@@ -170,10 +166,11 @@ The workflow authenticates to `pub.dev` using a temporary
 `dart-lang/setup-dart` step.
 To publish to pub.dev, subsequent steps can run `dart pub publish --force`.
 
-:::note
-At this point, anyone with push access to your repository can publish new versions
-of the package. Consider using [tag protection rules][sec-gh-tag-protection] or
-[GitHub deployment Environments][sec-gh-environment] to limit who can publish.
+:::warning
+Anyone who can push a matching tag can trigger a release of your package.
+To limit who can publish, configure
+[tag protection rules][sec-gh-tag-protection] or
+[GitHub deployment environments][sec-gh-environment].
 :::
 
 [sec-gh-tag-protection]: #hardening-security-with-tag-protection-rules-on-github
@@ -304,11 +301,12 @@ involves:
 
 The following sections outline how to complete these steps.
 
-:::note
-When you enable automated publishing from a _service account_ you must carefully
-review who has the ability to impersonate this service account, either by
-calling through APIs, exporting service account keys, or through changing
-IAM permission in the cloud project.
+:::warning
+Anyone who can impersonate the publishing service account
+can publish new versions of your package.
+Before you enable automated publishing, review who can impersonate
+the account through APIs, export its keys, or change IAM permissions
+in the cloud project.
 To learn more, check out [managing service account impersonation][11].
 :::
 
@@ -343,14 +341,9 @@ grant Cloud Build permission to impersonate this service account.
 
 ![Configuration that allows service account to publish on pub.dev](/assets/img/tools/pub/pub-dev-gcb-config.png){:width="721" height="361"}
 
-With this procedure complete, anyone who can impersonate the service account can
-publish new versions of the package. Make sure to review who has permissions to
-impersonate the service account and change permissions in the cloud project as
-needed.
-
-:::note
-The _service account_ must be created in the same cloud project where you
-intend to run Cloud Build. If you need to impersonate across cloud projects,
+:::important
+Create the service account in the same project where you run Cloud Build.
+If you need to impersonate a service account in another project,
 refer to [enabling service account impersonation across projects][27].
 :::
 
@@ -550,7 +543,7 @@ To learn more, check out how to
 1. Save the `key-file.json` file for later use.
 
 :::warning
-Treat the `key-file.json` like a password.
+Protect `key-file.json` like a password.
 Anyone who gains access to it can authenticate as the service account
 and publish your package.
 :::
@@ -582,12 +575,9 @@ To publish a package using exported service account keys:
     $ dart pub publish --force
     ```
 
-:::note
-Consider using [Workload Identity Federation][23], if possible. This
-avoids long-lived secrets. Relying on Workload Identity Federation
-allows you to use short-lived secrets that your cloud provider signs.
-Short-lived secrets greatly reduces the security risks if accidentally leaked
-in logs or similar ways.
+:::recommend
+Use [Workload Identity Federation][23] when your cloud provider supports it.
+It uses short-lived credentials, which limit the risk if a secret leaks.
 :::
 
 [1]: https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect

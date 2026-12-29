@@ -17,9 +17,9 @@ check out the [SDK support policy](/tools/sdk#support-policy).
 
 To learn more about the Dart SDK, consult the [Dart SDK overview](/tools/sdk).
 
-:::tip
-If you've installed or plan to [install the Flutter SDK][install-flutter], it
-includes the full Dart SDK. You don't need to install Dart separately and can skip this guide.
+:::flutter-note
+The [Flutter SDK][install-flutter] includes the full Dart SDK.
+If you use Flutter, you can skip this guide.
 :::
 
 ## System requirements
@@ -70,7 +70,7 @@ choose one of the following options:
 
 1. [Build the SDK from source][build-source].
 
-:::warning Notice
+:::important SDK terms and data collection
 {% render 'install/sdk-terms.md' %}
 :::
 

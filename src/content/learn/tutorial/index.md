@@ -20,9 +20,7 @@ async programming, testing, and more!
 
 ### Before you begin {:.no_toc}
 
-:::tip
-**Part of the Flutter learning pathway**
-
+:::flutter-note Dart and Flutter learning pathway
 This tutorial is the second step in the
 [Dart and Flutter learning pathway]({{site.flutter-docs}}/learn/pathway).
 If you're interested in learning both Dart and Flutter,

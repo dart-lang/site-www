@@ -41,7 +41,7 @@ pub.dev verifies that the user creating the verified publisher has
 admin access to the associated ["Domain Property"][domain-prop],
 based on existing logic in the [Google Search Console.][search-console]
 
-:::note
+:::important
 Domain name ownership is verified only once when a publisher is created. After that:
 
 - Losing control of a domain does not cause the original publisher owner to lose access to the publisher.

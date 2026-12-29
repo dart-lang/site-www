@@ -11,7 +11,7 @@ lastVerified: 2026-11-09
 {% assign removed = '<span class="tag-label removed-tag">Removed</span>' %}
 {% assign experimental = '<span class="tag-label experimental-tag">Experimental</span>' %}
 
-:::warning
+:::important
 **This page has been deprecated.**
 See the [Changelog](/changelog) for changes to the language and SDK,
 and [Language versioning](/language/versioning) for how versioning is used
