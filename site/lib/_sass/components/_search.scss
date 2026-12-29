@@ -1,56 +1,61 @@
 @use '../base/mixins';
 
-.site-header-search {
-  display: flex;
-  align-items: center;
+@layer components {
+  .site-header-search {
+    display: flex;
+    align-items: center;
 
-  #sidenav & {
-    display: none;
-    margin: 0 0.5rem 0.5rem;
+    #sidenav & {
+      display: none;
+      margin: 0 0.5rem 0.5rem;
 
-    .site-header-searchfield {
-      font-size: 1.25rem;
-      height: 3rem;
-      width: 100%;
-      background-color: var(--site-raised-bgColor);
-      border-radius: var(--site-radius);
+      .site-header-searchfield {
+        font-size: 1.25rem;
+        height: 3rem;
+        width: 100%;
+        background-color: var(--site-raised-bgColor);
+        border-radius: var(--site-radius);
+      }
     }
   }
-}
 
-#search-icon {
-  position: absolute;
-  right: 5px;
-  top: 0;
-  color: var(--site-base-fgColor);
-  font-size: 14px;
-}
-
-#site-search-results {
-  display: none;
-  position: relative;
-  margin-top: 70px;
-  padding: 20px;
-  min-height: calc(100vh);
-
-  button {
+  #search-icon {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 30px;
-    cursor: pointer;
-    z-index: 5;
+    right: 5px;
+    top: 0;
+    color: var(--site-base-fgColor);
+    font-size: 14px;
+  }
 
-    &:hover {
-      color: var(--site-outline-variant);
+  #site-search-results {
+    display: none;
+    position: relative;
+    margin-top: 70px;
+    padding: 20px;
+    min-height: calc(100vh);
+
+    button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 5;
+
+      &:hover {
+        color: var(--site-outline-variant);
+      }
     }
+  }
+
+  #search-body {
+    margin-block: 1.5rem;
   }
 }
 
+// Google Programmable Search injects unlayered styles at runtime.
+// Keep the widget overrides unlayered so their specificity takes effect.
 #search-body {
-  margin-block-start: 1.5rem;
-  margin-block-end: 1.5rem;
-
   .gsc-control-cse {
     border-radius: var(--site-radius);
     background-color: var(--site-inset-bgColor);
@@ -74,18 +79,20 @@
     input.gsc-input {
       background-color: transparent !important;
       height: 2rem !important;
+      color: var(--site-base-fgColor);
     }
-  }
 
-  @at-root body .gsc-completion-container {
-    background-color: var(--site-raised-bgColor);
-    color: var(--site-base-fgColor);
-    border: none;
-    border-radius: var(--site-radius);
-    padding-top: 0.5rem;
+    body.dark-mode & {
+      // Google draws the search icon on the cell containing the input.
+      // Invert it on the overlay so the input text keeps its theme color.
+      .gsib_a::before {
+        background: inherit;
+      }
 
-    .gsc-completion-selected {
-      background-color: var(--site-primary-color-highlight);
+      .gsib_a::before,
+      .gscb_a {
+        filter: invert(1);
+      }
     }
   }
 
@@ -118,11 +125,7 @@
   }
 
   .gsc-webResult {
-    .gsc-result {
-      background-color: transparent;
-    }
-
-    .gs-title, .gs-title * {
+    .gs-title, .gs-title *, .gsc-richsnippet-showsnippet-label {
       color: var(--site-link-fgColor);
     }
 
@@ -140,11 +143,35 @@
 
     .gsc-result {
       border: none;
+      background-color: transparent;
+    }
+  }
+
+  // The multi-site search can show structured data for each result.
+  .gsc-richsnippet-popup-box {
+    background-color: var(--site-raised-bgColor);
+    border: 1px solid var(--site-outline);
+    overflow-wrap: anywhere;
+
+    .gsc-richsnippet-popup-box-title-text,
+    .gsc-richsnippet-popup-box-title-url {
+      color: var(--site-base-fgColor);
+    }
+
+    .gsc-richsnippet-individual-snippet-key {
+      color: var(--site-link-fgColor);
+    }
+
+    @media (max-width: 768px) {
+      inset-inline: 1rem;
+      width: auto;
+      padding: 1rem;
     }
   }
 
   .gsc-cursor-box {
     .gsc-cursor-page {
+      background-color: transparent;
       color: var(--site-base-fgColor-lighter);
     }
 
@@ -156,5 +183,25 @@
   .gcsc-find-more-on-google, .gcsc-find-more-on-google * {
     color: var(--site-link-fgColor);
     fill: var(--site-link-fgColor);
+  }
+}
+
+// The widget appends its autocomplete menu outside #search-body.
+body .gsc-completion-container {
+  background-color: var(--site-raised-bgColor);
+  color: var(--site-base-fgColor);
+  border: none;
+  border-radius: var(--site-radius);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+
+  // Allow long suggestions to wrap within the search field's width.
+  td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .gsc-completion-selected {
+    background-color: var(--site-primary-color-highlight);
   }
 }

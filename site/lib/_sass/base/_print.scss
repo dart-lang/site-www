@@ -1,45 +1,47 @@
-@media print {
-  // Don't display navigation aids when printing.
-  #site-header, #sidenav, #prev-next, #page-footer, .banner,
-  .site-toc, #trailing-content, .glue-cookie-notification-bar {
-    display: none !important;
-  }
-
-  #page-content {
-    > article {
-      width: auto;
-      margin: 0;
+@layer overrides {
+  @media print {
+    // Don't display navigation aids when printing.
+    #site-header, #sidenav, #prev-next, #page-footer, .banner,
+    .site-toc, #trailing-content, .glue-cookie-notification-bar {
+      display: none !important;
     }
-  }
 
-  // Display underlines under links.
-  a {
-    text-decoration: underline;
-  }
+    #page-content {
+      > article {
+        width: auto;
+        margin: 0;
+      }
+    }
 
-  // Remove external link icon and link path.
-  a:after {
-    content: none !important;
-  }
+    // Display underlines under links.
+    a {
+      text-decoration: underline;
+    }
 
-  // Show borders around notes and code blocks.
-  .alert, pre {
-    border: 1px solid var(--site-base-fgColor-lighter);
-  }
+    // Remove external link icon and link path.
+    a:after {
+      content: none !important;
+    }
 
-  // Hide non-functional DartPad iframes when printing and show full fallback.
-  iframe.embedded-dartpad,
-  .embedded-dartpad-hint {
-    display: none;
-  }
+    // Show borders around notes and code blocks.
+    .alert, pre {
+      border: 1px solid var(--site-base-fgColor-lighter);
+    }
 
-  pre.embedded-dartpad {
-    height: auto !important;
-    overflow: visible;
+    // Hide non-functional DartPad iframes when printing and show full fallback.
+    iframe.embedded-dartpad,
+    .embedded-dartpad-hint {
+      display: none;
+    }
 
-    > code {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
+    pre.embedded-dartpad {
+      height: auto !important;
+      overflow: visible;
+
+      > code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
     }
   }
 }

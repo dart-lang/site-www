@@ -1,17 +1,8 @@
-#theme-switcher {
-  position: relative;
-
-  >.dropdown-content {
-    right: -0.5rem;
+@layer components {
+  #theme-switcher > .dropdown-content {
     background-color: var(--header-bg, var(--site-chrome-bgColor));
     color: var(--header-fg, var(--site-chrome-fgColor));
     border: var(--header-border, var(--site-chrome-borderColor)) 1px solid;
     box-shadow: none;
-
-    --icon-size: 20px;
-  }
-
-  button[aria-selected="true"] {
-    background-color: var(--site-primary-color-highlight);
   }
 }
