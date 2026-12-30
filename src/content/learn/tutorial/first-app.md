@@ -111,6 +111,17 @@ Now, create your first Dart command-line application.
     The `dart create` command created a number of files.
     Don't worry about these now.
     Their specifics will be covered in future chapters.
+One file is worth knowing about now:
+`analysis_options.yaml` configures Dart's analyzer and linter,
+the tools that check your code for errors and style issues
+as you write it.
+You don't need to edit it for this tutorial.
+When the analyzer checks a file,
+it looks for `analysis_options.yaml` in the file's directory
+and then in each parent directory toward the root,
+so options in a file further toward the root can apply
+even when no such file sits next to your code.
+To learn more, see [Customizing static analysis](/tools/analysis).
     :::
 
 ### Task 3: Run your first Dart program
