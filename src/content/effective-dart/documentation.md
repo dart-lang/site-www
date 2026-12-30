@@ -369,6 +369,8 @@ consider keeping the code in an external file
 and embedding it with the `{@example}` directive.
 Referenced files can live in your [`example` directory][]
 or `test/` directory.
+To compare these options,
+see [Choose where to place example code][example-placement].
 You can format external Dart files with `dart format`,
 check them with `dart analyze`,
 and verify them with tests.
@@ -436,6 +438,7 @@ so they work best for the following cases:
 * Non-Dart code that your tooling doesn't format or analyze.
 
 [`example` directory]: /tools/pub/package-layout#examples
+[example-placement]: /tools/pub/package-layout#example-placement
 [example-directive]: {{site.repo.dart.org}}/dartdoc/blob/main/doc/directives.md#example
 
 ### DO use square brackets in doc comments to refer to in-scope identifiers

@@ -562,6 +562,59 @@ search the dart-lang repos for exampleFileCandidates:
 https://github.com/search?q=org%3Adart-lang+exampleFileCandidates&type=Code
 {% endcomment %}
 
+### Choose where to place example code {:#example-placement}
+
+If your documentation references example code,
+such as with the [`{@example}` directive][doc-code-samples],
+you can keep that code in one of the following places.
+Each place has different tradeoffs.
+
+* **A standalone file in `example`**,
+  such as `example/say_hello.dart`.
+
+  This option has the least overhead and
+  works well for small, self-contained examples.
+  Users can run the file after they download your package
+  with [`dart pub unpack`][].
+  The `dart format` and `dart analyze` commands check the file,
+  but `dart test` doesn't run it,
+  so nothing verifies that the example behaves as described.
+
+* **A region in a test file**,
+  such as `test/example/request_example_test.dart`.
+
+  This option reuses your existing test setup,
+  which helps when an example needs more preparation.
+  Mark the example with `#region` and `#endregion` comments
+  so that only those lines appear in your documentation.
+  The `dart format` and `dart analyze` commands check the code,
+  and `dart test` runs it along with your other tests.
+  However, users can't easily run the example on its own.
+
+* **A dedicated example app in `example`**,
+  such as `example/my_demo_app/`.
+
+  This option has the most overhead,
+  but the app has its own `pubspec.yaml` file.
+  That makes it a good fit for complete apps, such as a Flutter app,
+  and for examples that need dependencies that your package doesn't.
+  Users can run the app after they download your package
+  with [`dart pub unpack`][].
+  To test the app, add a test suite inside it,
+  such as `example/my_demo_app/test/`.
+
+If your package supports the web,
+users can also run a standalone file or an example app in [DartPad][],
+without downloading your package.
+To open your package in DartPad,
+use the URL `{{site.dartpad}}/?package=<package>`.
+
+In many cases, a standalone file is the simplest choice.
+
+[DartPad]: /tools/dartpad
+[doc-code-samples]: /effective-dart/documentation#consider-including-code-samples-in-doc-comments
+[`dart pub unpack`]: /tools/pub/cmd/pub-unpack
+
 ## Internal tools and scripts
 
 <FileTree>
