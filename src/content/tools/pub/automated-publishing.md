@@ -22,7 +22,7 @@ environments where an identity service isn't present.
 Such exported service account keys are long-lived secrets, they might be easier
 to use in some environments, but also pose a larger risk if accidentally leaked.
 
-:::note
+:::important
 Today, you can only automate publishing of existing packages.
 To create a new package, you must publish the first version using
 `dart pub publish`.
@@ -42,7 +42,7 @@ You can configure automated publishing using GitHub Actions. This involves:
 
 The following sections outline how to complete these steps.
 
-:::note
+:::important
 Pub.dev only allows automated publishing from GitHub Actions when the
 _workflow_ is triggered by pushing a git tag to GitHub.
 Pub.dev rejects publishing from GitHub Actions triggered without a tag.
@@ -170,7 +170,7 @@ The workflow authenticates to `pub.dev` using a temporary
 `dart-lang/setup-dart` step.
 To publish to pub.dev, subsequent steps can run `dart pub publish --force`.
 
-:::note
+:::warning
 At this point, anyone with push access to your repository can publish new versions
 of the package. Consider using [tag protection rules][sec-gh-tag-protection] or
 [GitHub deployment Environments][sec-gh-environment] to limit who can publish.
@@ -304,7 +304,7 @@ involves:
 
 The following sections outline how to complete these steps.
 
-:::note
+:::warning
 When you enable automated publishing from a _service account_ you must carefully
 review who has the ability to impersonate this service account, either by
 calling through APIs, exporting service account keys, or through changing
@@ -348,7 +348,7 @@ publish new versions of the package. Make sure to review who has permissions to
 impersonate the service account and change permissions in the cloud project as
 needed.
 
-:::note
+:::important
 The _service account_ must be created in the same cloud project where you
 intend to run Cloud Build. If you need to impersonate across cloud projects,
 refer to [enabling service account impersonation across projects][27].
@@ -582,7 +582,7 @@ To publish a package using exported service account keys:
     $ dart pub publish --force
     ```
 
-:::note
+:::recommend
 Consider using [Workload Identity Federation][23], if possible. This
 avoids long-lived secrets. Relying on Workload Identity Federation
 allows you to use short-lived secrets that your cloud provider signs.

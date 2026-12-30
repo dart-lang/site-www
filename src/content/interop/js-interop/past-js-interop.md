@@ -37,7 +37,7 @@ migrate usages of old interop libraries when possible.
 replacing legacy libraries such as [`dart:html`][].
 
 
-:::warning
+:::important
 None of the legacy interop libraries are supported when compiling to [Wasm][].
 :::
 

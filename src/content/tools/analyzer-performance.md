@@ -82,13 +82,14 @@ analysis server's diagnostic pages:
     1. In the browser page that opens, click **Collect Report** in the top banner.
     2. Perform the actions that trigger the slow behavior.
     3. Click the **Download report** link.
-3. **Attach the report to your issue.**
 
-:::note
-While the report shouldn't contain 
-personal or proprietary information, 
-review it before submitting it.
-:::
+   :::warning
+   While the report shouldn't contain
+   personal or proprietary information,
+   review it before submitting it.
+   :::
+
+3. **Attach the report to your issue.**
 
 ### Capture instrumentation logs
 

@@ -522,7 +522,7 @@ you can use a string to access the property.
 The `dart:js_interop_unsafe` library also provides functions to
 dynamically check for, get, set, and call properties.
 
-:::tip
+:::caution
 Avoid using `dart:js_interop_unsafe` if possible.
 It makes security compliance more difficult to guarantee and
 might lead to violations, which is why it can be "unsafe".

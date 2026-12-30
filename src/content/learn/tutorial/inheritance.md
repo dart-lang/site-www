@@ -488,7 +488,7 @@ Test the `CommandRunner` and `HelpCommand`.
     This confirms that `CommandRunner` dispatches to `HelpCommand`
     and prints the expected usage output.
 
-    :::note
+    :::important
     Always supply a command argument (such as `help`) when running this step.
     Chapter 7 introduces error handling to manage empty or
     invalid input gracefully.

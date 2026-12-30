@@ -268,7 +268,7 @@ you will discover that any `package:` imports it contains don't
 resolve. Instead, your entrypoints should go in the appropriate
 [entrypoint directory](/resources/glossary#entrypoint-directory).
 
-:::note Tip for web apps
+:::tip Tip for web apps
 For the best performance when developing web apps,
 put [implementation files](#implementation-files) under `/lib/src`,
 instead of elsewhere under `/lib`.
@@ -635,7 +635,7 @@ see [Ship skills with packages][].
 
 ## Project-specific caching for tools
 
-:::note
+:::important
 Do not check the `.dart_tool/` directory into source control.
 Instead, keep `.dart_tool/` in `.gitignore`.
 :::
@@ -673,7 +673,7 @@ framework for writing code generation steps.
 When running these build steps, files are cached in `.dart_tool/build/`.
 This helps speed-up future re-runs of the build steps.
 
-:::warning
+:::important
 When developing a tool that wants to cache files in `.dart_tool/`,
 ensure the following:
   

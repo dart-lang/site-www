@@ -144,7 +144,7 @@ If authentication is enabled,
 publishing uses the same [token authentication](#token-authentication)
 as retrieving packages.
 
-:::note
+:::warning
 To prevent accidental publication to [pub.dev]({{site.pub}})
 when working on a private package, 
 it's a good idea to specify this early in the development.

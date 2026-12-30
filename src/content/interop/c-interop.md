@@ -94,7 +94,7 @@ $ dart run hello.dart
 Hello World
 ```
 
-:::note
+:::important
 **On macOS,** executables, including the Dart VM (`dart`),
 can load only **signed libraries.**
 To learn more about signing libraries,

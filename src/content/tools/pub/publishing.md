@@ -134,7 +134,7 @@ To create a [verified publisher][create-verified-publisher], follow these steps:
      a few hours might pass before the Search Console reflects the changes.
    * When the verification flow is complete, return to step 4.
 
-:::tip
+:::recommend
 We strongly recommend you invite other members of your
 organization to be members of the verified publisher.
 This helps ensure that your organization retains access to
@@ -371,7 +371,7 @@ To allow or disallow other people to upload versions, either:
 * Transfer the package to a [verified publisher][];
   all members of a publisher are authorized to upload.
 
-:::tip
+:::recommend
 Invite other members of your team to become uploaders of the package.
 This ensures that your team can access to the package when you aren't available.
 :::
@@ -382,7 +382,7 @@ To transfer a package to a verified publisher,
 you must be an [uploader](#uploaders) for the package
 and an admin for the verified publisher.
 
-:::important
+:::warning
 _You can't reverse this process._ Once you transfer a package to a publisher,
 you can't transfer it back to an individual account.
 :::

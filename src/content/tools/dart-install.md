@@ -98,7 +98,7 @@ pass a path [package descriptor][]:
 $ dart install "my_package@{path: ../my_package}"
 ```
 
-:::note
+:::version-note
 Dart 3.12 introduced `@<descriptor>` syntax to align `dart install`
 with `dart run`, `dart pub add`, and `dart pub unpack`.
 Older positional forms and flags

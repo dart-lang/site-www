@@ -136,7 +136,7 @@ videos (such as MOV or MP4 files)
 close to the beginning of the README,
 where users are likely to see them.
 
-:::tip
+:::recommend
 Prefer animated GIFs and videos for UI-related content,
 because most UIs aren't static,
 and animation conveys more information about the UI's behavior.

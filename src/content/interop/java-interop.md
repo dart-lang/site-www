@@ -13,9 +13,9 @@ Android, Windows, macOS, and Linux can use [`package:jni`][jni-pkg]
 and [`package:jnigen`][jnigen-pkg]
 to call Java and Kotlin APIs.
 
-:::note
-This interop feature is **experimental**,
-and [in active development]({{site.repo.dart.sdk}}/issues/49674).
+:::experimental
+Java interop is [in active development]({{site.repo.dart.sdk}}/issues/49674)
+and might change.
 :::
 
 `package:jni` allows Dart code to interact

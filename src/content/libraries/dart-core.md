@@ -801,7 +801,7 @@ y2k = DateTime.parse('2000-01-01T00:00:00Z');
 var sameTimeLastYear = now.copyWith(year: now.year - 1);
 ```
 
-:::warning
+:::caution
 `DateTime` operations might give unexpected results related to
 Daylight Savings Time and other non-standard time adjustments.  
 :::
@@ -820,7 +820,7 @@ var unixEpoch = DateTime.utc(1970);
 assert(unixEpoch.millisecondsSinceEpoch == 0);
 ```
 
-Use the Duration class to calculate the difference between two dates and
+Use the `Duration` class to calculate the difference between two dates and
 to shift a date forward or backward:
 
 <?code-excerpt "misc/test/library_tour/core_test.dart (duration)"?>
@@ -842,9 +842,9 @@ var duration = y2001.difference(y2k);
 assert(duration.inDays == 366); // y2k was a leap year.
 ```
 
-:::warning
-Using a `Duration` to shift a `DateTime` by days can be problematic, due to
-clock shifts (to daylight saving time, for example).
+:::caution
+Using a `Duration` to shift a `DateTime` by days can be problematic,
+due to clock shifts (to daylight saving time, for example).
 Use UTC dates if you must shift days.
 :::
 

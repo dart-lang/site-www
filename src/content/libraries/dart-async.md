@@ -138,7 +138,7 @@ httpClient
 The `then().catchError()` pattern is the asynchronous version of
 `try`-`catch`.
 
-:::important
+:::caution
 Be sure to invoke `catchError()` on the result of `then()`—not on
 the result of the original `Future`. Otherwise, the
 `catchError()` can handle errors only from the original Future's computation,
@@ -340,7 +340,7 @@ void main(List<String> arguments) async {
 }
 ```
 
-:::important
+:::caution
 Before using `await for`, make sure that it makes the code clearer and that
 you really do want to wait for all of the stream's results. For example, you
 usually should **not** use `await for` for DOM event listeners, because the
