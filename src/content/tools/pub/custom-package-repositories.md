@@ -145,8 +145,9 @@ publishing uses the same [token authentication](#token-authentication)
 as retrieving packages.
 
 :::warning
-Set `publish_to` when you create a private package
-to avoid accidentally publishing it to [pub.dev]({{site.pub}}).
+To prevent accidental publication to [pub.dev]({{site.pub}})
+when working on a private package, 
+it's a good idea to specify this early in the development.
 :::
 
 To prepare a package for publishing to `https://dart-packages.example.com`,

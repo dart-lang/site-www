@@ -166,9 +166,10 @@ you have two options:
   [`dart:async` documentation](/libraries/dart-async#stream).
 
 :::caution
-An `await for` loop can wait indefinitely for a UI event stream to close.
-If you need to run code after you start listening,
-use `listen()` to register an event handler.
+Before using `await for`, be sure that it makes the code clearer and
+that you really do want to wait for all of the stream's results.
+For example, you usually should **not** use `await for` for UI event listeners,
+because UI frameworks send endless streams of events.
 :::
 
 An asynchronous for loop has the following form:

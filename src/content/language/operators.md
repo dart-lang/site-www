@@ -42,8 +42,11 @@ You can implement many of these [operators as class members][].
 {:.table .table-striped}
 
 :::note
-The table summarizes operator precedence and associativity.
-For the exact rules, consult the grammar in the [Dart language specification][].
+The previous table should only be used as a helpful guide.
+The notion of operator precedence and associativity
+is an approximation of the truth found in the language grammar.
+You can find the authoritative behavior of Dart's operator relationships
+in the grammar defined in the [Dart language specification][].
 :::
 
 When you use operators, you create expressions. Here are some examples

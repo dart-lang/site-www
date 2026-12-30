@@ -16,8 +16,10 @@ This page can help you avoid some common pitfalls
 when using those Future methods.
 
 :::note
-If your code uses `async`, `await`, and `try`-`catch`,
-you can skip this page and follow the
+You don't need this page if your code uses
+the language's asynchrony support:
+`async`, `await`, and error handling using try-catch.
+For more information, see the
 [asynchronous programming tutorial](/libraries/async/async-await).
 :::
 

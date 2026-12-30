@@ -274,9 +274,15 @@ where the JSON will be parsed and decoded,
 before being sent back to the main isolate.
 
 :::important
-This example doesn't handle errors, close its ports, or sequence messages.
-For production code, follow the [Robust ports example][] in the next section,
-which covers all three.
+This example is meant to teach the _bare minimum_ needed to
+spawn a new isolate that can send and receive multiple messages over time.
+
+It doesn't cover important pieces of functionality that are expected
+in production software, like error handling, shutting down ports,
+and message sequencing.
+
+The [Robust ports example][] in the next section covers this functionality and
+discusses some of the issues that can arise without it.
 :::
 
 [robust ports example]: #robust-ports-example

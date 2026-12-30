@@ -304,19 +304,20 @@ is working correctly at this stage.
     CommandRunner received arguments: [wikipedia, Computer_programming]
     ```
 
-    :::tip Resolve a missing `CommandRunner` error
+    :::tip Troubleshooting
     If Dart reports a `Method not found: 'CommandRunner'` error
     when running `cli.dart`, ensure
     `command_runner/lib/src/command_runner_base.dart` was updated with
     the `CommandRunner` class from [Task 2][].
     :::
 
-:::note Why the app no longer fetches articles
-You moved command handling to the `command_runner` package.
-For now, it prints the arguments you pass to it.
-In [Chapter 12](/learn/tutorial/fetch-data), you'll build a Wikipedia API client.
-In [Chapter 13](/learn/tutorial/logging), you'll register `GetArticleCommand`
-so the CLI can fetch articles again.
+:::note Note on functionality
+You'll notice that the article-fetching functionality (from Chapter 3) is
+no longer active. This is expected!
+In this chapter, you've refactored the project structure by
+moving the command-handling responsibility.
+The next chapters will focus on rebuilding and
+enhancing that core application logic within the `command_runner` package.
 :::
 
 [Task 2]: #task-2-implement-the-commandrunner-class

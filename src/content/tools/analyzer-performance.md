@@ -84,8 +84,9 @@ analysis server's diagnostic pages:
     3. Click the **Download report** link.
 
    :::warning
-   Before you share the report publicly,
-   check it for personal or proprietary information and remove any you find.
+   While the report shouldn't contain
+   personal or proprietary information,
+   review it before submitting it.
    :::
 
 3. **Attach the report to your issue.**

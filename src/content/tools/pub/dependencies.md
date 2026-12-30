@@ -546,9 +546,11 @@ dependency_overrides:
 ```
 
 :::caution
-An override can break your app if it selects an unsupported version
-or a local copy that behaves differently.
-Test your app with the override before relying on it.
+Using a dependency override involves some risk. For example,
+using an override to specify a version outside the range that the
+package claims to support, or using an override to specify
+a local copy of a package that has unexpected behaviors,
+might break your application.
 :::
 
 Only the dependency overrides in a **package's own pubspec**

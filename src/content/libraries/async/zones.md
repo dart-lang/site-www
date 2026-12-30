@@ -585,7 +585,7 @@ and stopping the timer whenever the zone is left.
 Providing `run*` parameters to the ZoneSpecification
 lets you specify the code that the zone executes.
 
-:::note
+:::note API note
 In the future, zones might provide a simpler alternative
 for the common case of sandwiching zone code:
 an onEnter/onLeave API.

@@ -142,8 +142,8 @@ for making composable HTTP requests,
 with optional fine-grained control.
 
 :::recommend
-Use `package:http` instead of making HTTP requests directly with
-`dart:io` or `dart:html`.
+Use `package:http` instead of
+making HTTP requests directly with `dart:io` or `dart:html`.
 Those libraries are platform-dependent and tied to a single implementation.
 :::
 

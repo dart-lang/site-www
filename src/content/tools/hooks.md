@@ -349,8 +349,8 @@ the build hook in the previous example outputs the asset ID
 based on the `packageName` and `assetName`.
 
 :::recommend
-For the asset ID, use the URI of the Dart library
-where you intend to use the code asset.
+As a best practice, use the Dart library URI where you
+intend to use the code asset as the asset ID.
 While you can use any asset ID that starts with your package name,
 using the library URI enables Dart to
 automatically connect the asset at run time without

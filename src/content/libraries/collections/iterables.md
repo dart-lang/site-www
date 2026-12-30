@@ -152,7 +152,7 @@ void main() {
 }
 ```
 
-:::note How `for-in` uses an iterator
+:::note Details
 Behind the scenes, the `for-in` loop uses an _iterator._
 You rarely see the [Iterator API][iterator class] used directly, however,
 because `for-in` is easier to read and understand,
@@ -182,9 +182,11 @@ you can't use the operator `[]` to access the last element,
 but you can use the `last` property.
 
 :::caution
-Check `isNotEmpty` before using `first` or `last`.
-Both getters throw a [`StateError`][StateError class] on an empty iterable.
-Reading `last` can also be slow if it requires visiting every element.
+Because accessing the last element of an `Iterable` requires
+stepping through all the other elements,
+**`last` can be slow.**
+Using `first` or `last` on an **empty `Iterable`**
+results in a [StateError.][StateError class]
 :::
 
 <?code-excerpt "iterables/test/iterables_test.dart (first-last)"?>
@@ -278,9 +280,9 @@ In this case, the text `'None!'` is returned because
 no element satisfies the provided condition.
 
 :::caution
-Pass an `orElse` function to provide a fallback value.
-Without it, `firstWhere()` throws a [`StateError`][StateError class]
-if no element matches.
+If no element satisfies the test predicate and
+the `orElse` parameter isn't provided,
+then `firstWhere()` throws a [StateError.][StateError class]
 :::
 
 :::secondary Quick review
@@ -314,10 +316,9 @@ satisfies the predicate condition,
 then the method throws a [StateError][StateError class] exception.
 
 :::caution
-To confirm that only one element matches, `singleWhere()` must
-check the rest of the iterable.
-This can be slow for large iterables and never finish for infinite ones.
-If you only need the first match, use `firstWhere()`.
+`singleWhere()` steps through the whole `Iterable` until the last element,
+which can cause problems if the `Iterable` is infinite or
+contains a large collection of elements.
 :::
 
 Your goal is to implement the predicate for `singleWhere()` that

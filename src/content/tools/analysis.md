@@ -437,8 +437,9 @@ then `three.yaml`, and finally `analysis_options.yaml`.
 ## Enabling analyzer plugins (experimental) {:#plugins}
 
 :::recommend
-For new development, use the [analyzer plugin][] system.
-A future release will deprecate the legacy system described here.
+This is for the legacy plugin system,
+which will be deprecated in a future release.
+For new development use the new [analyzer plugin][] system.
 :::
 
 The analyzer has experimental support for legacy plugins.

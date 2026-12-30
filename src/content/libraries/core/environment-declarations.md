@@ -114,9 +114,11 @@ if (const bool.hasEnvironment('DEBUG')) {
 ## Specifying environment declarations
 
 :::caution
-Avoid comma-separated values in environment declarations.
-Dart tools and compilers handle them inconsistently.
-For details, refer to [SDK issue 44995][].
+Dart tools and compilers currently don't
+consistently handle environment declarations
+with comma-separated values.
+To track standardization of this handling,
+reference [SDK issue 44995][].
 :::
 
 [SDK issue 44995]: {{site.repo.dart.sdk}}/issues/44995

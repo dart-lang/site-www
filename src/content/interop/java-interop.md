@@ -14,8 +14,8 @@ and [`package:jnigen`][jnigen-pkg]
 to call Java and Kotlin APIs.
 
 :::experimental
-Java interop is [in active development]({{site.repo.dart.sdk}}/issues/49674).
-The API might change.
+Java interop is [in active development]({{site.repo.dart.sdk}}/issues/49674)
+and might change.
 :::
 
 `package:jni` allows Dart code to interact
