@@ -205,6 +205,42 @@
     - "Function callback"
     - "Callback function"
 
+- term: "Cascade"
+  short_description: |-
+    A syntax (`..`) for making a sequence of operations
+    on the same object without repeating it.
+  long_description: |-
+    A cascade lets you invoke a sequence of operations
+    (such as method calls and property accesses) on the same object
+    without repeatedly writing an expression that yields the object.
+    Each cascade section is invoked on the cascade receiver,
+    and the cascade expression as a whole evaluates to that receiver.
+
+    The null-shorting cascade (`?..`) starts a cascade only when
+    the receiver isn't `null`; if it's `null`, the rest of the
+    cascade is skipped and the expression evaluates to `null`.
+
+    Example:
+
+    ```dart
+    var paint = Paint()
+      ..color = Colors.black
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 5.0;
+    ```
+  related_links:
+    - text: "Cascade notation"
+      link: "/language/operators#cascade-notation"
+      type: "doc"
+  labels:
+    - "language"
+    - "syntax"
+    - "operators"
+  alternate:
+    - "Cascade notation"
+    - "Cascades"
+    - "Null-shorting cascade"
+
 - term: "Closurization"
   short_description: |-
     The process of turning a method or function into a closure.
@@ -2130,6 +2166,36 @@
     - "Sound type system"
     - "Type safety"
 
+- term: "Spread operator"
+  short_description: |-
+    An operator (`...`) that inserts all elements of
+    a collection into a collection literal.
+  long_description: |-
+    The spread operator evaluates an expression that yields an
+    iterable, and adds its elements to the surrounding
+    list, set, or map literal.
+
+    The null-aware spread operator (`...?`) inserts nothing
+    when the expression evaluates to `null`, which makes it
+    convenient for conditionally including a collection.
+
+    Example:
+
+    ```dart
+    var list = [1, 2, 3];
+    var combined = [0, ...list, 4]; // Yields [0, 1, 2, 3, 4].
+    ```
+  related_links:
+    - text: "Spread elements"
+      link: "/language/collections#spread-element"
+      type: "doc"
+  labels:
+    - "language"
+    - "collections"
+    - "syntax"
+  alternate:
+    - "Null-aware spread"
+
 - term: "Subclass"
   short_description: |-
     A class that inherits the implementation of another class.
@@ -2478,6 +2544,42 @@
   alternate:
     - "typedef"
     - "alias"
+
+- term: "Type promotion"
+  short_description: |-
+    The automatic treatment of a variable as a subtype
+    after a type check, null check, or assignment.
+  long_description: |-
+    Type promotion is part of Dart's flow analysis.
+    When the analyzer can prove that the value of a local variable has a more
+    specific type at a certain point in the code (for example,
+    after an `is` check or a check against `null`), it promotes
+    the variable to that subtype for the code that follows.
+
+    Promotion lets you use members of the subtype without
+    an explicit cast.
+
+    Example:
+
+    ```dart
+    void printLength(Object value) {
+      if (value is String) {
+        // `value` is promoted to `String` here.
+        print(value.length);
+      }
+    }
+    ```
+  related_links:
+    - text: "The Dart type system"
+      link: "/language/type-system"
+      type: "doc"
+    - text: "Fixing type promotion failures"
+      link: "/tools/non-promotion-reasons"
+      type: "doc"
+  labels:
+    - "language"
+    - "type system"
+    - "flow analysis"
 
 - term: "Uninitialized"
   short_description: |-
