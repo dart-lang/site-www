@@ -53,7 +53,7 @@ The output includes an additional `Project info` section:
 - dev_dependencies: lints, test
 ```
 
-### Options for `dart info dump`
+### Options for `dart info dump` {:#dump-options}
 
 The following options are available for `dart info`
 (and `dart info dump`):
@@ -85,6 +85,10 @@ Use `dart info record-performance` to capture execution timelines
 and CPU profiling data from running Dart tooling processes,
 such as the Dart Analysis Server.
 
+1.  Start the relevant tooling,
+    such as opening your project in your IDE or editor
+    to start the analysis server.
+
 1.  Start recording from a terminal:
 
     ```console
@@ -104,9 +108,13 @@ such as the Dart Analysis Server.
     named `<PID>.timeline` (where `<PID>` is the process ID),
     into the printed output directory.
 
-1.  Inspect the `.timeline` file in [Perfetto UI][],
-    or attach it when filing a performance issue
-    on the [Dart SDK issue tracker][].
+1.  Inspect or share the `.timeline` file:
+
+    - To inspect the trace locally,
+      open the `.timeline` file in [Perfetto UI][].
+    - To file a performance issue on the [Dart SDK issue tracker][],
+      compress the `.timeline` file into a ZIP archive
+      and attach the archive to the issue.
 
 :::warning
 Performance traces (`.timeline` files) can contain file paths
@@ -118,7 +126,7 @@ check whether your project's privacy requirements allow sharing it.
 For additional steps to diagnose slow IDE analysis,
 refer to [Troubleshoot analyzer performance][].
 
-### Options for `dart info record-performance`
+### Options for `dart info record-performance` {:#record-performance-options}
 
 The following options are available for `dart info record-performance`:
 

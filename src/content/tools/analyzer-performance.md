@@ -91,7 +91,7 @@ review it before submitting it.
 :::
 
 To capture execution timelines and CPU profiling data
-from the command line (Dart 3.12 or later),
+from the command line,
 refer to [Record tooling performance][].
 
 ### Capture instrumentation logs
