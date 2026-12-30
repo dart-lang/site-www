@@ -7,12 +7,10 @@ description: >-
 
 The `dart info` command collects diagnostic data
 to help troubleshoot Dart tooling issues or file bug reports.
-By default, `dart info` (shorthand for
-[`dart info dump`](#print-diagnostic-information))
+By default, `dart info` (shorthand for [`dart info dump`][])
 prints a diagnostic text report.
 To investigate slow IDE analysis or unresponsive code completion,
-use [`dart info record-performance`](#record-tooling-performance)
-to capture performance traces.
+use [`dart info record-performance`][] to capture performance traces.
 
 ## Print diagnostic information
 
@@ -129,8 +127,8 @@ The following options are available for `dart info record-performance`:
 | `-h`, `--help` | Prints usage information for `dart info record-performance`. |
 | `-o`, `--output-dir <DIRECTORY>` | Saves `<PID>.timeline` files to `<DIRECTORY>`, creating it if needed. Defaults to a new `recording*` directory in your system temporary directory. |
 | `--tag <TAG>` | Filters recorded processes by tag, such as `das` for the Dart Analysis Server. Defaults to all discovered processes. |
-| `--record-new-processes` | Also records processes launched after recording begins. Defaults to `false`. |
-| `--record-only-new-processes` | Records only processes launched after recording begins, ignoring already-running processes. Defaults to `false`. |
+| `--record-new-processes` | Also records processes started after recording begins. Defaults to `false`. |
+| `--record-only-new-processes` | Records only processes started after recording begins, ignoring already-running processes. Defaults to `false`. |
 | `--[no-]enable-profiler` | Enables or disables CPU profiler sampling. Defaults to `true`. |
 | `--enable-async-spans` | Includes asynchronous execution spans in the timeline. Defaults to `false`. |
 | `--streams <STREAM>` | Specifies one or more timeline streams to record. Defaults to `gc,dart`. Allowed values: `api`, `compiler`, `compilerVerbose`, `dart`, `debugger`, `embedder`, `gc`, `isolate`, `microtask`, `vm`, or `all`. |
@@ -150,6 +148,8 @@ To profile IDE startup or an analysis server restart instead:
 $ dart info record-performance --tag das --record-only-new-processes
 ```
 
+[`dart info dump`]: #print-diagnostic-information
+[`dart info record-performance`]: #record-tooling-performance
 [Perfetto UI]: https://ui.perfetto.dev/
 [Dart SDK issue tracker]: {{site.repo.dart.sdk}}/issues
 [Troubleshoot analyzer performance]: /tools/analyzer-performance
