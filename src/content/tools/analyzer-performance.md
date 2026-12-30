@@ -91,6 +91,10 @@ analysis server's diagnostic pages:
 
 3. **Attach the report to your issue.**
 
+To capture execution timelines and CPU profiling data
+from the command line,
+refer to [Record tooling performance][].
+
 ### Capture instrumentation logs
 
 In some cases, instrumentation logs can provide additional 
@@ -109,5 +113,6 @@ information.
 
 [dev drive]: https://learn.microsoft.com/windows/dev-drive/
 [Dart SDK issue tracker]: {{site.repo.dart.sdk}}/issues
+[Record tooling performance]: /tools/dart-info#record-tooling-performance
 [capturing analyzer instrumentation logs]: https://dartcode.org/docs/logging/#analyzer-instrumentation
 [analyzer instrumentation instructions]: {{site.repo.dart.sdk}}/blob/main/pkg/analysis_server/doc/tutorial/instrumentation.md#intellij-idea-and-android-studio
