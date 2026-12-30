@@ -312,7 +312,7 @@ platforms:
   macos:
 ```
 
-:::note If you use Flutter
+:::flutter-note
 Flutter plugins platform support is by default derived from the
 [plugin declarations][].
 

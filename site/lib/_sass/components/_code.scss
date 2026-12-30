@@ -9,6 +9,11 @@
     border-radius: 0.25rem;
     word-wrap: break-word;
     white-space: nowrap;
+
+    .aside & {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 
   main kbd {

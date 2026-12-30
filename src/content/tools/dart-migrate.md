@@ -120,7 +120,7 @@ $ dart migrate --apply --step=prepare
 $ dart migrate --apply --step=bump,cleanup
 ```
 
-:::note
+:::important
 All preparatory fixes for the target SDK version must be completed
 before running the `bump` step.
 If you run `--step=bump` while required `prepare` fixes remain unapplied,

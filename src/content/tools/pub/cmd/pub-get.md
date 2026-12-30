@@ -61,7 +61,7 @@ get the latest versions of all dependencies.
 By default, pub creates a `package_config.json` file
 in the `.dart_tool/` directory that maps from package names to location URIs.
 
-:::note
+:::important
 Don't check the generated `.dart_tool/` directory into your repo;
 add it to your repo's `.gitignore` file.
 For more information,

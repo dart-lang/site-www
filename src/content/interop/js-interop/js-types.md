@@ -125,7 +125,7 @@ keep the following behaviors in mind:
   while other Dart errors reject with a JS `Error`
   containing `error` (of type [`JSBoxedDartObject`]) and `stack` properties.
 
-:::warning
+:::caution
 Conversion costs and semantics vary between JavaScript and [Wasm][] targets,
 so convert values only when necessary.
 Converting a mutable collection like a `List` or typed list
@@ -253,7 +253,7 @@ external JSObject? get value; // Can return a JSObject, JS null, or undefined.
 If a non-nullable interop member returns JS `null` or `undefined`,
 the program throws a runtime error.
 
-:::warning
+:::caution
 JavaScript and [Wasm][] targets handle `undefined` round-tripping differently.
 When compiling to JS, Dart treats `undefined` as `null`
 without changing the underlying value,

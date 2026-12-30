@@ -143,7 +143,7 @@ which returns a [`Type`][] object.
 print('The type of a is ${a.runtimeType}');
 ```
 
-:::warning
+:::recommend
 Use a [type test operator][] rather than `runtimeType`
 to test an object's type.
 In production environments, the test `object is Type` is more stable
@@ -356,7 +356,7 @@ void main() {
 }
 ```
 
-:::note
+:::recommend
 Consider using top-level functions, instead of static methods, for
 common or widely used utilities and functionality.
 :::

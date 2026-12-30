@@ -87,7 +87,7 @@ in a parameter declaration.
 For details, see the
 [Dart language specification][].
 
-:::warning
+:::important
 If you override `==`, you should also override Object's `hashCode` getter.
 For an example of overriding `==` and `hashCode`, check out
 [Implementing map keys](/libraries/dart-core#implementing-map-keys).

@@ -173,9 +173,8 @@ void main() {
 }
 ```
 
-:::warning Notice
-If you fail to initialize a `late` variable,
-a runtime error occurs when the variable is used.
+:::caution
+Reading a `late` variable before you initialize it causes a runtime error.
 :::
 
 When you mark a variable as `late` but initialize it at its declaration,

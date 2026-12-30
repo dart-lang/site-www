@@ -22,7 +22,7 @@ refer to the [Effective Dart: Documentation][] guide.
 
 ## Generate API docs {:#generate}
 
-:::note
+:::important
 To generate documentation,
 you must first run [`dart pub get`](/tools/pub/cmd/pub-get)
 and your package must pass [`dart analyze`](/tools/dart-analyze)

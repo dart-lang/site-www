@@ -5,7 +5,7 @@ showToc: false
 sitemap: false
 ---
 
-:::note
+:::version-note
 The extension mechanism that was previously discussed
 on this page—_native extensions_—was removed in Dart 2.15.
 

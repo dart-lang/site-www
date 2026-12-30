@@ -11,7 +11,7 @@ also cover Dart.
 If you find another Dart book that might be helpful,
 [let us know.]({{site.repo.this}}/issues)
 
-:::warning
+:::tip
 If you find a Dart book not listed on this page,
 check for publication dates after June 2021.
 Older books lack coverage of Dart 2 and 3 topics such as

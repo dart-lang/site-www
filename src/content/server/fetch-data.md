@@ -141,8 +141,9 @@ The `package:http` library provides a cross-platform solution
 for making composable HTTP requests,
 with optional fine-grained control.
 
-:::note
-Avoid directly using `dart:io` or `dart:html` to make HTTP requests.
+:::recommend
+Use `package:http` instead of
+making HTTP requests directly with `dart:io` or `dart:html`.
 Those libraries are platform-dependent and tied to a single implementation.
 :::
 

@@ -6,7 +6,7 @@ description: Notable changes and additions to the Dart programming language.
 lastVerified: 2026-11-11
 ---
 
-:::warning
+:::important
 **This page has been deprecated.**
 See the [Changelog](/changelog) for changes to the language and SDK,
 and [Language versioning](/language/versioning) for how versioning is used
@@ -534,7 +534,7 @@ Dart 3.0 also introduced a few breaking language changes:
   label that is not attached to a
   loop statement (`for`, `do`, and `while`) or a `switch` member.
 
-:::note
+:::version-note
 The 3.0 release of the Dart SDK dropped support for
 [language versions][] before 2.12.
 :::
@@ -879,7 +879,7 @@ Dart 1.x code had to be migrated to Dart 2.
 
 ## Language versioning
 
-:::warning Documentation moved
+:::note Documentation moved
 This content has been moved to a
 dedicated page covering Dart [language versioning](/language/versioning).
 :::

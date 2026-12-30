@@ -244,7 +244,7 @@ won't occur in Dart. That said, isolates don't prevent race conditions all
 together. For more information on this concurrency model, read about
 the [Actor model](https://en.wikipedia.org/wiki/Actor_model).
 
-:::note Platform note
+:::note Platform support for isolates
 Only the [Dart Native platform][] implements isolates.
 To learn more about the Dart Web platform,
 see the [Concurrency on the web](#concurrency-on-the-web) section.
