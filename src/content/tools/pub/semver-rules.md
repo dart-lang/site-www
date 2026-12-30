@@ -18,8 +18,31 @@ bump (`MAJOR`, `MINOR`, or `PATCH`) each one requires.
 
 :::tip
 For a conceptual overview of how `pub` handles semantic versioning,
-refer to the [Package versioning](/tools/pub/versioning) guide.
+refer to the [Package versioning][package-versioning] guide.
 :::
+
+## Quick reference
+
+The following table summarizes common Dart API changes and
+their required version bump.
+Refer to the linked sections for rules,
+exceptions, and code examples.
+
+| Change | Version bump | Details |
+| :--- | :--- | :--- |
+| Add a top-level declaration, `static` member, or concrete member on a `final class`, `base class`, `mixin`, `enum`, or `extension` | `MINOR` | [Top-level declarations][top-level-declarations], [Classes and modifiers][classes-and-modifiers], [Enums][enums], [Extensions][extension-methods] |
+| Add an instance member to an unrestricted `class`, `abstract class`, or `interface class`, or an abstract member to a `base class` or `mixin` | `MAJOR` | [Unrestricted classes][unrestricted-classes], [`interface class`][interface-class], [`base class`][base-class], [Mixins][mixin-and-mixin-class] |
+| Remove or rename a public declaration, member, constructor, or named parameter | `MAJOR` | [Declarations and capabilities][declarations-and-capabilities], [Constructors][constructors], [Parameters][parameters] |
+| Add a required positional or named parameter | `MAJOR` | [Parameters][parameters] |
+| Add an optional parameter | `MINOR` (top-level, `static`, or `final` methods) or `MAJOR` (overridable instance methods) | [Add an optional parameter][add-optional-parameter] |
+| Widen a parameter type or narrow a return type | `MINOR` (non-overridable) or `MAJOR` (overridable) | [Parameters][parameters], [Return types][return-types] |
+| Narrow a parameter type or widen a return type | `MAJOR` | [Parameters][parameters], [Return types][return-types] |
+| Change nullability (`T` ↔ `T?`) | `MINOR` or `MAJOR` (follows widening and narrowing) | [Nullability changes][nullability-changes] |
+| Add an enum value or a direct subtype to a `sealed class` | `MAJOR` | [Enums][enums], [`sealed class`][sealed-class] |
+| Deprecate a public API with `@Deprecated` | `MINOR` (removing it later is `MAJOR`) | [Deprecating public APIs][deprecating-public-apis] |
+| Increase the Dart SDK lower bound | `MINOR` | [Dependencies and SDK constraints][dependencies-and-sdk] |
+| Fix internal bugs, improve performance, or update internal dependencies | `PATCH` | [Choosing between `MINOR` and `PATCH`][minor-vs-patch] |
+| Drop a supported platform, or remove or break `bin/` executables | `MAJOR` (adding support is `MINOR`) | [Platforms and executables][platforms-and-executables] |
 
 ## Semantic versioning and `package:pub_semver`
 
@@ -41,7 +64,7 @@ contains:
 * **`PATCH`**: Backward-compatible bug fixes.
 
 Versions before `1.0.0`, which have a `MAJOR` version of `0`, are interpreted
-differently. For details, refer to [Pre-1.0.0 versions](#pre-1-0-0-versions).
+differently. For details, refer to [Pre-1.0.0 versions][pre-1-0-0-versions].
 
 ## The public API boundary
 
@@ -49,26 +72,24 @@ In short, the public API is everything that users of your package can import
 and use in the officially supported way, which excludes importing libraries
 from its `lib/src/` directory.
 
-More precisely, the **public API** of your package consists of the declarations
-that are exported by each of its **public libraries**, and that aren't
+More precisely, the _public API_ of your package consists of the declarations
+that are exported by each of its _public libraries_, and that aren't
 explicitly marked as non-public:
 
 * A library is public if its file is in `lib/`, but not inside `lib/src/`,
   such as `lib/my_package.dart` or `lib/foo/bar.dart`.
 * A declaration is marked as non-public if it's annotated with `@internal` or
-  `@visibleForTesting` from [`package:meta`]({{site.pub-pkg}}/meta), or if it's
+  `@visibleForTesting` from [`package:meta`][meta], or if it's
   explicitly documented as only for internal use.
 
-Anything else is private to the package and not intended for use by its
-clients.
+Anything else is private to the package and isn't intended for package users.
 
 :::note
 Nothing prevents a user from importing a library from inside another package's
 `lib/src/` directory, such as `import 'package:example/src/secret.dart';`, or
 from using an otherwise visible declaration that's marked `@internal`. However,
 being non-public means that doing so is heavily discouraged. The package author
-has made **no promises** that using such declarations is safe or will keep
-working.
+makes no promises that using such declarations is safe or continues to work.
 :::
 
 ### Declarations and capabilities
@@ -84,7 +105,7 @@ either one is a breaking change:
   * Removing or renaming a name from an exported or `static` scope is `MAJOR`
     (renaming a declaration or named parameter is equivalent to removing the
     original name and adding a new one).
-* **Capabilities**, which are about *how* users can use a declaration. For
+* **Capabilities**, which are about _how_ users can use a declaration. For
   example, whether a variable or constructor can be used in constant
   expressions, or whether a class can be used as a superclass, mixin, or
   superinterface, as controlled by its class modifiers.
@@ -111,6 +132,28 @@ All specific rules in this guide follow from three general principles:
    A package's SemVer guarantees cover only its own API, not name conflicts
    with other packages in a user's program.
 
+### Choosing between `MINOR` and `PATCH`
+
+Use `PATCH` when the public API surface and minimum Dart SDK stay the same,
+and use `MINOR` whenever you add new public capabilities or raise the SDK floor:
+
+* **`PATCH` changes:** Preserve the existing public API surface:
+  * Fixing internal bugs without changing documented contracts.
+  * Improving performance or reducing memory usage.
+  * Updating documentation, doc comments, or README files.
+  * Adding or refining `Error` checks for invalid inputs that previously caused
+    undefined behavior (refer to
+    [Programmatic errors: `Error` subclasses][programmatic-errors]).
+  * Raising minimum dependency constraints within the same major version,
+    or updating internal-only dependencies.
+* **`MINOR` changes:** Expand what package users can do or what SDK they need:
+  * Adding any new public declaration, member, constructor, optional parameter,
+    or supported platform.
+  * Widening a parameter type or narrowing a return type on a non-overridable
+    API.
+  * Deprecating a public API with `@Deprecated`.
+  * Increasing the minimum Dart SDK constraint in `pubspec.yaml`.
+
 ### Type widening and narrowing {:#widening-and-narrowing-types}
 
 Most type-related rules in this guide follow from two general rules:
@@ -119,12 +162,12 @@ Most type-related rules in this guide follow from two general rules:
   (except when changing to `void` or away from `dynamic`). Changing a return
   type to a type that isn't a subtype of the original, such as widening it from
   `int` to `num`, is breaking, because callers might rely on the original type.
-  For details, refer to [Return types](#return-types).
+  For details, refer to [Return types][return-types].
 * **Parameter types** can be widened to a supertype, such as from `int` to
   `num`. Changing a parameter type to a type that isn't a supertype of the
   original, such as narrowing it from `num` to `int`, is breaking, because
   callers might pass values of the original type. For details, refer to
-  [Parameters](#parameters).
+  [Parameters][parameters].
 
 These rules also apply to getters and setters, including the implicit getter
 and setter of a variable. A getter's type is a return type, and a setter's type
@@ -133,11 +176,11 @@ variable, which only has a getter, but can't change the type of a mutable
 variable, which has both, in either direction.
 
 These compatible signature changes (narrowing return types, widening parameter
-types, and adding optional parameters) apply to all **non-overridable**
+types, and adding optional parameters) apply to all _non-overridable_
 declarations: top-level functions, constructors, `static` members, `extension`
 and `extension type` members, `enum` members, and instance members of `final`
 classes. If users can override an instance member—such as on an unrestricted,
-`interface`, or `base` class or `mixin`—changing its signature in *either*
+`interface`, or `base` class or `mixin`—changing its signature in _either_
 direction is `MAJOR`, because the requirements for overriding a member are the
 opposite of those for calling it.
 
@@ -146,8 +189,8 @@ opposite of those for calling it.
 ### MINOR: Add a new top-level declaration
 
 Adding a new public top-level function, class, typedef, enum, extension, or
-constant is backward-compatible. Existing consumer code will continue to compile
-and function as before.
+constant is backward-compatible.
+Existing callers continue to compile and function as before.
 
 ```dart
 // Before (v1.0.0):
@@ -170,15 +213,16 @@ convention treats top-level additions as non-breaking (`MINOR`).
 
 Removing or renaming any public top-level declaration is a breaking change.
 Renaming a public symbol is functionally equivalent to removing the original
-name and introducing a new one; any downstream code referencing the original
-name will fail to compile.
+name and introducing a new one;
+any caller referencing the original name fails to compile.
 
 ```dart
 // Before (v1.0.0):
 void performTask() {}
 
 // After (v2.0.0 - MAJOR):
-void executeTask() {} // Removed or renamed: callers referencing `performTask` fail to compile.
+// Removed or renamed: callers referencing `performTask` fail to compile.
+void executeTask() {}
 ```
 
 ### MAJOR: Stop exporting a declaration from a public library
@@ -199,7 +243,9 @@ export 'src/engine.dart';
 // `src/engine.dart` is no longer exported here.
 
 // lib/engine.dart
-export 'src/engine.dart'; // Moved: code importing `package:my_package/my_package.dart` can no longer access engine symbols.
+// Moved: code importing `package:my_package/my_package.dart` can no longer
+// access engine symbols.
+export 'src/engine.dart';
 ```
 
 ### MAJOR: Widen or change the type of a variable
@@ -210,7 +256,7 @@ members of the original type. This applies to all variables, whether they're
 `const`, `final`, or mutable, because reading a variable calls its implicit
 getter, and changing the return type of any function, including a getter, to a
 type that isn't a subtype of the original is breaking. For details, refer to
-[Type widening and narrowing](#widening-and-narrowing-types).
+[Type widening and narrowing][widening-and-narrowing-types].
 
 ```dart
 // Before (v1.0.0):
@@ -224,24 +270,26 @@ const num maxRetries = 3; // Widened: callers expecting `int` methods break.
 
 Narrowing the static type of a read-only `const` or `final` variable to a more
 specific subtype, such as changing `const num timeout` to `const int timeout` or
-`const Object key` to `const String key`, is backward-compatible. Because
-consumers only read the value, a more specific subtype satisfies all existing
-type expectations while providing additional type safety.
+`const Object key` to `const String key`, is backward-compatible.
+Because callers only read the value,
+a more specific subtype satisfies all existing type expectations while
+providing additional type safety.
 
 ```dart
 // Before (v1.0.0):
 const num timeout = 30;
 
 // After (v1.1.0 - MINOR):
-const int timeout = 30; // Narrowed: consumers only read the value, receiving a more specific subtype.
+// Narrowed: callers only read the value and receive a more specific subtype.
+const int timeout = 30;
 ```
 
 ### MAJOR: Change the type of a mutable top-level variable
 
 For mutable variables that can be both read from and written to, changing the
 static type in either direction is a breaking change, because the variable has
-both a getter and a setter (refer to [Type widening and
-narrowing](#widening-and-narrowing-types)):
+both a getter and a setter (refer to
+[Type widening and narrowing][widening-and-narrowing-types]):
 
 * Narrowing the type, such as `num` to `int`, narrows the setter's parameter
   type, which breaks callers assigning a `double` into the variable.
@@ -253,7 +301,9 @@ narrowing](#widening-and-narrowing-types)):
 num threshold = 10.5;
 
 // After (v2.0.0 - MAJOR):
-int threshold = 10; // Narrowed: callers assigning a double (e.g. `threshold = 1.5;`) fail to compile.
+// Narrowed: callers assigning a double (for example, `threshold = 1.5;`)
+// fail to compile.
+int threshold = 10;
 ```
 
 ### MAJOR: Change a mutable variable to `final` or `const`
@@ -267,7 +317,8 @@ a breaking change: users assigning values to the variable fail to compile.
 String globalConfig = 'default';
 
 // After (v2.0.0 - MAJOR):
-final String globalConfig = 'default'; // Callers assigning `globalConfig = 'custom';` fail to compile.
+// Callers assigning `globalConfig = 'custom';` fail to compile.
+final String globalConfig = 'default';
 ```
 
 ### MAJOR: Change a `const` variable to non-`const`
@@ -278,7 +329,7 @@ constant expression, changing it so that they no longer can is a breaking
 change. For example, a variable that's no longer `const` can't be used in
 default parameter values, `const` collections, or `switch` cases. The same
 applies to changing a `const` constructor to non-`const` (refer to
-[Constructors](#constructors)).
+[Constructors][constructors]).
 
 Declaring a variable or constructor `const` is a promise that it can be used in
 constant expressions, so only do so if you intend to keep that promise.
@@ -287,11 +338,13 @@ constant expressions, so only do so if you intend to keep that promise.
 // Before (v1.0.0):
 const defaultTimeout = Duration(seconds: 30);
 
-// Downstream package:
+// Package user:
 void connect({Duration timeout = defaultTimeout}) {}
 
 // After (v2.0.0 - MAJOR):
-final defaultTimeout = Duration(seconds: 30); // Breaks: `defaultTimeout` is no longer a constant, so it can't be a default value.
+// Breaks: `defaultTimeout` is no longer a constant, so it can't be a default
+// value.
+final defaultTimeout = Duration(seconds: 30);
 ```
 
 ## Classes, mixins, and class modifiers
@@ -311,10 +364,10 @@ packages are permitted to do with it:
 Changing a concrete class to `abstract class` prevents users from creating
 instances by calling its generative constructors:
 
-* **MAJOR** if the class has a public generative constructor, including the
+* **`MAJOR`** if the class has a public generative constructor, including the
   implicit default constructor, because calls such as `MyClass()` fail to
   compile.
-* **PATCH** if the class has no public generative constructors. Any factory
+* **`PATCH`** if the class has no public generative constructors. Any factory
   constructors still work on an abstract class, so the public API doesn't
   change.
 
@@ -322,11 +375,12 @@ instances by calling its generative constructors:
 // Before (v1.0.0):
 class Formatter {}
 
-// Downstream package:
+// Package user:
 final formatter = Formatter();
 
 // After (v2.0.0 - MAJOR):
-abstract class Formatter {} // Breaks: `Formatter()` can no longer be directly instantiated.
+// Breaks: `Formatter()` can no longer be directly instantiated.
+abstract class Formatter {}
 ```
 
 #### MINOR: Change an abstract class to a concrete class
@@ -339,7 +393,8 @@ breaking existing subclasses or implementers.
 abstract class Formatter {}
 
 // After (v1.1.0 - MINOR):
-class Formatter {} // Safe: allows direct instantiation without breaking existing subtypes.
+// Safe: allows direct instantiation without breaking existing subtypes.
+class Formatter {}
 ```
 
 #### MAJOR: Add the `base` modifier to an existing class
@@ -352,11 +407,13 @@ Adding `base` prevents package users from implementing the class using
 // Before (v1.0.0):
 class Worker {}
 
-// Downstream package:
+// Package user:
 class CustomWorker implements Worker {}
 
 // After (v2.0.0 - MAJOR):
-base class Worker {} // Breaks: downstream implementers (`implements Worker`) and unmarked subclasses (`class Sub extends Worker`) fail to compile.
+// Breaks: external implementers (`implements Worker`) and unmarked subclasses
+// (`class Sub extends Worker`) fail to compile.
+base class Worker {}
 ```
 
 #### MAJOR: Add the `interface` modifier to an existing class
@@ -368,11 +425,12 @@ using `extends MyClass`, breaking all existing external subclasses.
 // Before (v1.0.0):
 class Service {}
 
-// Downstream package:
+// Package user:
 class CustomService extends Service {}
 
 // After (v2.0.0 - MAJOR):
-interface class Service {} // Breaks: downstream subclasses (`extends Service`) fail to compile.
+// Breaks: external subclasses (`extends Service`) fail to compile.
+interface class Service {}
 ```
 
 #### MAJOR: Add the `final` or `sealed` modifier to an existing class
@@ -386,51 +444,55 @@ construction (`MyClass()`).
 // Before (v1.0.0):
 class Database {}
 
-// Downstream package:
+// Package user:
 class MockDatabase extends Database {}
 
 // After (v2.0.0 - MAJOR):
-final class Database {} // Breaks: downstream subclasses fail to compile.
+// Breaks: external subclasses fail to compile.
+final class Database {}
 ```
 
 #### MAJOR: Remove the `mixin` modifier from a `mixin class`
 
 Removing `mixin` prevents external package users from using the class as a
 mixin with `with MyClass`. Conversely, adding `mixin` to turn a `class` into a
-`mixin class` is **`MINOR`**.
+`mixin class` is `MINOR`.
 
 ```dart
 // Before (v1.0.0):
 mixin class TaskRunner {}
 
-// Downstream package:
+// Package user:
 class Worker with TaskRunner {}
 
 // After (v2.0.0 - MAJOR):
-class TaskRunner {} // Breaks: downstream mixin uses (`with TaskRunner`) fail to compile.
+// Breaks: external mixin uses (`with TaskRunner`) fail to compile.
+class TaskRunner {}
 ```
 
 #### MAJOR: Remove the `sealed` modifier from a class
 
-Removing `sealed` from a class breaks downstream exhaustive `switch` statements
+Removing `sealed` from a class breaks callers' exhaustive `switch` statements
 and expressions over its subtypes, because the compiler can no longer guarantee
 that the known subtypes are exhaustive.
 
 #### MINOR: Remove or loosen `base`, `interface`, or `final` on a class
 
 Removing `base`, `interface`, or `final`—or loosening `final` to `base` or
-`interface`—relaxes restrictions on consumers, granting new capabilities without
-invalidating existing code. Removing `final` or `base`, or changing
-`final` to `interface`, is a one-way door: once external libraries can
-implement the class, adding new instance members in future releases becomes a
-`MAJOR` change.
+`interface`—relaxes restrictions on package users,
+granting new capabilities without invalidating existing code.
+Removing `final` or `base`, or changing `final` to `interface`,
+is a one-way door:
+once external libraries can implement the class,
+adding new instance members in future releases becomes a `MAJOR` change.
 
 ```dart
 // Before (v1.0.0):
 final class Database {}
 
 // After (v1.1.0 - MINOR):
-class Database {} // Safe: loosens restrictions and allows consumers to extend or implement.
+// Safe: loosens restrictions and lets package users extend or implement.
+class Database {}
 ```
 
 ### Unrestricted classes: `class` and `abstract class`
@@ -456,7 +518,7 @@ abstract class HttpClient {
   void get(String url);
 }
 
-// Downstream package (v1.0.0):
+// Package user (v1.0.0):
 class MockHttpClient implements HttpClient {
   @override
   void get(String url) {}
@@ -465,7 +527,8 @@ class MockHttpClient implements HttpClient {
 // After (v2.0.0 - MAJOR, or broken if released as MINOR):
 abstract class HttpClient {
   void get(String url);
-  void post(String url, Object body); // Added: MockHttpClient fails to compile due to missing `post`.
+  // Added: MockHttpClient fails to compile due to missing `post`.
+  void post(String url, Object body);
 }
 ```
 
@@ -489,7 +552,7 @@ class Account {
 #### MINOR: Add a static member to a class
 
 Static members are namespaced to the declaring type, such as `Class.member`, and
-do not affect subclasses or external implementations (this applies to all
+don't affect subclasses or external implementations (this applies to all
 classes regardless of modifiers, as well as mixins, enums, extensions, and
 extension types).
 
@@ -502,7 +565,8 @@ class MathUtils {
 // After (v1.1.0 - MINOR):
 class MathUtils {
   static double add(double a, double b) => a + b;
-  static double multiply(double a, double b) => a * b; // Safe: namespaced static member addition.
+  // Safe: namespaced static member addition.
+  static double multiply(double a, double b) => a * b;
 }
 ```
 
@@ -519,13 +583,14 @@ class MathUtils {
 
 // After (v2.0.0 - MAJOR):
 class MathUtils {
-  // `multiply` was removed: call sites referencing `MathUtils.multiply` fail to compile.
+  // `multiply` was removed: call sites referencing `MathUtils.multiply`
+  // fail to compile.
 }
 ```
 
 ### `final class` and `abstract final class`
 
-A `final` class cannot be extended, implemented, or mixed in outside of the
+A `final` class can't be extended, implemented, or mixed in outside of the
 defining library.
 
 #### MINOR: Add an instance member to a final class
@@ -548,13 +613,14 @@ final class Config {
   final int port;
   Config(this.host, this.port);
 
-  bool get isSecure => port == 443; // Added: safe because consumers cannot implement or extend Config.
+  // Added: safe because package users can't implement or extend Config.
+  bool get isSecure => port == 443;
 }
 ```
 
 #### MAJOR: Remove or rename an instance member of a final class
 
-Existing callers referencing the removed member will fail to compile.
+Existing callers referencing the removed member fail to compile.
 
 ```dart
 // Before (v1.0.0):
@@ -574,8 +640,8 @@ final class Config {
 
 ### `base class`
 
-A `base` class can be extended outside the library, but cannot be implemented
-using `implements`.
+A `base` class can be extended outside the library,
+but can't be implemented using `implements`.
 
 #### MINOR: Add a concrete instance member to a base class
 
@@ -589,19 +655,20 @@ base class Controller {
   void start() {}
 }
 
-// Downstream package:
+// Package user:
 class AppController extends Controller {}
 
 // After (v1.1.0 - MINOR):
 base class Controller {
   void start() {}
-  void stop() {} // Added: AppController automatically inherits the concrete implementation.
+  // Added: AppController automatically inherits the concrete implementation.
+  void stop() {}
 }
 ```
 
 #### MAJOR: Add an abstract member to a base class
 
-Subclasses in external libraries will fail to compile because they do not
+Subclasses in external libraries fail to compile because they don't
 provide an implementation for the new abstract member.
 
 ```dart
@@ -610,7 +677,7 @@ abstract base class Controller {
   void start();
 }
 
-// Downstream package:
+// Package user:
 class AppController extends Controller {
   @override
   void start() {}
@@ -619,7 +686,8 @@ class AppController extends Controller {
 // After (v2.0.0 - MAJOR):
 abstract base class Controller {
   void start();
-  void stop(); // Added abstract: AppController fails to compile (missing `stop`).
+  // Added abstract: AppController fails to compile (missing `stop`).
+  void stop();
 }
 ```
 
@@ -630,8 +698,8 @@ and extending subclasses.
 
 ### `interface class` and `abstract interface class`
 
-An `interface` class can be implemented outside the library, but cannot be
-extended using `extends`.
+An `interface` class can be implemented outside the library,
+but can't be extended using `extends`.
 
 #### MAJOR: Add an instance member to an interface class
 
@@ -645,7 +713,7 @@ abstract interface class Repository {
   void fetch();
 }
 
-// Downstream package:
+// Package user:
 class CustomRepository implements Repository {
   @override
   void fetch() {}
@@ -654,7 +722,8 @@ class CustomRepository implements Repository {
 // After (v2.0.0 - MAJOR):
 abstract interface class Repository {
   void fetch();
-  void save(); // Added: CustomRepository fails to compile due to missing `save()` implementation.
+  // Added: CustomRepository fails to compile due to missing `save()`.
+  void save();
 }
 ```
 
@@ -665,14 +734,15 @@ and implementers.
 
 ### `sealed class`
 
-A `sealed` class is implicitly abstract and cannot be extended, implemented, or
-mixed in outside the library. It is designed for exhaustive pattern matching.
+A `sealed` class is implicitly abstract and can't be extended, implemented, or
+mixed in outside the library.
+It's designed for exhaustive pattern matching.
 
 #### MAJOR: Add a direct subtype to a sealed class family
 
 Adding a new subclass to a `sealed` class is a breaking change because
-exhaustive `switch` statements or pattern matches in consumer code that do not
-have a wildcard `_` or `default` case will fail to compile.
+exhaustive `switch` statements or pattern matches in package users' code that
+don't have a wildcard `_` or `default` case fail to compile.
 
 ```dart
 // Before (v1.0.0):
@@ -680,7 +750,7 @@ sealed class Result {}
 class Success extends Result {}
 class Failure extends Result {}
 
-// Downstream package:
+// Package user:
 String describe(Result result) => switch (result) {
   Success() => 'Success',
   Failure() => 'Failure',
@@ -690,12 +760,14 @@ String describe(Result result) => switch (result) {
 sealed class Result {}
 class Success extends Result {}
 class Failure extends Result {}
-class Pending extends Result {} // Added: downstream `describe` switch is no longer exhaustive and fails to compile.
+// Added: the caller's `describe` switch is no longer exhaustive and fails
+// to compile.
+class Pending extends Result {}
 ```
 
 #### MINOR: Add a member to a sealed class
 
-External code cannot directly implement or extend a `sealed` class, so adding
+External code can't directly implement or extend a `sealed` class, so adding
 `static` members is always non-breaking.
 
 Adding an instance member to a `sealed` class also adds that member to all of
@@ -714,7 +786,9 @@ final class Failure extends Result {}
 
 // After (v1.1.0 - MINOR):
 sealed class Result {
-  bool get isSuccess => this is Success; // Added: safe because `Result` and its public subtypes cannot be implemented externally.
+  // Added: safe because `Result` and its public subtypes can't be
+  // implemented externally.
+  bool get isSuccess => this is Success;
 }
 final class Success extends Result {}
 final class Failure extends Result {}
@@ -728,14 +802,13 @@ Classes using `with MyMixin` automatically receive the concrete implementation.
 
 :::note
 Adding an instance member to a mixin can conflict with a member of an
-incompatible signature in a consumer's superclass or change extension member
-resolution. As described in [Guiding
-principles](#guiding-principles-contracts-and-intended-usage), scope and
-declaration clashes in downstream hierarchies are outside the package's control
-and are not considered API breaks. However, if a mixin is not declared `base
-mixin`, external consumers *can* implement its interface with `implements
-MyMixin`; by convention, mixins are intended to be applied with `with` (use
-`base mixin` to enforce this in the compiler).
+incompatible signature in a package user's superclass or change extension member
+resolution. As described in [Guiding principles][guiding-principles], scope and
+declaration clashes in external hierarchies are outside the package's control
+and aren't considered API breaks. However, if a mixin isn't declared `base
+mixin`, package users _can_ implement its interface with `implements MyMixin`;
+by convention, mixins are intended to be applied with `with` (use `base mixin`
+to enforce this in the compiler).
 :::
 
 ```dart
@@ -747,7 +820,8 @@ mixin Logger {
 // After (v1.1.0 - MINOR):
 mixin Logger {
   void log(String message) => print(message);
-  void logError(String error) => log('ERROR: $error'); // Added: classes using `with Logger` inherit the method.
+  // Added: classes using `with Logger` inherit the method.
+  void logError(String error) => log('ERROR: $error');
 }
 ```
 
@@ -762,7 +836,7 @@ mixin Serializer {
   String serialize();
 }
 
-// Downstream package:
+// Package user:
 class User with Serializer {
   @override
   String serialize() => '{}';
@@ -771,32 +845,34 @@ class User with Serializer {
 // After (v2.0.0 - MAJOR):
 mixin Serializer {
   String serialize();
-  void deserialize(String json); // Added abstract: User fails to compile due to missing `deserialize`.
+  // Added abstract: User fails to compile due to missing `deserialize`.
+  void deserialize(String json);
 }
 ```
 
 #### MAJOR: Tighten the `on` constraint on a mixin
 
 Restricting the superclass requirements, such as from `on Object` to `on
-State`, prevents existing classes that do not meet the new requirement from
+State`, prevents existing classes that don't meet the new requirement from
 mixing it in.
 
 ```dart
 // Before (v1.0.0):
 mixin Lifecycle on Object {}
 
-// Downstream package:
+// Package user:
 class Service with Lifecycle {}
 
 // After (v2.0.0 - MAJOR):
-mixin Lifecycle on State {} // Breaks: Service does not extend State and fails to compile.
+// Breaks: Service doesn't extend State and fails to compile.
+mixin Lifecycle on State {}
 ```
 
 #### MAJOR: Add a new super-invocation to a mixin member
 
 Adding a new `super` member invocation (such as `super.length`) inside a mixin
 member introduces a requirement that the superclass at every mixin application
-provide a concrete implementation of that member. If a consumer applied the
+provide a concrete implementation of that member. If a package user applied the
 mixin to an abstract superclass that left that member abstract, the mixin
 application fails to compile. (If the mixin already contained a
 super-invocation of the same member, no new restriction is introduced.)
@@ -808,14 +884,16 @@ mixin FixedLengthList<E> on List<E> {
   void clear() => throw UnsupportedError('Cannot clear a fixed-length list');
 }
 
-// Downstream package (`ListBase` leaves `length` abstract):
+// Package user (`ListBase` leaves `length` abstract):
 abstract class CustomList<E> extends ListBase<E> with FixedLengthList<E> {}
 
 // After (v2.0.0 - MAJOR):
 mixin FixedLengthList<E> on List<E> {
   @override
   void clear() {
-    if (super.length > 0) { // Added `super.length`: `ListBase with FixedLengthList` fails to compile because `ListBase.length` is abstract.
+    // Added `super.length`: `ListBase with FixedLengthList` fails to compile
+    // because `ListBase.length` is abstract.
+    if (super.length > 0) {
       throw UnsupportedError('Cannot clear a fixed-length list');
     }
   }
@@ -837,19 +915,21 @@ void process(void Function(int) callback) {}
 
 // After (v1.1.0 - MINOR):
 typedef NumberCallback = void Function(int);
-void process(NumberCallback callback) {} // Safe: adds type alias without altering contract.
+// Safe: adds type alias without altering contract.
+void process(NumberCallback callback) {}
 ```
 
 ### MAJOR: Remove or rename a type alias
 
-Any downstream code referencing the removed `typedef` name will fail to compile.
+Any caller referencing the removed `typedef` name fails to compile.
 
 ```dart
 // Before (v1.0.0):
 typedef DataHandler = void Function(String);
 
 // After (v2.0.0 - MAJOR):
-// `DataHandler` was removed. Downstream code referencing `DataHandler` fails to compile.
+// `DataHandler` was removed.
+// Callers referencing `DataHandler` fail to compile.
 ```
 
 ### MAJOR: Change a type alias to an incompatible type
@@ -869,7 +949,8 @@ be `MINOR` or `PATCH`.
 typedef Callback = void Function(int count);
 
 // After (v2.0.0 - MAJOR):
-typedef Callback = void Function(String message); // Incompatible type: downstream callbacks expecting `int` fail to compile.
+// Incompatible type: callbacks expecting `int` fail to compile.
+typedef Callback = void Function(String message);
 ```
 
 ### Replace a `typedef` with a class or vice versa
@@ -878,7 +959,7 @@ Whether replacing a `typedef` with a class of the same name (or vice versa) is
 breaking depends on whether the replacement preserves all existing type
 relationships and capabilities:
 
-* **MINOR or PATCH when the types and capabilities are equivalent:**
+* **`MINOR` or `PATCH` when the types and capabilities are equivalent:**
   * **Promoting an alias of a private class to a public class.** Changing
     `typedef C<T> = _C<T>;` to a public `class C<T>` with the same API removes a
     layer of indirection without breaking existing uses.
@@ -886,7 +967,7 @@ relationships and capabilities:
     while keeping `typedef OldName = NewName;` (typically annotated with
     `@Deprecated(...)`) is a standard `MINOR` pattern, because `OldName` and
     `NewName` refer to the exact same type.
-* **MAJOR when the replacement isn't type-compatible:**
+* **`MAJOR` when the replacement isn't type-compatible:**
   * **Function type alias to callable class.** In Dart, function
     literals (closures) are function values, not instances of a class that
     defines a `call()` method. Replacing `typedef Callback = void Function();`
@@ -900,19 +981,21 @@ relationships and capabilities:
 // Before (v1.0.0):
 typedef Callback = void Function();
 
-// Downstream package:
+// Package user:
 Callback cb = () => print('done');
 
 // After (v2.0.0 - MAJOR):
+// Function values aren't instances of class Callback: callers assigning
+// `cb = () => ...` fail to compile.
 abstract class Callback {
   void call();
-} // Function values are not instances of class Callback: downstream `cb = () => ...` fails to compile.
+}
 ```
 
 ## Constructors
 
 Constructor parameters follow the same compatibility rules as other
-non-overridable functions (refer to [Parameters](#parameters)): adding an optional
+non-overridable functions (refer to [Parameters][parameters]): adding an optional
 parameter or widening a parameter type is `MINOR`, while adding a required
 parameter, removing a parameter, or narrowing a parameter type is `MAJOR`.
 
@@ -924,7 +1007,7 @@ without affecting existing callers.
 
 :::note
 Changing an existing generative constructor to a `factory` constructor on an
-extendable class is **`MAJOR`**, because subclasses can no longer invoke it in
+extendable class is `MAJOR`, because subclasses can no longer invoke it in
 `super(...)`.
 :::
 
@@ -937,7 +1020,8 @@ class Request {
 // After (v1.1.0 - MINOR):
 class Request {
   Request(String url);
-  Request.json(String url); // Added: provides a new constructor while preserving `Request(String)`.
+  // Added: provides a new constructor while preserving `Request(String)`.
+  Request.json(String url);
 }
 ```
 
@@ -947,11 +1031,11 @@ Removing or renaming a public constructor breaks call sites that invoke it
 and subclasses that call it with `super(...)`.
 
 You can also inadvertently remove the implicit default constructor `MyClass()`
-by adding *any* explicit constructor declaration—even a named constructor, a
+by adding _any_ explicit constructor declaration—even a named constructor, a
 private constructor like `MyClass._()`, or a `factory`—to a class that
 previously had no explicit constructors. Unless you also explicitly declare
-`MyClass();`, callers and subclasses relying on the default constructor will
-fail to compile.
+`MyClass();`, callers and subclasses relying on the default constructor fail to
+compile.
 
 ```dart
 // Before (v1.0.0):
@@ -961,7 +1045,9 @@ class AppUtils {
 
 // After (v2.0.0 - MAJOR):
 class AppUtils {
-  AppUtils._(); // Removes the implicit `AppUtils()` constructor: callers using `AppUtils()` fail to compile.
+  // Removes the implicit `AppUtils()` constructor: callers using `AppUtils()`
+  // fail to compile.
+  AppUtils._();
 }
 ```
 
@@ -977,7 +1063,7 @@ class Point {
   const Point(this.x);
 }
 
-// Downstream package:
+// Package user:
 const origin = Point(0);
 
 // After (v2.0.0 - MAJOR):
@@ -989,7 +1075,7 @@ class Point {
 
 ### MINOR: Change a non-`const` constructor to `const`
 
-Adding `const` capability does not break existing non-const call sites using
+Adding `const` capability doesn't break existing non-const call sites using
 `MyClass(...)`.
 
 ```dart
@@ -997,7 +1083,8 @@ Adding `const` capability does not break existing non-const call sites using
 class Point(final int x);
 
 // After (v1.1.0 - MINOR):
-class const Point(final int x); // Safe: non-const invocations `Point(0)` remain valid.
+// Safe: non-const invocations `Point(0)` remain valid.
+class const Point(final int x);
 ```
 
 ## Functions, methods, and parameters
@@ -1006,26 +1093,27 @@ class const Point(final int x); // Safe: non-const invocations `Point(0)` remain
 
 #### MAJOR: Add a required positional or named parameter
 
-Existing call sites omitting the parameter will fail to compile.
+Existing call sites omitting the parameter fail to compile.
 
 ```dart
 // Before (v1.0.0):
 void logMessage(String message) {}
 
 // After (v2.0.0 - MAJOR):
-void logMessage(String message, {required String level}) {} // Callers using `logMessage('data')` fail to compile.
+// Callers using `logMessage('data')` fail to compile.
+void logMessage(String message, {required String level}) {}
 ```
 
 #### Add an optional parameter
 
-* **MINOR** for non-overridable functions and methods—top-level functions,
+* **`MINOR`** for non-overridable functions and methods—top-level functions,
   constructors, `static` methods, `extension` and `extension type` methods,
   `enum` methods, and instance methods on `final` classes (or `sealed` classes
-  whose public subtypes cannot be extended or implemented externally)—because
+  whose public subtypes can't be extended or implemented externally)—because
   existing call sites can omit the new optional parameter without issue.
-* **MAJOR** for instance methods on classes or mixins that external consumers
-  can `extend` or `implement`, because existing subclass overrides (such as
-  `@override void logMessage(String message)`) will fail to compile due to an
+* **`MAJOR`** for instance methods on classes or mixins that package users can
+  `extend` or `implement`, because existing subclass overrides (such as
+  `@override void logMessage(String message)`) fail to compile due to an
   incompatible signature.
 
 ```dart
@@ -1033,14 +1121,15 @@ void logMessage(String message, {required String level}) {} // Callers using `lo
 void logMessage(String message) {}
 
 // After (v1.1.0 - MINOR for non-overridable functions and methods):
-void logMessage(String message, [String level = 'INFO']) {} // Safe for callers: `logMessage('data')` continues to compile.
+// Safe for callers: `logMessage('data')` continues to compile.
+void logMessage(String message, [String level = 'INFO']) {}
 ```
 
 :::note Tear-offs and optional parameters
 In Dart, tearing off a method like `final fn = obj.myMethod;` produces a
 function whose static type reflects its exact signature. Adding an optional
 parameter changes the static type of the tear-off, which can cause a type
-mismatch if the consumer assigned it to a specific `typedef`. In practice,
+mismatch if a caller assigned it to a specific `typedef`. In practice,
 adding optional parameters to non-overridable functions and methods is standard
 for `MINOR` releases unless a package's primary contract relies on exact
 function signatures.
@@ -1048,7 +1137,7 @@ function signatures.
 
 #### MAJOR: Remove any parameter
 
-Call sites passing the removed argument will fail to compile.
+Call sites passing the removed argument fail to compile.
 
 ```dart
 // Before (v1.0.0):
@@ -1070,7 +1159,8 @@ non-breaking, because callers can't pass positional arguments by name.
 void fetchData({int timeoutSeconds = 30}) {}
 
 // After (v2.0.0 - MAJOR):
-void fetchData({int timeout = 30}) {} // Callers passing `fetchData(timeoutSeconds: 10)` fail to compile.
+// Callers passing `fetchData(timeoutSeconds: 10)` fail to compile.
+void fetchData({int timeout = 30}) {}
 ```
 
 #### MAJOR: Reorder positional parameters
@@ -1085,7 +1175,8 @@ type errors.
 void setDimensions(double width, double height) {}
 
 // After (v2.0.0 - MAJOR):
-void setDimensions(double height, double width) {} // Callers pass width as height and height as width.
+// Callers pass width as height and height as width.
+void setDimensions(double height, double width) {}
 ```
 
 #### MAJOR: Narrow a parameter type
@@ -1097,17 +1188,18 @@ Changing a parameter from `num` to `int` breaks callers that passed `double`.
 void setPadding(num padding) {}
 
 // After (v2.0.0 - MAJOR):
-void setPadding(int padding) {} // Callers passing a double (`setPadding(8.5)`) fail to compile.
+// Callers passing a double (`setPadding(8.5)`) fail to compile.
+void setPadding(int padding) {}
 ```
 
 #### Widen a parameter type
 
-* **MINOR** for non-overridable functions and members (top-level functions,
+* **`MINOR`** for non-overridable functions and members (top-level functions,
   constructors, `static` members, `extension` and `extension type` members,
   `enum` members, and instance members of `final` classes), because callers can
   pass a wider variety of inputs, such as widening a parameter from `Future<T>`
   to `FutureOr<T>` or from `int` to `num`.
-* **MAJOR** for instance members on an extendable or implementable class or
+* **`MAJOR`** for instance members on an extendable or implementable class or
   mixin, because it changes the signature required for external overrides.
 
 ```dart
@@ -1115,7 +1207,9 @@ void setPadding(int padding) {} // Callers passing a double (`setPadding(8.5)`) 
 void setPadding(int padding) {}
 
 // After (v1.1.0 - MINOR for non-overridable functions and members):
-void setPadding(num padding) {} // Safe: callers can now pass int or double without breaking existing callers.
+// Safe: callers can now pass `int` or `double` without breaking existing
+// callers.
+void setPadding(num padding) {}
 ```
 
 :::note Tear-offs and widened parameter types
@@ -1129,12 +1223,12 @@ non-overridable functions is treated as non-breaking.
 
 #### Change the default value of an optional parameter
 
-Changing a default parameter value does not break compilation or static type
+Changing a default parameter value doesn't break compilation or static type
 checks, but alters runtime behavior for callers omitting the argument:
 
-* **MINOR or PATCH** if the new default preserves the documented behavioral
+* **`MINOR` or `PATCH`** if the new default preserves the documented behavioral
   contract (such as tuning a buffer size or default timeout).
-* **MAJOR** if the new default alters the observable behavioral contract in an
+* **`MAJOR`** if the new default alters the observable behavioral contract in an
   incompatible way for existing callers that omit the argument.
 
 ```dart
@@ -1142,12 +1236,13 @@ checks, but alters runtime behavior for callers omitting the argument:
 void connect([int timeoutSeconds = 10]) {}
 
 // After (v1.1.0 - MINOR if contract-compatible):
-void connect([int timeoutSeconds = 30]) {} // Compiles without error; changes default runtime value.
+// Compiles without error; changes default runtime value.
+void connect([int timeoutSeconds = 30]) {}
 ```
 
 ### Return types
 
-Return types in Dart are **covariant**: callers expect a return value conforming
+Return types in Dart are _covariant_: callers expect a return value conforming
 to at least the declared type, while subclasses overriding a method or getter
 must return a subtype of the superclass member's return type.
 
@@ -1157,7 +1252,7 @@ Narrowing a return type to a more specific subtype—such as `num` to `int`,
 `Object?` to `String`, or any type to `Never`—or changing a return type from
 `void` to a non-`void` type:
 
-* **MINOR for callers of non-overridable functions and members** (top-level
+* **`MINOR` for callers of non-overridable functions and members** (top-level
   functions, `static` members, `extension` and `extension type` members, `enum`
   members, and instance members of `final` classes):
   * **Direct invocations.** Callers receive a more specific type with additional
@@ -1170,17 +1265,17 @@ Narrowing a return type to a more specific subtype—such as `num` to `int`,
   * **Bottom type (`Never`).** For functions that unconditionally throw or exit,
     narrowing the return type to `Never` is backward-compatible because `Never`
     is a universal subtype of all Dart types.
-* **MAJOR if the member can be overridden in external subclasses or implementers:**
-  * External subclasses that declared the previous wider return type, such as
-    `@override num get scale` or `@override void method()`, will fail to compile
-    with an override error, because the subclass's wider return type is not a
+* **`MAJOR` if the member can be overridden in external subclasses or implementers:**
+  * External subclasses that declare the previous wider return type, such as
+    `@override num get scale` or `@override void method()`, fail to compile
+    with an override error, because the subclass's wider return type isn't a
     valid subtype of the new narrower return type.
-* **MAJOR when changing away from `dynamic` or changing to `void`:**
+* **`MAJOR` when changing away from `dynamic` or changing to `void`:**
   * Even though `Object?`, `dynamic`, and `void` are all top types (mutual
-    supertypes of all types), changing a return type **away from `dynamic`**
+    supertypes of all types), changing a return type away from `dynamic`
     (such as `dynamic` to `Object?` or `String`) is `MAJOR`, because callers
-    relying on dynamic member access or implicit downcasts will fail to compile.
-  * Changing a return type **from any non-`void` type to `void`** (including
+    relying on dynamic member access or implicit downcasts fail to compile.
+  * Changing a return type from any non-`void` type to `void` (including
     from `Object?` or `dynamic`) is `MAJOR`, because callers can no longer use
     the returned value.
 
@@ -1189,7 +1284,9 @@ Narrowing a return type to a more specific subtype—such as `num` to `int`,
 num getScale() => 1;
 
 // After (v1.1.0 - MINOR for non-overridable functions and members):
-int getScale() => 1; // Safe: callers expecting `num` continue to work, while callers can access `int` methods.
+// Safe: callers expecting `num` continue to work, and callers can access
+// `int` methods.
+int getScale() => 1;
 ```
 
 #### MAJOR: Widen a return type or change to `void`
@@ -1197,9 +1294,9 @@ int getScale() => 1; // Safe: callers expecting `num` continue to work, while ca
 Widening a return type to a broader supertype—such as `int` to `num` or
 `Future<T>` to `FutureOr<T>`—or changing a non-`void` return type to `void`:
 
-* **MAJOR for callers:**
+* **`MAJOR` for callers:**
   * Callers expecting specific members on the returned object, like `int`
-    methods or `.then()` on a `Future<T>`, will fail to compile.
+    methods or `.then()` on a `Future<T>`, fail to compile.
   * Changing a return type from a non-`void` type to `void` (even from another
     top type such as `Object?` or `dynamic`) breaks any callers attempting to
     read or use the returned value.
@@ -1210,7 +1307,9 @@ Widening a return type to a broader supertype—such as `int` to `num` or
 int getCount() => 42;
 
 // After (v2.0.0 - MAJOR):
-num getCount() => 42.0; // Callers expecting `int` (e.g. `int count = getCount();`) fail to compile.
+// Callers expecting `int` (for example, `int count = getCount();`)
+// fail to compile.
+num getCount() => 42.0;
 ```
 
 ### Generics and type parameters
@@ -1218,15 +1317,16 @@ num getCount() => 42.0; // Callers expecting `int` (e.g. `int count = getCount()
 #### MAJOR: Add a bound to an unconstrained type parameter
 
 Adding a type parameter constraint, such as changing `class Store<T>` to `class
-Store<T extends State>`, breaks existing consumers using type arguments that do
-not conform to the new bound, like `Store<String>`.
+Store<T extends State>`, breaks existing callers using type arguments that
+don't conform to the new bound, like `Store<String>`.
 
 ```dart
 // Before (v1.0.0):
 class Store<T> {}
 
 // After (v2.0.0 - MAJOR):
-class Store<T extends State> {} // Existing uses like `Store<String>` fail to compile.
+// Existing uses like `Store<String>` fail to compile.
+class Store<T extends State> {}
 ```
 
 #### MAJOR: Tighten a type parameter bound
@@ -1239,7 +1339,8 @@ non-number type arguments.
 class NumericList<T extends Object> {}
 
 // After (v2.0.0 - MAJOR):
-class NumericList<T extends num> {} // Existing uses like `NumericList<String>` fail to compile.
+// Existing uses like `NumericList<String>` fail to compile.
+class NumericList<T extends num> {}
 ```
 
 #### Loosen or remove a type parameter bound
@@ -1247,10 +1348,10 @@ class NumericList<T extends num> {} // Existing uses like `NumericList<String>` 
 Changing `<T extends int>` to `<T extends num>` or removing a bound permits more
 type arguments:
 
-* **MINOR** for generic type declarations (classes, mixins, typedefs, enums,
+* **`MINOR`** for generic type declarations (classes, mixins, typedefs, enums,
   extensions, and extension types) and for direct calls to non-overridable
   generic functions and methods.
-* **MAJOR** for overridable generic instance methods (on unrestricted,
+* **`MAJOR`** for overridable generic instance methods (on unrestricted,
   `interface`, or `base` classes and mixins), because Dart requires overriding
   methods to declare equivalent type parameter bounds.
 
@@ -1268,7 +1369,9 @@ a fixed function type.
 class NumericList<T extends int> {}
 
 // After (v1.1.0 - MINOR):
-class NumericList<T extends num> {} // Safe: existing `NumericList<int>` remains valid, and `NumericList<double>` is now supported.
+// Safe: existing `NumericList<int>` remains valid, and `NumericList<double>`
+// is now supported.
+class NumericList<T extends num> {}
 ```
 
 #### MAJOR: Add or remove a type parameter
@@ -1279,7 +1382,7 @@ removing a type parameter on a type or an already-generic function breaks any
 code that passes explicit type arguments (such as `Store<String>`).
 
 :::note
-Adding a type parameter to a previously *non-generic*, non-overridable function
+Adding a type parameter to a previously _non-generic_, non-overridable function
 (such as changing `void log(Object? value)` to `void log<T>(T value)`) doesn't
 break existing invocations because no existing call site could pass explicit
 type arguments, so type inference supplies them automatically.
@@ -1290,7 +1393,102 @@ type arguments, so type inference supplies them automatically.
 class Store<T> {}
 
 // After (v2.0.0 - MAJOR):
-class Store<T, M> {} // Breaks explicit type argument usages like `Store<String>` due to wrong type argument count.
+// Breaks explicit type argument usages like `Store<String>` due to wrong
+// type argument count.
+class Store<T, M> {}
+```
+
+## Nullability changes
+
+Under Dart's sound null safety,
+every non-nullable type `T` is a subtype of its nullable counterpart `T?`.
+As a result,
+nullability changes map directly onto
+[Type widening and narrowing][widening-and-narrowing-types]:
+
+* Changing `T` to `T?` _widens_ the type.
+* Changing `T?` to `T` _narrows_ the type.
+
+Changing the nullability of a mutable variable (or a field with both a
+getter and a setter) in _either_ direction is always `MAJOR`,
+because widening breaks readers and narrowing breaks writers.
+
+### MAJOR: Make a return type or read-only variable nullable
+
+Changing a return type, getter, or `final` or `const` variable from `T` to `T?`
+(such as `String` to `String?`) widens the return type.
+Callers that don't handle `null` fail to compile.
+
+```dart
+// Before (v1.0.0):
+String formatName(String first, String last) => '$first $last';
+
+// After (v2.0.0 - MAJOR):
+// Widened return type: callers expecting non-nullable `String` fail to compile.
+String? formatName(String first, String last) => '$first $last';
+```
+
+### Make a return type or read-only variable non-nullable
+
+Changing a return type, getter, or `final` or `const` variable from `T?` to `T`
+(such as `String?` to `String`) narrows the return type:
+
+* **`MINOR`** for non-overridable declarations:
+  top-level functions, `static` members, `extension` and `extension type`
+  members, `enum` members, instance members of `final` classes,
+  and top-level or `static` `const` and `final` variables.
+  Callers receive a stricter type that still satisfies `String?`.
+* **`MAJOR`** for overridable instance methods, getters, and `final` fields on
+  non-`final` classes or mixins that external packages can extend or implement.
+  Because return types are covariant,
+  external overrides declaring the wider nullable type (`@override String?`)
+  fail to compile.
+
+```dart
+// Before (v1.0.0):
+String? getDefaultHost() => 'localhost';
+
+// After (v1.1.0 - MINOR for non-overridable functions and members):
+// Narrowed return type: callers expecting `String?` continue to compile.
+String getDefaultHost() => 'localhost';
+```
+
+### Make a parameter nullable
+
+Changing a parameter type from `T` to `T?` (such as `String` to `String?`)
+widens the parameter type:
+
+* **`MINOR`** for non-overridable functions, constructors, and methods
+  (including `static` methods and instance methods of `final` classes),
+  because callers can now pass `null` in addition to non-null values.
+* **`MAJOR`** for overridable instance methods on extendable or implementable
+  classes or mixins.
+  Because overriding parameter types must be supertypes of the base parameter
+  type,
+  existing overrides declaring non-nullable `String` fail to compile.
+
+```dart
+// Before (v1.0.0):
+void logMessage(String message) {}
+
+// After (v1.1.0 - MINOR for non-overridable functions and methods):
+// Widened parameter: callers can pass `String` or `null`.
+void logMessage(String? message) {}
+```
+
+### MAJOR: Make a parameter non-nullable
+
+Changing a parameter type from `T?` to `T` (such as `String?` to `String`)
+narrows the parameter type.
+Callers passing `null` or a nullable expression fail to compile.
+
+```dart
+// Before (v1.0.0):
+void logMessage(String? message) {}
+
+// After (v2.0.0 - MAJOR):
+// Narrowed parameter: callers passing `null` or `String?` fail to compile.
+void logMessage(String message) {}
 ```
 
 ## Enums
@@ -1298,7 +1496,8 @@ class Store<T, M> {} // Breaks explicit type argument usages like `Store<String>
 ### MAJOR: Add a new enum value
 
 Adding a value to an `enum` breaks exhaustive `switch` statements and pattern
-matches in consumer code that do not include a `default` or wildcard `_` clause.
+matches in package users' code that don't include a `default` or wildcard `_`
+clause.
 
 ```dart
 // Before (v1.0.0):
@@ -1308,7 +1507,7 @@ enum Status {
   failure,
 }
 
-// Downstream package:
+// Package user:
 String label(Status status) => switch (status) {
   Status.pending => 'Pending',
   Status.success => 'Success',
@@ -1320,13 +1519,15 @@ enum Status {
   pending,
   success,
   failure,
-  cancelled, // Added: downstream `label` switch is no longer exhaustive and fails to compile.
+  // Added: the caller's `label` switch is no longer exhaustive and fails
+  // to compile.
+  cancelled,
 }
 ```
 
 ### MAJOR: Remove or rename an enum value
 
-Any code referencing `MyEnum.oldValue` will fail to compile.
+Any code referencing `MyEnum.oldValue` fails to compile.
 
 ```dart
 // Before (v1.0.0):
@@ -1339,14 +1540,16 @@ enum Status {
 // After (v2.0.0 - MAJOR):
 enum Status {
   pending,
-  success, // `failure` was removed or renamed: callers referencing `Status.failure` fail to compile.
+  // `failure` was removed or renamed: callers referencing `Status.failure`
+  // fail to compile.
+  success,
 }
 ```
 
 ### MAJOR: Reorder enum values
 
-Reordering enum declarations does not cause static compilation errors, but
-alters each value's `.index` property at runtime. If your package or downstream
+Reordering enum declarations doesn't cause static compilation errors, but
+alters each value's `.index` property at runtime. If your package or package
 users serialize enums by index, like in databases or network protocols,
 reordering values is a breaking runtime change.
 
@@ -1368,9 +1571,9 @@ enum Priority {
 
 ### MINOR: Add a member to an enum
 
-Enums cannot be extended or implemented, and their constructors cannot be called
+Enums can't be extended or implemented, and their constructors can't be called
 externally, so adding members (or constructor parameters) to an `enum` is safe
-for consumers.
+for package users.
 
 ```dart
 // Before (v1.0.0):
@@ -1382,7 +1585,9 @@ enum Status {
 // After (v1.1.0 - MINOR):
 enum Status {
   pending(false),
-  success(true); // Safe: consumers only access existing enum values/members and cannot instantiate or implement enums.
+  // Safe: package users only access existing enum values and members and
+  // can't instantiate or implement enums.
+  success(true);
 
   final bool isDone;
   const Status(this.isDone);
@@ -1396,8 +1601,8 @@ enum Status {
 #### MINOR: Add an extension or extension member
 
 Adding extension members is backward-compatible. Static ambiguity can
-occasionally occur if consumer code already has another extension in scope with
-the same member name.
+occasionally occur if a package user already has another extension in scope
+with the same member name.
 
 ```dart
 // Before (v1.0.0):
@@ -1408,7 +1613,8 @@ extension StringUtils on String {
 // After (v1.1.0 - MINOR):
 extension StringUtils on String {
   bool get isBlank => trimRight().isEmpty;
-  bool get isNotBlank => !isBlank; // Added: backward-compatible new extension member.
+  // Added: backward-compatible new extension member.
+  bool get isNotBlank => !isBlank;
 }
 ```
 
@@ -1433,7 +1639,7 @@ extension StringUtils on String {
 
 #### MAJOR: Narrow or change the extended type to a non-supertype
 
-Changing the target (`on`) type of an extension to a type that is not a
+Changing the target (`on`) type of an extension to a type that isn't a
 supertype of the original—such as narrowing `extension Helpers on num` to
 `extension Helpers on int`, or changing `on String` to `on StringBuffer`—removes
 the extension members from instances of the original type, breaking existing
@@ -1446,7 +1652,9 @@ extension Formatter on String {
 }
 
 // After (v2.0.0 - MAJOR):
-extension Formatter on StringBuffer { // Changed from `on String` to `on StringBuffer`: existing `'text'.format()` calls fail to compile.
+// Changed from `on String` to `on StringBuffer`: existing `'text'.format()`
+// calls fail to compile.
+extension Formatter on StringBuffer {
   String format() => toString().trim();
 }
 ```
@@ -1463,19 +1671,21 @@ extension NumberUtils on int {
 }
 
 // After (v1.1.0 - MINOR):
-extension NumberUtils on num { // Widened from `on int` to `on num`: all existing `int` call sites continue to work.
+// Widened from `on int` to `on num`: all existing `int` call sites continue
+// to work.
+extension NumberUtils on num {
   num doubleValue() => this * 2;
 }
 ```
 
 :::note Extension ambiguity and name collisions
 Widening an extension's target type (or adding a new extension) can
-occasionally introduce static ambiguity if a downstream package already has
+occasionally introduce static ambiguity if a package user already has
 another extension with the same member name in scope, because Dart's extension
 resolution rules might rank them with equal specificity.
 
 By convention, potential naming collisions and resolution ambiguities in
-downstream scopes are treated as non-breaking (`MINOR`), because consumers can
+package users' scopes are treated as non-breaking (`MINOR`), because callers can
 disambiguate them using explicit extension invocation syntax (such as
 `NumberUtils(x).doubleValue()`) or `hide` directives.
 :::
@@ -1489,14 +1699,14 @@ value)` defines both a representation getter (`int get value`, if the field is
 public) and a primary constructor (`Id(int value)`, if the constructor is
 public):
 
-* **MAJOR** if both the representation field and primary constructor are public
+* **`MAJOR`** if both the representation field and primary constructor are public
   and you change the representation type in either direction (because widening
   breaks callers of the getter `id.value`, while narrowing breaks callers of the
-  constructor `Id(...)`, just like a mutable variable).
-* **MAJOR** if you rename a public representation field (such as changing
+  constructor `Id(...)`, like a mutable variable).
+* **`MAJOR`** if you rename a public representation field (such as changing
   `Id(int value)` to `Id(int id)`), because it removes the public getter
   `id.value`.
-* **MINOR** if the representation field is private (such as `extension type
+* **`MINOR`** if the representation field is private (such as `extension type
   Id(int _value)`) and you widen the representation type (such as `int` to
   `num`), provided it still satisfies any `implements` clauses, because it only
   widens the constructor parameter type.
@@ -1506,7 +1716,8 @@ public):
 extension type Id(int value) {}
 
 // After (v2.0.0 - MAJOR):
-extension type Id(String value) {} // Breaks callers passing `int` to `Id(...)` or expecting `int` from `id.value`.
+// Breaks callers passing `int` to `Id(...)` or expecting `int` from `id.value`.
+extension type Id(String value) {}
 ```
 
 #### MINOR: Add a member to an extension type
@@ -1529,7 +1740,8 @@ extension type Id(int value) {}
 
 // After (v1.1.0 - MINOR):
 extension type Id(int value) {
-  bool get isValid => value > 0; // Added: safe for existing callers and implementing extension types.
+  // Added: safe for existing callers and implementing extension types.
+  bool get isValid => value > 0;
 }
 ```
 
@@ -1553,10 +1765,10 @@ extension type Id(int value) {
 ## Errors and exceptions
 
 In Dart, all errors and exceptions are unchecked at compile time, meaning
-functions do not declare a `throws` clause in their signature. Determining the
+functions don't declare a `throws` clause in their signature. Determining the
 SemVer impact of changing thrown errors or exceptions depends on the distinction
-between [programmatic errors][effective_dart_errors] and [runtime
-exceptions][effective_dart_errors], as well as your documented API contract.
+between [programmatic errors][effective-dart-errors] and [runtime
+exceptions][effective-dart-errors], as well as your documented API contract.
 
 ### Documented exceptions
 
@@ -1565,10 +1777,10 @@ exception, such as `/// Throws [AuthException] on invalid credentials.`:
 
 #### MAJOR: Change a documented exception to a non-subtype
 
-Changing the thrown exception to a type that is not a subtype of the originally
+Changing the thrown exception to a type that isn't a subtype of the originally
 documented exception, such as throwing `SecurityException` instead of
-`AuthException`, breaks downstream code with `try ... on AuthException catch
-(e)` handlers. The new exception will bypass the handler and crash at runtime.
+`AuthException`, breaks callers with `try ... on AuthException catch (e)`
+handlers. The new exception bypasses the handler and crashes at runtime.
 
 ```dart
 // Before (v1.0.0):
@@ -1577,13 +1789,14 @@ void authenticate(String token) {
   throw AuthException('Invalid token');
 }
 
-// Downstream package:
+// Package user:
 // try { authenticate(token); } on AuthException catch (e) { ... }
 
 // After (v2.0.0 - MAJOR):
 /// Throws [SecurityException] on invalid credentials.
 void authenticate(String token) {
-  throw SecurityException('Invalid token'); // Breaks: `on AuthException` no longer catches this error.
+  // Breaks: `on AuthException` no longer catches this error.
+  throw SecurityException('Invalid token');
 }
 ```
 
@@ -1603,7 +1816,9 @@ void authenticate(String token) {
 // After (v1.1.0 - MINOR):
 /// Throws [ExpiredTokenException] on invalid credentials.
 void authenticate(String token) {
-  throw ExpiredTokenException('Token expired'); // Safe: `ExpiredTokenException extends AuthException`, so `on AuthException` still catches it.
+  // Safe: `ExpiredTokenException extends AuthException`, so `on AuthException`
+  // still catches it.
+  throw ExpiredTokenException('Token expired');
 }
 ```
 
@@ -1648,61 +1863,179 @@ Expanding the acceptable input domain, such as accepting negative numbers or
 null values where an `ArgumentError` was previously thrown, is a
 backward-compatible feature addition.
 
+## Deprecating public APIs
+
+### MINOR: Deprecate a public API with `@Deprecated`
+
+Annotating a public declaration with [`@Deprecated`][deprecated-annotation]
+(typically alongside introducing a replacement API) is a `MINOR` change,
+not `MAJOR`.
+Although `@Deprecated` triggers `deprecated_member_use` analyzer info messages
+for callers,
+existing code continues to compile and run unchanged.
+
+Include both the recommended replacement and the planned removal version in the
+deprecation message so package users know how and when to migrate.
+
+```dart
+// Before (v1.0.0):
+int parseValue(String input) => int.parse(input);
+
+// After (v1.1.0 - MINOR):
+@Deprecated('Use parseInt instead. Scheduled for removal in 2.0.0.')
+int parseValue(String input) => parseInt(input);
+
+int parseInt(String input) => int.parse(input);
+```
+
+### MAJOR: Remove a deprecated public API
+
+Removing a previously deprecated declaration from your public API still breaks
+any callers that haven't migrated yet and requires a `MAJOR` version bump.
+
 ## Dependencies and SDK constraints
 
 ### MINOR: Increase the Dart SDK constraint lower bound
 
 Increasing the SDK constraint, such as from `sdk: ^3.5.0` to `sdk: ^3.6.0`, is
-standard for minor releases to adopt new language features, provided consumers
-on supported SDKs can resolve it.
+standard for minor releases to adopt new language features, provided package
+users on supported SDKs can resolve it.
 
 :::note
 Bumping the minimum SDK constraint across a major Dart language version (such
 as from `<3.0.0` to `>=3.0.0`) changes your package's default language version,
 which can alter API semantics (for example, in Dart 3.0+, classes can no longer
 be used as mixins unless marked `mixin class`, which is a `MAJOR` break if
-downstream code mixed them in).
+package users mixed them in).
 :::
 
 ### MINOR: Export a new dependency
 
 Re-exporting another package's library using `export 'package:foo/foo.dart';`
-exposes new public API surface. Note that re-exporting a dependency (or using
+exposes new public API surface. Re-exporting a dependency (or using
 its types in your public signatures) couples your package's public API to that
 dependency: upgrading to a new major version of that dependency requires a
 `MAJOR` version bump for your package as well.
 
 ### MAJOR: Remove an exported dependency
 
-Consumers relying on your package re-exporting those symbols will fail to
+Package users relying on your package to re-export those symbols fail to
 compile.
 
 ### PATCH: Raise minimum dependency constraints or update internal dependencies
 
 Raising the lower bound of a dependency constraint in `pubspec.yaml` (within the
-existing major range) or updating dependencies used only internally does not
+existing major range) or updating dependencies used only internally doesn't
 require a major or minor bump as long as your package's own public API surface
 is unchanged.
+
+## Platforms and executables
+
+A package's public contract extends beyond its Dart library exports in `lib/`
+to the platforms it supports and the command-line executables it provides.
+
+### MAJOR: Drop support for a platform
+
+Dropping support for a previously supported platform breaks package users
+targeting that platform.
+Examples include removing an entry from the
+[`platforms:`][pubspec-platforms] map in `pubspec.yaml`,
+importing platform-specific libraries such as `dart:io` into a previously
+cross-platform library,
+or breaking web or WebAssembly (Wasm) compatibility.
+
+### MINOR: Add support for a new platform
+
+Adding support for a previously unsupported platform—such as adding an entry to
+the [`platforms:`][pubspec-platforms] map in `pubspec.yaml` or adding
+WebAssembly compatibility—is backward-compatible.
+
+### MAJOR: Remove, rename, or break package executables
+
+Scripts in `bin/` and entries declared under
+[`executables:`][pubspec-executables] in `pubspec.yaml` are part of your
+package's public interface.
+Removing or renaming an executable,
+removing or renaming CLI flags or subcommands,
+or making incompatible changes to exit codes or documented output formats
+requires a `MAJOR` bump.
+
+### MINOR: Add a package executable or optional CLI flag
+
+Adding a new executable script in `bin/` (or a new entry under
+[`executables:`][pubspec-executables]),
+adding a new subcommand,
+or adding a new optional CLI flag with a backward-compatible default is
+backward-compatible.
 
 ## Pre-1.0.0 versions {:#pre-1-0-0-versions}
 
 While standard SemVer allows any change before version `1.0.0`, pub and
-[`pub_semver`][pub_semver] enforce a stricter convention so that consumers can
-safely depend on pre-1.0.0 packages using [caret
-syntax](/tools/pub/dependencies#caret-syntax):
+[`pub_semver`][pub_semver] enforce a stricter convention so that package users
+can safely depend on pre-1.0.0 packages using [caret syntax][caret-syntax]:
 
 * **`0.y.z` versions where `y > 0`, such as `0.2.0`:**
-  * Bumping `y` from `0.2.0` to `0.3.0` is treated as a **breaking change**,
+  * Bumping `y` from `0.2.0` to `0.3.0` is treated as a breaking change,
     which is equivalent to a major bump.
-  * Bumping `z` from `0.2.0` to `0.2.1` is treated as a **backward-compatible
-    change**, combining both minor and patch changes (pre-1.0.0 versions do not
-    distinguish `MINOR` from `PATCH`, though [`+` build suffixes](/tools/pub/versioning)
+  * Bumping `z` from `0.2.0` to `0.2.1` is treated as a backward-compatible
+    change, combining both minor and patch changes (pre-1.0.0 versions don't
+    distinguish `MINOR` from `PATCH`, though
+    [`+` build suffixes][package-versioning]
     are occasionally used for tiny fixes prior to `1.0.0`).
   * Caret syntax `^0.2.0` allows `>=0.2.0 <0.3.0`.
 * **`0.0.z` versions, such as `0.0.1`:**
-  * Bumping `z` from `0.0.1` to `0.0.2` is treated as a **breaking change**.
+  * Bumping `z` from `0.0.1` to `0.0.2` is treated as a breaking change.
   * Caret syntax `^0.0.1` allows only `>=0.0.1 <0.0.2`.
 
-[effective_dart_errors]: /effective-dart/usage#error-handling
+## Migrating users across breaking changes
+
+When a `MAJOR` release is necessary,
+a few practices help package users upgrade smoothly:
+
+* **Deprecate before removing.**
+  Introduce replacement APIs and annotate old ones with `@Deprecated` in a
+  `MINOR` release for at least one release cycle before removing them in a
+  `MAJOR` release (refer to
+  [Deprecating public APIs][deprecating-public-apis]).
+* **Document migration steps in `CHANGELOG.md`.**
+  List each breaking change with before-and-after snippets so package users can
+  update their code without reading the package's source diff.
+* **Provide automated fixes.**
+  Author [Data-driven fixes][data-driven-fixes] in `lib/fix_data.yaml` so
+  package users can migrate automatically using [`dart fix`][dart-fix] or IDE
+  quick fixes.
+
+[add-optional-parameter]: #add-an-optional-parameter
+[base-class]: #base-class
+[caret-syntax]: /tools/pub/dependencies#caret-syntax
+[classes-and-modifiers]: #classes-mixins-and-class-modifiers
+[constructors]: #constructors
+[dart-fix]: /tools/dart-fix
+[data-driven-fixes]: /tools/pub/data-driven-fixes
+[declarations-and-capabilities]: #declarations-and-capabilities
+[dependencies-and-sdk]: #dependencies-and-sdk-constraints
+[deprecated-annotation]: {{site.dart-api}}/dart-core/Deprecated-class.html
+[deprecating-public-apis]: #deprecating-public-apis
+[effective-dart-errors]: /effective-dart/usage#error-handling
+[enums]: #enums
+[extension-methods]: #extension-methods-and-extension-types
+[guiding-principles]: #guiding-principles-contracts-and-intended-usage
+[interface-class]: #interface-class-and-abstract-interface-class
+[meta]: {{site.pub-pkg}}/meta
+[minor-vs-patch]: #choosing-between-minor-and-patch
+[mixin-and-mixin-class]: #mixin-and-mixin-class
+[nullability-changes]: #nullability-changes
+[package-versioning]: /tools/pub/versioning
+[parameters]: #parameters
+[platforms-and-executables]: #platforms-and-executables
+[pre-1-0-0-versions]: #pre-1-0-0-versions
+[programmatic-errors]: #programmatic-errors-error-subclasses
 [pub_semver]: {{site.pub-pkg}}/pub_semver
+[pubspec-executables]: /tools/pub/pubspec#executables
+[pubspec-platforms]: /tools/pub/pubspec#platforms
+[return-types]: #return-types
+[sealed-class]: #sealed-class
 [semver]: https://semver.org/spec/v2.0.0-rc.1.html
+[top-level-declarations]: #top-level-declarations
+[unrestricted-classes]: #unrestricted-classes-class-and-abstract-class
+[widening-and-narrowing-types]: #widening-and-narrowing-types

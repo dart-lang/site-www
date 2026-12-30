@@ -102,6 +102,7 @@ This index provides a curated list of official documentation and resources cover
 - [Package dependencies](https://dart.dev/tools/pub/dependencies.md): Hosted, Git, path, and SDK dependency syntax, version constraints, and overrides.
 - [Pub workspaces](https://dart.dev/tools/pub/workspaces.md): Managing monorepos with shared dependency resolution and a single `pubspec.lock`.
 - [Publishing packages](https://dart.dev/tools/pub/publishing.md): Preparing, validating, and publishing packages to `pub.dev`, including automated GitHub Actions publishing.
+- [SemVer compatibility and breaking changes](https://dart.dev/tools/pub/semver-rules.md): Reference guide mapping Dart package API changes to major, minor, or patch version bumps under semantic versioning.
 - [Data-driven fixes](https://dart.dev/tools/pub/data-driven-fixes.md): Authoring `fix_data.yaml` rules so consumers can migrate across breaking package API changes with `dart fix`.
 - [Distributing CLI tools](https://dart.dev/tools/cli-distribution.md): Packaging and distributing Dart command-line executables for developers and end users.
 - [Commonly used packages](https://dart.dev/resources/useful-packages.md): Popular general-purpose and specialized packages, including packages that expand on the Dart core libraries.
