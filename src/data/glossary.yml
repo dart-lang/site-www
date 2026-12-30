@@ -210,15 +210,15 @@
     A syntax (`..`) for making a sequence of operations
     on the same object without repeating it.
   long_description: |-
-    A cascade allows you to invoke a sequence of operations
+    A cascade lets you invoke a sequence of operations
     (such as method calls and property accesses) on the same object
     without repeatedly writing an expression that yields the object.
     Each cascade section is invoked on the cascade receiver,
     and the cascade expression as a whole evaluates to that receiver.
 
     The null-shorting cascade (`?..`) starts a cascade only when
-    the receiver isn't null; if it is null, the rest of the
-    cascade is skipped and the expression evaluates to null.
+    the receiver isn't `null`; if it's `null`, the rest of the
+    cascade is skipped and the expression evaluates to `null`.
 
     Example:
 
@@ -2176,7 +2176,7 @@
     list, set, or map literal.
 
     The null-aware spread operator (`...?`) inserts nothing
-    when the expression evaluates to null, which makes it
+    when the expression evaluates to `null`, which makes it
     convenient for conditionally including a collection.
 
     Example:
@@ -2186,8 +2186,8 @@
     var combined = [0, ...list, 4]; // Yields [0, 1, 2, 3, 4].
     ```
   related_links:
-    - text: "Spread operators"
-      link: "/language/collections#spread-operators"
+    - text: "Spread elements"
+      link: "/language/collections#spread-element"
       type: "doc"
   labels:
     - "language"
@@ -2553,7 +2553,7 @@
     Type promotion is part of Dart's flow analysis.
     When the analyzer can prove that the value of a local variable has a more
     specific type at a certain point in the code (for example,
-    after an `is` check or a check against null), it promotes
+    after an `is` check or a check against `null`), it promotes
     the variable to that subtype for the code that follows.
 
     Promotion lets you use members of the subtype without
@@ -2564,13 +2564,13 @@
     ```dart
     void printLength(Object value) {
       if (value is String) {
-        // `value` is promoted to String here.
+        // `value` is promoted to `String` here.
         print(value.length);
       }
     }
     ```
   related_links:
-    - text: "Type promotion"
+    - text: "The Dart type system"
       link: "/language/type-system"
       type: "doc"
     - text: "Fixing type promotion failures"
@@ -2578,9 +2578,8 @@
       type: "doc"
   labels:
     - "language"
-    - "types"
-  alternate:
-    - "Flow analysis"
+    - "type system"
+    - "flow analysis"
 
 - term: "Uninitialized"
   short_description: |-
