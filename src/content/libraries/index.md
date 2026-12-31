@@ -142,7 +142,7 @@ follow [Migrate to `package:web`][migrate-to-web].
 
 {:.table .table-striped}
 
-:::warning
+:::important
 These legacy web libraries are deprecated and no longer actively maintained.
 A future Dart release will remove them and
 code that uses them will no longer compile.

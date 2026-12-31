@@ -181,7 +181,7 @@ Also, with the `Iterable` class,
 you can't use the operator `[]` to access the last element,
 but you can use the `last` property.
 
-:::warning
+:::caution
 Because accessing the last element of an `Iterable` requires
 stepping through all the other elements,
 **`last` can be slow.**
@@ -279,7 +279,7 @@ which provides an alternative when an element isn't found.
 In this case, the text `'None!'` is returned because
 no element satisfies the provided condition.
 
-:::note
+:::caution
 If no element satisfies the test predicate and
 the `orElse` parameter isn't provided,
 then `firstWhere()` throws a [StateError.][StateError class]
@@ -315,7 +315,7 @@ If more than one or no element in the `Iterable`
 satisfies the predicate condition,
 then the method throws a [StateError][StateError class] exception.
 
-:::warning
+:::caution
 `singleWhere()` steps through the whole `Iterable` until the last element,
 which can cause problems if the `Iterable` is infinite or
 contains a large collection of elements.

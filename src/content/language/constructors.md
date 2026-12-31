@@ -191,7 +191,7 @@ class Logger {
 }
 ```
 
-:::warning
+:::important
 Factory constructors can't access `this`.
 :::
 
@@ -571,7 +571,7 @@ Point.fromJson(Map<String, double> json) : x = json['x']!, y = json['y']! {
 }
 ```
 
-:::warning
+:::important
 The right-hand side of an initializer list can't access `this`.
 :::
 
@@ -684,7 +684,7 @@ class Employee extends Person {
 }
 ```
 
-:::warning
+:::important
 Arguments to the superclass constructor can't access `this`.
 For example, arguments can call *static* methods
 but not *instance* methods.

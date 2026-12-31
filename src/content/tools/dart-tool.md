@@ -48,7 +48,7 @@ The following table shows which commands you can use with the `dart` tool.
 | `doc`      | `dart doc <DIRECTORY>`                                 | Generates API reference documentation.<br>[Learn more.][doc]                                             |
 | `fix`      | <code>dart fix <DIRECTORY&#124;DART_FILE></code>       | Applies automated fixes to Dart source code.<br>[Learn more.][fix]                                       |
 | `format`   | <code>dart format <DIRECTORY&#124;DART_FILE></code>    | Formats Dart source code.<br>[Learn more.][format]                                                       |
-| `info`      | `dart info`                                            | Outputs Dart tooling diagnostic information.<br>[Learn more.][info]                                      |
+| `info`      | `dart info [<SUBCOMMAND>]`                             | Outputs Dart tooling diagnostic information or records performance traces.<br>[Learn more.][info]        |
 | `install`   | `dart install <PACKAGE>[@<DESCRIPTOR>]`                | Installs or upgrades a Dart CLI tool for global use.<br>[Learn more.][install]                           |
 | `installed` | `dart installed`                                       | Lists globally installed Dart CLI tools.<br>[Learn more.][installed]                                     |
 | `migrate`   | `dart migrate [<DIRECTORY...>]`                        | Migrates Dart packages to newer SDK versions.<br>[Learn more.][migrate]                                  |

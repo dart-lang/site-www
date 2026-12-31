@@ -19,7 +19,7 @@ app to a WebAssembly module. For a full list of compiler flags, refer to
 [Compiler optimization levels and flags](#optimization-levels-and-flags) or run
 `dart compile wasm --help`.
 
-:::note
+:::flutter-note
 If you are building a Flutter web app, run `flutter build web --wasm`
 instead of invoking `dart compile wasm` directly. Refer to the
 [Flutter Wasm documentation][Flutter] for Flutter-specific build instructions.

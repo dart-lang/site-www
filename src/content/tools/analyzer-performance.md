@@ -82,13 +82,18 @@ analysis server's diagnostic pages:
     1. In the browser page that opens, click **Collect Report** in the top banner.
     2. Perform the actions that trigger the slow behavior.
     3. Click the **Download report** link.
+
+   :::warning
+   While the report shouldn't contain
+   personal or proprietary information,
+   review it before submitting it.
+   :::
+
 3. **Attach the report to your issue.**
 
-:::note
-While the report shouldn't contain 
-personal or proprietary information, 
-review it before submitting it.
-:::
+To capture execution timelines and CPU profiling data
+from the command line,
+refer to [Record tooling performance][].
 
 ### Capture instrumentation logs
 
@@ -108,5 +113,6 @@ information.
 
 [dev drive]: https://learn.microsoft.com/windows/dev-drive/
 [Dart SDK issue tracker]: {{site.repo.dart.sdk}}/issues
+[Record tooling performance]: /tools/dart-info#record-tooling-performance
 [capturing analyzer instrumentation logs]: https://dartcode.org/docs/logging/#analyzer-instrumentation
 [analyzer instrumentation instructions]: {{site.repo.dart.sdk}}/blob/main/pkg/analysis_server/doc/tutorial/instrumentation.md#intellij-idea-and-android-studio

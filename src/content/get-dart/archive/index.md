@@ -13,7 +13,7 @@ Use this archive to download
 Want to install Dart with your OS's package manager?
 [Get Dart.](/get-dart)
 
-:::warning Notice
+:::important Notice
 {% render 'install/sdk-terms.md' %}
 :::
 

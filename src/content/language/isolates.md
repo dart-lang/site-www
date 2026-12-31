@@ -23,8 +23,9 @@ need to perform large computations that might otherwise cause the
 UI to become unresponsive.
 
 :::flutter-note
-Multiple Isolates not supported by Flutter web
-See also: [Concurrency on the web](https://dart.dev/language/concurrency#concurrency-on-the-web)
+Flutter web doesn't support multiple isolates.
+For alternatives, refer to
+[Concurrency on the web](/language/concurrency#concurrency-on-the-web).
 :::
 
 There aren't any rules about when you _must_ use isolates, 
@@ -272,11 +273,11 @@ The code uses the example of sending JSON text to a new isolate,
 where the JSON will be parsed and decoded,
 before being sent back to the main isolate.
 
-:::warning
+:::important
 This example is meant to teach the _bare minimum_ needed to
 spawn a new isolate that can send and receive multiple messages over time.
 
-It does not cover important pieces of functionality that are expected
+It doesn't cover important pieces of functionality that are expected
 in production software, like error handling, shutting down ports,
 and message sequencing.
 

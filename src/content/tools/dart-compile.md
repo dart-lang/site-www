@@ -8,7 +8,7 @@ to compile a Dart program to a target platform.
 
 ## Overview
 
-:::note
+:::important
 If your package or any of its dependencies has [build hooks][],
 you must use the [`dart build cli`][] command.
 The `dart compile exe` and `dart compile aot-snapshot` commands don't
@@ -415,7 +415,7 @@ The `js` subcommand compiles Dart code to deployable JavaScript.
 By default, the compiler outputs both the JavaScript file (`.js`)
 and a source map file (`.js.map`).
 
-:::note
+:::recommend
 Use the [`webdev` tool][webdev] rather than running the
 Dart-to-JavaScript compiler directly.
 

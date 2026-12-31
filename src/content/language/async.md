@@ -108,7 +108,7 @@ void main() [!async!] {
 }
 ```
 
-:::note
+:::caution
 The preceding example uses an `async` function (`checkVersion()`)
 without waiting for a result—a practice that can cause problems
 if the code assumes that the function has finished executing.
@@ -165,11 +165,11 @@ you have two options:
 * Use the Stream API, as described in the
   [`dart:async` documentation](/libraries/dart-async#stream).
 
-:::note
-Before using `await for`, be sure that it makes the code clearer and that you
-really do want to wait for all of the stream's results. For example, you
-usually should **not** use `await for` for UI event listeners, because UI
-frameworks send endless streams of events.
+:::caution
+Before using `await for`, be sure that it makes the code clearer and
+that you really do want to wait for all of the stream's results.
+For example, you usually should **not** use `await for` for UI event listeners,
+because UI frameworks send endless streams of events.
 :::
 
 An asynchronous for loop has the following form:

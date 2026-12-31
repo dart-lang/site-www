@@ -437,7 +437,7 @@ For example, if you set the version value as `'>=1.2.3 <2.0.0'`,
 this combines the both limitations so the dependency can be any version
 from `1.2.3` to `2.0.0` excluding `2.0.0` itself.
 
-:::warning
+:::important
 If you include the greater than (**>**) character in the version constraint,
 **quote the entire constraint string**.
 This prevents YAML from interpreting the character as YAML syntax.
@@ -545,7 +545,7 @@ dependency_overrides:
   transmogrify: '3.2.1'
 ```
 
-:::warning
+:::caution
 Using a dependency override involves some risk. For example,
 using an override to specify a version outside the range that the
 package claims to support, or using an override to specify

@@ -126,7 +126,7 @@ Chrome coverage uses V8 JavaScript coverage and does not support WebAssembly
 Chrome, Edge, Firefox, and Safari all support source maps for both JavaScript
 (`.js.map`) and WebAssembly (`.wasm.map`) production builds.
 
-:::tip
+:::recommend
 Whenever possible, debug development builds (`webdev serve --debug`) instead of
 production code—optimizations inline functions and minify symbols.
 :::
