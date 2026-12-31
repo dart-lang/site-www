@@ -16,7 +16,8 @@ To get the most out of this tutorial, you should have the following:
 
 * Knowledge of [basic Dart syntax](/language).
 * Some experience writing asynchronous code in another language.
-* The [`discarded_futures`][] and [`unawaited_futures`][] lints enabled.
+* The [`discarded_futures`][] and [`unawaited_futures`][] lints enabled in your `analysis_options.yaml` file.
+  To learn more, refer to [Customizing static analysis](/tools/analysis).
 
 [`discarded_futures`]: /tools/linter-rules/discarded_futures
 [`unawaited_futures`]: /tools/linter-rules/unawaited_futures
