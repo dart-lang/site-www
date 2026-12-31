@@ -2355,6 +2355,25 @@
   alternate:
     - "Dead-code elimination"
 
+- term: "Synchronous"
+  short_description: |-
+    Code that runs to completion before the next
+    statement runs, without waiting for a future.
+  long_description: |-
+    _Synchronous_ code executes in order and blocks
+    the current [isolate] until it finishes. In contrast,
+    [asynchronous] code can suspend while waiting
+    for a [future] or other event to complete.
+
+    [asynchronous]: #asynchronous
+    [future]: #future
+    [isolate]: #isolate
+  related_links:
+    - text: "Asynchronous programming: futures, async, await"
+      link: "/libraries/async/async-await"
+      type: "tutorial"
+  labels:
+    - "language"
 - term: "Top type"
   short_description: |-
     A type that is a supertype of every other type,
