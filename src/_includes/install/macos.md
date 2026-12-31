@@ -5,18 +5,26 @@ To install the Dart SDK, use [Homebrew][].
 
 1. Install Homebrew if needed.
 
-1. Add and trust the [official tap][tap].
+1. Install the Dart SDK from the [official tap][tap].
 
    ```console
-   $ brew tap dart-lang/dart
-   $ brew trust dart-lang/dart
+   $ brew install dart-lang/dart/dart
    ```
 
-1. Install the Dart SDK.
+   This command taps `dart-lang/dart` and
+   trusts only the `dart` formula.
+   Interactive runs prompt you to confirm.
+   For details, see [Homebrew Tap Trust][tap-trust].
 
-   ```console
-   $ brew install dart
-   ```
+If you plan to install multiple `dart@<version>` formulae
+or install by short name,
+trust the entire tap instead:
+
+```console
+$ brew tap dart-lang/dart
+$ brew trust dart-lang/dart
+$ brew install dart
+```
 
 ### Verify PATH includes Homebrew {:.no_toc}
 
@@ -40,11 +48,20 @@ To switch between locally installed Dart releases:
 
 1. Install the version to which you want to switch.
 
-   For example, to install Dart 3.1:
+   If you've trusted the entire tap,
+   you can install by minor version.
+   For example, to install the latest Dart 3.1 release:
 
    ```console
    $ brew install dart@3.1
    ```
+
+   If you haven't trusted the entire tap,
+   install by canonical patch formula instead
+   (for example, `brew install dart-lang/dart/dart@3.1.5`).
+   Homebrew requires trusting the canonical formula name and
+   doesn't carry trust forward
+   when a minor-version alias moves to a new patch release.
 
 1. To switch between versions,
    unlink the current version and link the desired version.
@@ -81,4 +98,5 @@ To uninstall the Dart SDK, use [Homebrew][].
 
 [Homebrew]: https://brew.sh
 [tap]: {{site.repo.dart.org}}/homebrew-dart
+[tap-trust]: https://docs.brew.sh/Tap-Trust
 [Homebrew FAQ]: https://docs.brew.sh/FAQ#my-mac-apps-dont-find-homebrew-utilities
