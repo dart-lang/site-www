@@ -59,7 +59,9 @@ setting up and managing worker isolates:
 
 :::flutter-note
 If you're using Flutter, you can use [Flutter's `compute` function][]
-instead of `Isolate.run()`. On the web, `compute()` runs in the current event loop, not a separate isolate, so long work can block the UI; `Isolate.run()` is unsupported there.
+instead of `Isolate.run()`.
+On the web, `compute()` runs in the current event loop, not a separate isolate,
+so long work can block the UI; `Isolate.run()` is unsupported there.
 :::
 
 [Flutter's `compute` function]: {{site.flutter-api}}/flutter/foundation/compute.html
